@@ -1,8 +1,7 @@
 # Studytrip
 
-The website for the STICKY study trip: a save-the-date page for the 2027 trip
-(17–26 April 2027) with a destination reveal, plus a recap of the 2026 trip to
-Tokyo.
+The website for the STICKY study trip to Madrid and València (17–26 April 2027):
+timeline, travel, accommodation and day trips, plus a recap of the 2026 trip to Tokyo.
 
 It's a fully static site: plain HTML, CSS and JavaScript, with no build step
 and no dependencies.
@@ -10,11 +9,12 @@ and no dependencies.
 ## Structure
 
 ```
-index.html          All page content and sections
-css/style.css       Styling (paper-collage theme, based on the save-the-date poster)
-js/main.js          Departure board, countdown, destination reveal, confetti
-data/trip.json      Trip dates and destination reveal settings
+index.html          Page layout, sections and recap
+css/style.css       Styling (Madrid & València house style)
+js/main.js          Departure board, countdown, confetti, programme rendering
+data/trip.json      Trip dates, stops and programme content
 assets/             Logos and images
+assets/brand/       Studytrip 2027 logos and city illustrations
 assets/recap/       Photos of the 2026 trip
 Dockerfile          nginx container for deployment
 nginx.conf          nginx config (port 3000, no caching for trip.json)
@@ -31,43 +31,48 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Revealing the destination
-
-The departure board has a row for the outbound flight and one for the flight
-home, and shows `?????` for the destination until the reveal moment. The
-reveal is configured in `data/trip.json`:
-
-```json
-"reveal": {
-  "at": "2026-11-20T20:00:00+01:00",
-  "destination": null
-}
-```
-
-- `at`: when the countdown ends. Include the timezone offset (`+01:00` in
-  winter, `+02:00` in summer).
-- `destination`: **leave this `null` until the reveal.** Everything in a
-  static site is public, so anyone who opens `trip.json` would see the
-  destination. On reveal day, fill it in and deploy:
-
-  ```json
-  "destination": { "city": "City", "code": "AAA" }
-  ```
-
-  `code` is the airport code shown on the boarding pass. Visitors who have the
-  page open when the countdown hits zero get the reveal automatically, because
-  the page re-checks `trip.json` every 30 seconds.
-
-To test the reveal animation locally without touching `trip.json`:
-
-```
-http://localhost:8000/?preview=reveal&city=Somewhere&code=AAA
-```
-
 ## Editing content
 
-- **Agenda** (Hypeborrel, Contractborrel, etc.): the `agenda` list in
-  `index.html`.
+Everything below lives in `data/trip.json` and appears on the site without
+changing any HTML. Use `null` for anything that isn't known yet: the site then
+shows "TBA" or "To be announced" instead.
+
+- **Timeline** (`timeline`): add one object per event. They are sorted by date
+  automatically, and the first upcoming event is marked "Next up". `type` is
+  `borrel`, `lunch`, `inhouse` or `trip`; any other text is shown as written.
+
+  ```json
+  {
+    "date": "2027-02-11",
+    "type": "lunch",
+    "title": "Company name",
+    "time": "12:00–13:00",
+    "description": null
+  }
+  ```
+
+- **Travel** (`journey`): the flights and the train between Madrid and València.
+  Fill in `date`, `departure`, `arrival` and `number` per leg.
+- **Accommodation** (`stays`): fill in `name`, `address`, `dates`, `description`
+  and `url`. An address automatically adds a Google Maps link. Add photos like
+  this, and put the files in `assets/stay/`:
+
+  ```json
+  "photos": [{ "src": "assets/stay/room.jpg", "alt": "A room at the hostel" }]
+  ```
+
+- **Day trips** (`dayTrips`): fill in `title`, `description`, `date` and `photo`
+  (a path such as `assets/daytrips/toledo.jpg`) for each of the three options.
+- **Partners** (`partners`): add one object per partner and put logos in
+  `assets/partners/`. `logo` and `url` are optional; without a logo the name is
+  shown instead. Until there are partners, the section shows a short placeholder.
+
+  ```json
+  { "name": "Company", "logo": "assets/partners/company.svg", "url": "https://example.com" }
+  ```
+
+- **Good to know** (`goodToKnow`): this section stays hidden until you add
+  items, such as `{ "title": "Passport", "text": "Check that it's still valid." }`.
 - **Recap photos**: the `polaroids` block in `index.html`. Put new photos in
   `assets/recap/`.
 

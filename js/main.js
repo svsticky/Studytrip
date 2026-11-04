@@ -1,14 +1,19 @@
 /* ============================================================
    Study Trip 2027 — interactions
-   Config lives in data/trip.json.
-   Preview the reveal:
-   ?preview=reveal&city=Somewhere&code=AAA
+   Config and programme content live in data/trip.json.
    ============================================================ */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ?!-.";
 const MIN_FLAPS = 11;
-const SECRET = "?????";
+
+// Labels for timeline items. A type that isn't listed here is shown as written.
+const EVENT_TYPES = {
+  borrel: "Borrel",
+  lunch: "Lunch lecture",
+  inhouse: "In-house day",
+  trip: "Study trip",
+};
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -24,19 +29,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   bindTripInfo(config.trip);
-  initDestination(config);
+  initBoard(config);
+  renderTimeline(config.timeline ?? []);
+  renderJourney(config.journey ?? []);
+  renderStays(config.stays ?? []);
+  renderDayTrips(config.dayTrips ?? []);
+  renderPartners(config.partners ?? []);
+  renderGoodToKnow(config.goodToKnow ?? []);
 });
 
 async function loadConfig() {
   const res = await fetch("data/trip.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
-}
-
-function getPreviewDestination() {
-  const params = new URLSearchParams(location.search);
-  if (params.get("preview") !== "reveal") return null;
-  return { city: params.get("city") || "Somewhere", code: params.get("code") || "AAA" };
 }
 
 function bindTripInfo(trip) {
@@ -51,68 +56,42 @@ function bindTripInfo(trip) {
   });
 }
 
-/* ---------- Destination + countdown ---------- */
+/* ---------- Departure board + countdown ---------- */
 
-function initDestination(config) {
-  const revealAt = new Date(config.reveal.at).getTime();
+function initBoard(config) {
   const tripStart = new Date(config.trip.start).getTime();
   const home = config.trip.origin.city;
-  const preview = getPreviewDestination();
+  const [firstStop, secondStop] = config.trip.stops;
 
   const rows = {
     out: createBoard($("#flaps-1")),
-    home: createBoard($("#flaps-2")),
+    next: createBoard($("#flaps-2")),
+    home: createBoard($("#flaps-3")),
   };
 
-  let revealed = false;
-
-  // Flip the rows one after another: destination, then home.
-  const reveal = (destination) => {
-    revealed = true;
-    const count = flapCount(destination.city, home);
-    rows.out.show(destination.city, count, () => {
-      rows.home.show(home, count, () => {
-        document.body.classList.add("is-revealed");
-        setStatus("Confirmed", true);
-        $("#board").setAttribute("aria-label", `Destination: ${destination.city}`);
-        setPassDestination(destination);
-        if (!reduceMotion) confetti();
+  // Flip the rows one after another: first stop, second stop, then home.
+  const flip = () => {
+    const count = flapCount(firstStop.city, secondStop.city, home);
+    rows.out.show(firstStop.city, count, () => {
+      rows.next.show(secondStop.city, count, () => {
+        rows.home.show(home, count, () => {
+          setStatus("Confirmed", true);
+          if (!reduceMotion) confetti();
+        });
       });
     });
   };
+  // Small delay so the hero entrance finishes first.
+  setTimeout(flip, reduceMotion ? 0 : 900);
 
-  const destination = preview || config.reveal.destination;
-  if (destination && (preview || Date.now() >= revealAt)) {
-    // Small delay so the hero entrance finishes first.
-    setTimeout(() => reveal(destination), reduceMotion ? 0 : 900);
-  } else {
-    const count = flapCount(home);
-    rows.out.tease(count);
-    rows.home.show(home, count);
-  }
-
-  // Countdown: to the reveal while secret, to departure once revealed.
-  let polling = false;
   const tick = () => {
     const now = Date.now();
-    if (!revealed && now >= revealAt && !polling) {
-      // Reveal moment passed while the page was open: fetch the destination.
-      polling = true;
-      pollForDestination(reveal);
+    if (now >= tripStart) {
+      $("#countdown-label").textContent = "We're on our way! ✈️";
+      $(".countdown__grid").hidden = true;
+      return;
     }
-
-    if (revealed || now >= revealAt) {
-      if (now >= tripStart) {
-        $("#countdown-label").textContent = "We're on our way! ✈️";
-        $(".countdown__grid").hidden = true;
-        return;
-      }
-      $("#countdown-label").textContent = "Departure in";
-      renderCountdown(tripStart - now);
-    } else {
-      $("#countdown-label").textContent = "Destination reveal in";
-      renderCountdown(revealAt - now);
-    }
+    renderCountdown(tripStart - now);
   };
   tick();
   setInterval(tick, 1000);
@@ -120,17 +99,6 @@ function initDestination(config) {
 
 function flapCount(...texts) {
   return Math.max(MIN_FLAPS, ...texts.map((t) => t.length + 2));
-}
-
-async function pollForDestination(onFound) {
-  setStatus("Revealing…");
-  try {
-    const config = await loadConfig();
-    if (config.reveal.destination) return onFound(config.reveal.destination);
-  } catch {
-    /* try again below */
-  }
-  setTimeout(() => pollForDestination(onFound), 30_000);
 }
 
 function renderCountdown(ms) {
@@ -147,25 +115,190 @@ function setStatus(text, final = false) {
   el.classList.toggle("is-final", final);
 }
 
-function setPassDestination(destination) {
-  const items = [
-    [$("#pass-code"), destination.code],
-    [$("#pass-city"), destination.city],
-    [$("#stub-code"), destination.code],
-  ];
-  for (const [el, text] of items) {
-    el.textContent = text;
-    el.classList.remove("pop");
-    void el.offsetWidth;
-    el.classList.add("pop");
+/* ---------- Programme content (from data/trip.json) ---------- */
+
+// Creates an element. Children can be elements or strings; empty ones are skipped.
+function h(tag, className, ...children) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.append(...children.filter((child) => child !== null && child !== undefined && child !== ""));
+  return el;
+}
+
+function formatDate(iso, options = { weekday: "short", day: "numeric", month: "short", year: "numeric" }) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+}
+
+function cardHead(title, pill, isPlaceholder = false) {
+  const heading = h("h3", isPlaceholder ? "card__title card__title--tba" : "card__title", title);
+  return h("div", "card__head", heading, pill ? h("span", "pill", pill) : null);
+}
+
+function renderTimeline(items) {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Amsterdam" });
+  const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
+  const next = sorted.find((item) => item.date >= today);
+
+  $("#timeline-list").append(
+    ...sorted.map((item) => {
+      const classes = ["timeline__item"];
+      if (item.type === "trip") classes.push("timeline__item--trip");
+      if (item.date < today) classes.push("is-past");
+      if (item === next) classes.push("is-next");
+
+      const label = EVENT_TYPES[item.type] ?? item.type;
+      const meta = [label, item.time].filter(Boolean).join(" · ");
+      const time = h("time", "pill", formatDate(item.date));
+      time.dateTime = item.date;
+
+      return h(
+        "li",
+        classes.join(" "),
+        h(
+          "article",
+          "card",
+          h("div", "card__head", h("h3", "card__title", item.title), time),
+          item === next ? h("p", "timeline__next", "Next up") : null,
+          meta ? h("p", "card__meta", meta) : null,
+          item.description ? h("p", "card__text", item.description) : null
+        )
+      );
+    })
+  );
+}
+
+function detail(label, value) {
+  return h("div", null, h("dt", null, label), h("dd", value ? null : "is-tba", value || "TBA"));
+}
+
+function renderJourney(legs) {
+  $("#journey-list").append(
+    ...legs.map((leg) =>
+      h(
+        "article",
+        "card",
+        cardHead(leg.label, leg.date ? formatDate(leg.date) : "Date TBA"),
+        h(
+          "div",
+          "flight__route",
+          h("div", null, h("span", "flight__code", leg.from.code), h("span", "flight__city", leg.from.city)),
+          h("span", "flight__arrow", "→"),
+          h("div", null, h("span", "flight__code", leg.to.code), h("span", "flight__city", leg.to.city))
+        ),
+        h(
+          "dl",
+          "details",
+          detail("Departure", leg.departure),
+          detail("Arrival", leg.arrival),
+          detail(leg.mode === "train" ? "Train" : "Flight", leg.number)
+        )
+      )
+    )
+  );
+}
+
+function photo(item) {
+  const img = h("img");
+  img.src = item.src;
+  img.alt = item.alt ?? "";
+  img.loading = "lazy";
+  return img;
+}
+
+function externalLink(href, text) {
+  const link = h("a", "card__link", text);
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener";
+  return link;
+}
+
+function renderStays(stays) {
+  $("#stay-list").append(
+    ...stays.map((stay) => {
+      const illustration = h("img", "stay__illustration");
+      illustration.src = stay.illustration;
+      illustration.alt = "";
+
+      const mapUrl = stay.address
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stay.address)}`
+        : null;
+
+      return h(
+        "article",
+        "card stay",
+        h("div", "stay__banner", illustration, h("h3", "stay__city", stay.city)),
+        h(
+          "div",
+          "stay__body",
+          cardHead(stay.name ?? "Accommodation to be announced", stay.dates, !stay.name),
+          stay.description ? h("p", "card__text", stay.description) : null,
+          stay.address ? h("p", "card__meta", stay.address) : null,
+          mapUrl ? externalLink(mapUrl, "Open in Google Maps") : null,
+          stay.url ? externalLink(stay.url, "Visit website") : null,
+          stay.photos?.length
+            ? h("div", "stay__photos", ...stay.photos.map(photo))
+            : h("p", "placeholder", "Photos coming soon")
+        )
+      );
+    })
+  );
+}
+
+function renderDayTrips(trips) {
+  $("#daytrip-list").append(
+    ...trips.map((trip, i) => {
+      const image = trip.photo ? photo({ src: trip.photo, alt: trip.title }) : null;
+      if (image) image.className = "card__photo";
+      return h(
+        "article",
+        "card",
+        image,
+        cardHead(trip.title ?? "To be announced", `Option ${i + 1}`, !trip.title),
+        trip.date ? h("p", "card__meta", formatDate(trip.date)) : null,
+        trip.description ? h("p", "card__text", trip.description) : null
+      );
+    })
+  );
+}
+
+function renderPartners(partners) {
+  const list = $("#partner-list");
+  if (!partners.length) {
+    list.append(h("p", "placeholder partners__placeholder", "Our partners will be announced soon"));
+    return;
   }
+  list.append(
+    ...partners.map((partner) => {
+      let content = partner.name;
+      if (partner.logo) {
+        content = h("img");
+        content.src = partner.logo;
+        content.alt = partner.name;
+        content.loading = "lazy";
+      }
+      if (!partner.url) return h("div", "partner", content);
+      const link = h("a", "partner", content);
+      link.href = partner.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      return link;
+    })
+  );
+}
+
+function renderGoodToKnow(items) {
+  if (!items.length) return;
+  $("#good-to-know").hidden = false;
+  $("#good-to-know-list").append(
+    ...items.map((item) => h("article", "card", cardHead(item.title), h("p", "card__text", item.text)))
+  );
 }
 
 /* ---------- Split-flap board ---------- */
 
 function createBoard(container) {
   let flaps = [];
-  let teaseTimer = null;
 
   const build = (count) => {
     container.innerHTML = "";
@@ -215,14 +348,7 @@ function createBoard(container) {
   };
 
   return {
-    tease(count) {
-      build(count);
-      flipTo(SECRET);
-      if (reduceMotion) return;
-      teaseTimer = setInterval(() => flipTo(SECRET), 8000);
-    },
     show(text, count, done) {
-      clearInterval(teaseTimer);
       build(count);
       flipTo(text, done);
     },
@@ -250,7 +376,7 @@ function confetti() {
   canvas.height = h * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const colors = ["#f4b9b8", "#e48887", "#9c5658", "#ece8d4", "#a7b0d8", "#2c3446"];
+  const colors = ["#e2ba3e", "#f0d27a", "#e8b50a", "#f6f0e1", "#fffbee", "#8c2f3a"];
   const pieces = Array.from({ length: 180 }, () => ({
     x: w / 2 + (Math.random() - 0.5) * 120,
     y: h * 0.45,

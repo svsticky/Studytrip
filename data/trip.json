@@ -7,10 +7,115 @@
     "origin": {
       "city": "Amsterdam",
       "code": "AMS"
-    }
+    },
+    "stops": [
+      { "city": "Madrid", "code": "MAD" },
+      { "city": "València", "code": "VLC" }
+    ]
   },
-  "reveal": {
-    "at": "2026-12-03T17:15:00+01:00",
-    "destination": null
-  }
+  "timeline": [
+    {
+      "date": "2026-12-03",
+      "type": "borrel",
+      "title": "Hypeborrel",
+      "time": "17:15–19:30",
+      "description": null
+    },
+    {
+      "date": "2026-12-15",
+      "type": "borrel",
+      "title": "Contractborrel",
+      "time": null,
+      "description": "Sign your contract"
+    },
+    {
+      "date": "2027-03-10",
+      "type": "borrel",
+      "title": "Deelnemersborrel",
+      "time": null,
+      "description": "Drinks with all participants"
+    },
+    {
+      "date": "2027-04-17",
+      "type": "trip",
+      "title": "Departure",
+      "time": null,
+      "description": "Off to Spain!"
+    },
+    {
+      "date": "2027-04-21",
+      "type": "trip",
+      "title": "Train to València",
+      "time": null,
+      "description": "From Madrid to València"
+    },
+    {
+      "date": "2027-04-26",
+      "type": "trip",
+      "title": "Back home",
+      "time": null,
+      "description": null
+    }
+  ],
+  "journey": [
+    {
+      "mode": "flight",
+      "label": "Outbound flight",
+      "date": "2027-04-17",
+      "from": { "code": "AMS", "city": "Amsterdam" },
+      "to": { "code": "MAD", "city": "Madrid" },
+      "departure": null,
+      "arrival": null,
+      "number": null
+    },
+    {
+      "mode": "train",
+      "label": "By train",
+      "date": "2027-04-21",
+      "from": { "code": "MAD", "city": "Madrid" },
+      "to": { "code": "VLC", "city": "València" },
+      "departure": null,
+      "arrival": null,
+      "number": null
+    },
+    {
+      "mode": "flight",
+      "label": "Return flight",
+      "date": "2027-04-26",
+      "from": { "code": "VLC", "city": "València" },
+      "to": { "code": "AMS", "city": "Amsterdam" },
+      "departure": null,
+      "arrival": null,
+      "number": null
+    }
+  ],
+  "stays": [
+    {
+      "city": "Madrid",
+      "illustration": "assets/brand/madrid.png",
+      "name": null,
+      "address": null,
+      "dates": "17–21 Apr",
+      "description": null,
+      "url": null,
+      "photos": []
+    },
+    {
+      "city": "València",
+      "illustration": "assets/brand/valencia.png",
+      "name": null,
+      "address": null,
+      "dates": "21–26 Apr",
+      "description": null,
+      "url": null,
+      "photos": []
+    }
+  ],
+  "dayTrips": [
+    { "title": null, "description": null, "date": null, "photo": null },
+    { "title": null, "description": null, "date": null, "photo": null },
+    { "title": null, "description": null, "date": null, "photo": null }
+  ],
+  "partners": [],
+  "goodToKnow": []
 }
