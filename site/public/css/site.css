@@ -1609,13 +1609,6 @@ body::before {
   transform: rotate(-4deg);
 }
 
-.tape--header {
-  top: 1.25rem;
-  right: -1.5rem;
-  width: 11rem;
-  transform: rotate(7deg);
-}
-
 .tape--pass {
   top: -0.9rem;
   left: 50%;
@@ -1984,13 +1977,16 @@ body::before {
   max-width: 56rem;
   margin: 0 auto;
   color: var(--ink);
-  filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--maroon-deep) 40%, transparent));
+  /* WORKAROUND: a filter: drop-shadow here made Chrome skip painting all text
+     inside the pass on narrow screens. box-shadow on the two halves instead
+     (on wider screens the notch mask clips the main half's shadow). */
   transform: rotate(-1deg);
 }
 
 .pass__main,
 .pass__stub {
   padding: clamp(1.25rem, 4vw, 2.25rem);
+  box-shadow: 0 24px 30px -12px color-mix(in srgb, var(--maroon-deep) 40%, transparent);
 }
 
 .pass__main {
@@ -2072,6 +2068,21 @@ body::before {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--maroon-soft);
+}
+
+/* Phones: the four stops don't fit on one line, so the route becomes two
+   rows: AMS → MAD, then VLC → AMS. The MAD → VLC connector is hidden; the
+   second row simply continues the trip. */
+@media (max-width: 29.99rem) {
+  .pass__route {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    row-gap: 1rem;
+  }
+
+  .pass__route > .pass__hop:nth-child(4) {
+    display: none;
+  }
 }
 
 .pass__hop {
