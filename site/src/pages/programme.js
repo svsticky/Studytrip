@@ -4,7 +4,6 @@ import { PageHeader } from "../components/page-header.js";
 import { Section } from "../components/section.js";
 import { Tbd } from "../components/tbd.js";
 import { Picture } from "../components/picture.js";
-import { Timeline } from "../components/timeline.js";
 
 export function programme(ctx) {
   const { days, cities } = ctx.config;
@@ -38,7 +37,6 @@ export function programme(ctx) {
   return {
     title: ctx.t("programme.title"),
     main: html`${PageHeader(ctx, { eyebrow: ctx.t("programme.eyebrow"), title: ctx.t("programme.title"), intro: ctx.t("programme.intro") })}
-${Timeline(ctx)}
 ${sections}`,
   };
 }

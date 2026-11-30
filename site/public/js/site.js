@@ -1,6 +1,6 @@
 // Study Trip 2027: interactions. Texts come from #site-data (translation files).
 import { remaining, digits, changedPositions, spokenDuration, UNITS } from "./countdown.js";
-import { timelineState, todayIn, timelineSegments, lineLocation, splitAtLocation, segmentsToPath } from "./timeline.js";
+import { timelineState, todayIn } from "./timeline.js";
 
 const data = JSON.parse(document.getElementById("site-data").textContent);
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -14,52 +14,16 @@ document.querySelectorAll("[data-timeline]").forEach(initTimeline);
 
 /* ---------- Timeline ---------- */
 
-// Marks events that are over and the next one, for today in Amsterdam, and
-// draws the winding line between the medallions: gold up to today, with the
-// plane where we are now.
-function initTimeline(root) {
-  const items = [...root.querySelectorAll(".tl__item")];
-  if (items.length === 0) return;
-  const dates = items.map((li) => li.dataset.date ?? null);
-  const today = todayIn("Europe/Amsterdam");
-  const { past, next } = timelineState(dates, today);
+// Marks events that are over and the next one, for today in Amsterdam.
+function initTimeline(list) {
+  const items = [...list.querySelectorAll(".timeline__item")];
+  const { past, next } = timelineState(items.map((li) => li.dataset.date ?? null), todayIn("Europe/Amsterdam"));
   items.forEach((li, i) => {
     li.classList.toggle("is-past", past[i]);
     li.classList.toggle("is-next", i === next);
-    li.querySelector(".tl__badge--past").hidden = !past[i];
-    li.querySelector(".tl__badge--next").hidden = i !== next;
+    li.querySelector(".timeline__badge--past").hidden = !past[i];
+    li.querySelector(".timeline__badge--next").hidden = i !== next;
   });
-
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "tl__line");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  const ahead = document.createElementNS(ns, "path");
-  ahead.setAttribute("class", "tl__path tl__path--ahead");
-  const travelled = document.createElementNS(ns, "path");
-  travelled.setAttribute("class", "tl__path tl__path--past");
-  svg.append(ahead, travelled);
-  root.prepend(svg);
-  const plane = root.querySelector(".plane--timeline");
-  const location = lineLocation(dates, today);
-
-  const layout = () => {
-    const box = root.getBoundingClientRect();
-    svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
-    const centres = items.map((li) => {
-      const r = li.querySelector(".tl__circle").getBoundingClientRect();
-      return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
-    });
-    const { past: done, future, point } = splitAtLocation(timelineSegments(centres, box.height), location);
-    travelled.setAttribute("d", segmentsToPath(done));
-    ahead.setAttribute("d", segmentsToPath(future));
-    plane.style.left = `${point.x}px`;
-    plane.style.top = `${point.y}px`;
-    root.classList.add("is-drawn");
-  };
-  layout();
-  new ResizeObserver(layout).observe(root);
 }
 
 /* ---------- Mobile menu ---------- */

@@ -83,8 +83,7 @@ export const config = {
     { id: "mercado", photo: "valencia-tegels", link: { page: "programme", hash: "valencia" } },
   ],
 
-  // Timeline on the programme page. Texts live in timeline.events.<id> per language.
-  // photo: id from src/photos.js for the medallion; without one it shows the type's icon.
+  // Timeline on home. Texts live in timeline.events.<id> per language.
   // date: YYYY-MM-DD or null (shown as "date to follow"); company: lunch
   // lecture host, or null. Order doesn't matter: see src/lib/timeline.js.
   timeline: [
@@ -93,8 +92,8 @@ export const config = {
     { id: "lunch1", type: "lunch", date: null, time: null, company: null },
     { id: "lunch2", type: "lunch", date: null, time: null, company: null },
     { id: "deelnemersborrel2", type: "borrel", date: "2027-03-10", time: null },
-    { id: "departure", type: "trip", date: "2027-04-17", time: null, photo: "madrid-metropolis" },
-    { id: "train", type: "trip", date: "2027-04-21", time: null, photo: "valencia-opera" },
-    { id: "return", type: "trip", date: "2027-04-26", time: null, photo: "valencia-strand" },
+    { id: "departure", type: "trip", date: "2027-04-17", time: null },
+    { id: "train", type: "trip", date: "2027-04-21", time: null },
+    { id: "return", type: "trip", date: "2027-04-26", time: null },
   ],
 };

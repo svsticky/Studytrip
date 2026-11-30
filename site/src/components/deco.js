@@ -5,6 +5,14 @@ import { html, raw } from "../lib/html.js";
 
 export const Tape = (variant = "") => html`<span class="tape ${variant ? `tape--${variant}` : ""}" aria-hidden="true"></span>`;
 
+export const Pin = (variant = "") =>
+  raw(`<svg class="pin ${variant ? `pin--${variant}` : ""}" aria-hidden="true" focusable="false" viewBox="0 0 30 42" width="30" height="42">
+  <path class="pin__needle" d="M15 26 L13 41 L15 42 L17 41 Z"/>
+  <ellipse class="pin__base" cx="15" cy="24" rx="13" ry="5"/>
+  <path class="pin__body" d="M9 6 h12 l-2 16 h-8 z"/>
+  <ellipse class="pin__head" cx="15" cy="6" rx="9" ry="5"/>
+</svg>`);
+
 // Hand-drawn double underline.
 export const Swoosh = () =>
   raw(`<svg class="swoosh" aria-hidden="true" focusable="false" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 18 C 80 8, 180 6, 295 12"/><path d="M30 26 C 110 18, 200 17, 270 21"/></svg>`);
