@@ -120,6 +120,10 @@
     { "title": null, "description": null, "date": null, "photo": null },
     { "title": null, "description": null, "date": null, "photo": null }
   ],
-  "partners": [],
+  "partners": [
+    { "name": "ChipSoft", "logo": "assets/partners/chipsoft.png", "url": null },
+    { "name": "Avisi", "logo": "assets/partners/avisi.png", "url": null },
+    { "name": "iTrainee", "logo": "assets/partners/itrainee.png", "url": null }
+  ],
   "goodToKnow": []
 }

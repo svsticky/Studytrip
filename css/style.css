@@ -1106,34 +1106,45 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 2rem;
 }
 
+/* Same look as the 2026 sponsor in the recap: a logo on a small white card,
+   slightly tilted, alternating left and right. */
 .partner {
   display: grid;
   place-items: center;
-  width: min(100%, 220px);
-  min-height: 110px;
-  padding: 1rem 1.25rem;
+  min-height: 90px;
+  padding: 8px;
   font-family: var(--display);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
   color: var(--maroon);
   background: #fff;
-  border: 2px solid var(--gold);
-  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  transform: rotate(-3deg);
   transition: transform 0.2s;
 }
 
-a.partner:hover {
-  transform: translateY(-3px);
+.partner:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+/* A partner without a logo shows its name, which needs more room */
+.partner:not(:has(img)) {
+  padding: 1rem 1.5rem;
+}
+
+a.partner:hover,
+a.partner:focus-visible {
+  transform: rotate(0) translateY(-3px);
 }
 
 .partner img {
-  max-height: 70px;
+  display: block;
+  height: 90px;
   width: auto;
-  object-fit: contain;
 }
 
 .partners__placeholder {
