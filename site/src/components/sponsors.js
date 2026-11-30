@@ -3,10 +3,10 @@ import { Tape } from "./deco.js";
 
 export const sponsorLogo = (sponsor) => `/static/sponsors/${sponsor.logo}`;
 
-// One sponsor: logo plus visible name. A link only when there is a URL.
+// One sponsor: just the logo (the name is in it; the alt text names it too).
+// A link only when there is a URL.
 function Sponsor(ctx, sponsor, { className }) {
-  const inner = html`${className === "sponsor" ? Tape("polaroid") : ""}<span class="${className}__tile ${className}__tile--${sponsor.tone}"><img class="${className}__logo" src="${sponsorLogo(sponsor)}" alt="${ctx.t("sponsors.logo", { name: sponsor.name })}" width="${sponsor.width}" height="${sponsor.height}" loading="lazy" /></span>
-    <span class="${className}__name">${sponsor.name}</span>`;
+  const inner = html`${className === "sponsor" ? Tape("polaroid") : ""}<span class="${className}__tile ${className}__tile--${sponsor.tone}"><img class="${className}__logo" src="${sponsorLogo(sponsor)}" alt="${ctx.t("sponsors.logo", { name: sponsor.name })}" width="${sponsor.width}" height="${sponsor.height}" loading="lazy" /></span>`;
   return sponsor.url
     ? html`<li><a class="${className}" href="${sponsor.url}" rel="noopener">${inner}<span class="sr-only"> ${ctx.t("a11y.external")}</span></a></li>`
     : html`<li><div class="${className}">${inner}</div></li>`;

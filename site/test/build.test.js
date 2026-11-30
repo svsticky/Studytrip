@@ -102,11 +102,13 @@ test("sponsors: wall on both home pages, logo row in the footer of every page", 
       const footer = html.slice(html.indexOf('<footer class="site-footer">'));
       for (const s of config.sponsors) {
         assert.ok(footer.includes(`src="/static/sponsors/${s.logo}"`), `${lang}/${page}: ${s.name} logo`);
-        assert.ok(footer.includes(`${s.name}</span>`), `${lang}/${page}: ${s.name} name`);
+        // The name lives in the logo; the alt text names the sponsor for screen readers.
+        assert.ok(footer.includes(`alt="${createTranslator(loadDictionary(lang), lang)("sponsors.logo", { name: s.name })}"`), `${lang}/${page}: ${s.name} alt`);
       }
     }
   }
   for (const s of config.sponsors) assert.ok(existsSync(join(out, "static/sponsors", s.logo)), s.logo);
+  assert.doesNotMatch(read("nl", "home"), /sponsor(-mini)?__name/);
 });
 
 test("sponsors: nothing is rendered without sponsors", async () => {
