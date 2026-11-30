@@ -13,7 +13,8 @@ index.html          Page layout, sections and recap
 css/style.css       Styling (Madrid & València house style)
 js/main.js          Departure board, countdown, confetti, programme rendering
 js/timeline-path.js Geometry of the winding timeline line (pure functions)
-test/               Tests for timeline-path.js: run `node --test`
+js/sections.js      Which wave dividers show when empty sections are hidden
+test/               Tests for timeline-path.js and sections.js: run `node --test`
 data/trip.json      Trip dates, stops and programme content
 assets/             Logos and images
 assets/brand/       Studytrip 2027 logos and city illustrations
@@ -37,7 +38,10 @@ Then open http://localhost:8000.
 
 Everything below lives in `data/trip.json` and appears on the site without
 changing any HTML. Use `null` for anything that isn't known yet: the site then
-shows "TBA" or "To be announced" instead.
+shows "TBA" or "To be announced" instead. Sections without any real content
+yet stay hidden (with their menu link): **Where we stay** until a stay has a
+`name`, **Day trips** until a trip has a `title`, and **Partners** until there
+is a partner.
 
 - **Timeline** (`timeline`): add one object per event. They are sorted by date
   automatically, and the first upcoming event is marked "Next up". `type` is
@@ -72,7 +76,7 @@ shows "TBA" or "To be announced" instead.
   (a path such as `assets/daytrips/toledo.jpg`) for each of the three options.
 - **Partners** (`partners`): add one object per partner and put logos in
   `assets/partners/`. `logo` and `url` are optional; without a logo the name is
-  shown instead. Until there are partners, the section shows a short placeholder.
+  shown instead.
 
   ```json
   { "name": "Company", "logo": "assets/partners/company.svg", "url": "https://example.com" }

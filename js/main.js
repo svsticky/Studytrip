@@ -36,7 +36,37 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderDayTrips(config.dayTrips ?? []);
   renderPartners(config.partners ?? []);
   renderGoodToKnow(config.goodToKnow ?? []);
+  arrangeDividers();
 });
+
+/* ---------- Empty sections ---------- */
+
+// Hides a section that has no real content yet, plus its link in the nav.
+function hideSection(id) {
+  document.getElementById(id).hidden = true;
+  const link = document.querySelector(`.nav__links a[href="#${id}"]`);
+  if (link) link.hidden = true;
+}
+
+// Shows one wave divider in the right direction between sections of different
+// colours, and none between sections of the same colour (see sections.js).
+function arrangeDividers() {
+  const nodes = [...$("main").children].filter(
+    (el) => el.matches("section") || el.classList.contains("wave-divider")
+  );
+  const dividers = nodes.filter((el) => el.classList.contains("wave-divider"));
+  const plan = planDividers(
+    nodes.map((el) =>
+      el.matches("section")
+        ? { type: "section", paper: el.classList.contains("paper--maroon") ? "maroon" : "cream", hidden: el.hidden }
+        : { type: "divider" }
+    )
+  );
+  dividers.forEach((el, i) => {
+    el.hidden = !plan[i].visible;
+    el.classList.toggle("wave-divider--flip", plan[i].flip);
+  });
+}
 
 async function loadConfig() {
   const res = await fetch("data/trip.json", { cache: "no-store" });
@@ -394,6 +424,7 @@ function externalLink(href, text) {
 }
 
 function renderStays(stays) {
+  if (!stays.some((stay) => stay.name)) return hideSection("stay");
   $("#stay-list").append(
     ...stays.map((stay) => {
       const illustration = h("img", "stay__illustration");
@@ -426,6 +457,7 @@ function renderStays(stays) {
 }
 
 function renderDayTrips(trips) {
+  if (!trips.some((trip) => trip.title)) return hideSection("daytrips");
   $("#daytrip-list").append(
     ...trips.map((trip, i) => {
       const image = trip.photo ? photo({ src: trip.photo, alt: trip.title }) : null;
@@ -444,10 +476,7 @@ function renderDayTrips(trips) {
 
 function renderPartners(partners) {
   const list = $("#partner-list");
-  if (!partners.length) {
-    list.append(h("p", "placeholder partners__placeholder", "Our partners will be announced soon"));
-    return;
-  }
+  if (!partners.length) return hideSection("partners");
   list.append(
     ...partners.map((partner) => {
       let content = partner.name;
