@@ -5,7 +5,6 @@ import { Hero } from "../components/hero.js";
 import { Section } from "../components/section.js";
 import { BoardingPass } from "../components/boarding-pass.js";
 import { Tape, Plane } from "../components/deco.js";
-import { Timeline } from "../components/timeline.js";
 import { SponsorWall } from "../components/sponsors.js";
 import { Gallery } from "../components/gallery.js";
 import { Picture } from "../components/picture.js";
@@ -40,7 +39,6 @@ export function home(ctx) {
 ${SponsorWall(ctx)}
 ${Section(ctx, { id: "cities", title: ctx.t("home.citiesTitle"), intro: ctx.t("home.citiesIntro"), body: cityCards })}
 ${Gallery(ctx)}
-${Timeline(ctx)}
 ${Section(ctx, { id: "ticket", tone: "light", body: ticket, headingId: "ticket-title" })}`,
   };
 }

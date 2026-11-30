@@ -180,16 +180,22 @@ test("sponsors: iTrainee is in the middle", () => {
   assert.deepEqual(config.sponsors.map((s) => s.name), ["ChipSoft", "iTrainee", "Avisi"]);
 });
 
-test("timeline on home: all events in order, per language, with placeholders", () => {
-  const nl = read("nl", "home");
-  const en = read("en", "home");
+test("timeline on the programme page: all events in order, per language, with placeholders", () => {
+  const nl = read("nl", "programme");
+  const en = read("en", "programme");
   assert.match(nl, /id="timeline"/);
-  const ids = [...nl.matchAll(/class="timeline__item[^"]*" data-date="([^"]+)"|class="timeline__item[^"]*">/g)].length;
-  assert.equal(ids, config.timeline.length);
+  assert.doesNotMatch(read("nl", "home"), /id="timeline"/);
+  assert.equal((nl.match(/class="tl__item /g) ?? []).length, config.timeline.length);
   assert.ok(nl.indexOf("Hypeborrel") < nl.indexOf("Vertrek naar Madrid"));
+  assert.ok(nl.indexOf('id="timeline"') < nl.indexOf('id="madrid"'), "timeline comes before the days");
   assert.match(nl, /bedrijf volgt/);
   assert.match(en, /company to follow/);
   assert.match(nl, /17:15–19:30/);
+  // Type labels run round the medallions in the page language.
+  assert.match(nl, /LUNCHLEZING •/);
+  assert.match(en, /LUNCH LECTURE •/);
+  // Items alternate sides.
+  assert.deepEqual([...nl.matchAll(/tl__item--(left|right)/g)].slice(0, 3).map((m) => m[1]), ["left", "right", "left"]);
   // Badges are only turned on in the browser.
-  assert.doesNotMatch(nl, /timeline__badge--next"(?! hidden)/);
+  assert.doesNotMatch(nl, /tl__badge--next"(?! hidden)/);
 });
