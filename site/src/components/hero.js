@@ -2,7 +2,8 @@ import { html } from "../lib/html.js";
 import { pathFor } from "../routes.js";
 import { formatDateRange } from "../lib/format.js";
 import { ButtonLink } from "./button.js";
-import { Carousel, slideImage } from "./carousel.js";
+import { Carousel } from "./carousel.js";
+import { Picture } from "./picture.js";
 import { FlapBoard } from "./flap-board.js";
 import { Tape, Swoosh, Plane, Waves } from "./deco.js";
 
@@ -10,8 +11,14 @@ import { Tape, Swoosh, Plane, Waves } from "./deco.js";
 // heading, intro, CTA and countdown on the left, carousel on the right.
 export function Hero(ctx) {
   const { trip, slides } = ctx.config;
-  const backgrounds = slides.map(
-    (slide, i) => html`<img class="hero__bg-img${i === 0 ? " is-active" : ""}" data-bg="${slide.id}" src="${slideImage(slide.id, "hero")}" alt="" ${i === 0 ? "" : html`loading="lazy"`} />`
+  // Decorative copies of the slide photos; the carousel cards carry the alt texts.
+  const backgrounds = slides.map((slide, i) =>
+    Picture(ctx, slide.photo, "lg", {
+      className: `hero__bg-img${i === 0 ? " is-active" : ""}`,
+      eager: i === 0,
+      decorative: true,
+      pictureAttrs: { "data-bg": slide.id },
+    })
   );
   return html`<section class="hero" aria-labelledby="hero-title">
   <div class="hero__bg" aria-hidden="true">${backgrounds}</div>

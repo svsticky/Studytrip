@@ -3,6 +3,7 @@ import { formatDate, formatDateRange } from "../lib/format.js";
 import { PageHeader } from "../components/page-header.js";
 import { Section } from "../components/section.js";
 import { Tbd } from "../components/tbd.js";
+import { Picture } from "../components/picture.js";
 
 export function programme(ctx) {
   const { days, cities } = ctx.config;
@@ -29,7 +30,7 @@ export function programme(ctx) {
       tone: city.id === "valencia" ? "light" : "cream",
       title: ctx.t(`programme.cities.${city.id}`),
       intro: formatDateRange(city.from, city.to, ctx.locale),
-      body: html`<ol class="days">${days.filter((d) => d.city === city.id).map(dayCard)}</ol>`,
+      body: html`${Picture(ctx, city.banner, "lg", { className: "city-banner" })}<ol class="days">${days.filter((d) => d.city === city.id).map(dayCard)}</ol>`,
     })
   );
 

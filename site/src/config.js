@@ -21,19 +21,19 @@ export const config = {
 
   // Amounts in euros (numbers), dates as YYYY-MM-DD.
   costs: {
-    price: null,
+    price: 649, // may still drop with extra sponsorship (costs.priceNote)
     deposit: null,
     paymentDeadline: null,
     // included: true / false / null (not confirmed yet)
     items: [
-      { id: "flights", included: null },
-      { id: "train", included: null },
-      { id: "accommodation", included: null },
+      { id: "flights", included: true },
+      { id: "train", included: true },
+      { id: "accommodation", included: true },
       { id: "visits", included: null },
-      { id: "dayTrips", included: null },
+      { id: "dayTrips", included: true },
       { id: "transport", included: null },
       { id: "meals", included: null },
-      { id: "insurance", included: null },
+      { id: "insurance", included: true },
     ],
   },
 
@@ -44,9 +44,10 @@ export const config = {
   // own website), with its pixel size. tone "dark" puts the logo on a dark
   // tile, for negative (white) logos. url: null for no link.
   sponsors: [
+    // iTrainee in the middle (requested by the committee).
     { name: "ChipSoft", logo: "chipsoft.svg", width: 260, height: 72, tone: "light", url: null },
-    { name: "Avisi", logo: "avisi.png", width: 1929, height: 501, tone: "light", url: null },
     { name: "iTrainee", logo: "itrainee.webp", width: 414, height: 123, tone: "dark", url: null },
+    { name: "Avisi", logo: "avisi.png", width: 1929, height: 501, tone: "light", url: null },
   ],
 
   // Days of the trip. `items` refer to programme.items.* in the translation files;
@@ -64,19 +65,21 @@ export const config = {
     { date: "2027-04-26", city: "valencia", items: ["flightBack"] },
   ],
 
+  // card: photo on the home city card; banner: wide photo on the programme page.
   cities: [
-    { id: "madrid", from: "2027-04-17", to: "2027-04-21" },
-    { id: "valencia", from: "2027-04-21", to: "2027-04-26" },
+    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-metropolis", banner: "madrid-plein" },
+    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-opera", banner: "valencia-strand" },
   ],
 
-  // Carousel in the hero. Labels and alt texts live in hero.slides.* per language.
+  // Carousel in the hero. Labels live in hero.slides.* per language; the photo
+  // (src/photos.js) is used for the card and, large, as the hero background.
   slides: [
-    { id: "madrid", link: { page: "programme", hash: "madrid" } },
-    { id: "valencia", link: { page: "programme", hash: "valencia" } },
-    { id: "cac", link: { page: "programme", hash: "valencia" } },
-    { id: "retiro", link: { page: "programme", hash: "madrid" } },
-    { id: "fallas", link: { page: "programme", hash: "valencia" } },
-    { id: "beach", link: { page: "programme", hash: "valencia" } },
+    { id: "madrid", photo: "madrid-avond", link: { page: "programme", hash: "madrid" } },
+    { id: "valencia", photo: "valencia-palmen", link: { page: "programme", hash: "valencia" } },
+    { id: "cac", photo: "valencia-opera", link: { page: "programme", hash: "valencia" } },
+    { id: "skyline", photo: "madrid-skyline", link: { page: "programme", hash: "madrid" } },
+    { id: "beach", photo: "valencia-strand", link: { page: "programme", hash: "valencia" } },
+    { id: "mercado", photo: "valencia-tegels", link: { page: "programme", hash: "valencia" } },
   ],
 
   keyDates: [

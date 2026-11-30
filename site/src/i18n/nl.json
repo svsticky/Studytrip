@@ -47,28 +47,22 @@
     "slideOf": "{n} van {total}",
     "slides": {
       "madrid": {
-        "label": "Madrid",
-        "alt": "Placeholderfoto van Madrid"
+        "label": "Madrid"
       },
       "valencia": {
-        "label": "València",
-        "alt": "Placeholderfoto van València"
+        "label": "València"
       },
       "cac": {
-        "label": "Ciudad de las Artes y las Ciencias",
-        "alt": "Placeholderfoto van de Ciudad de las Artes y las Ciencias in València"
-      },
-      "retiro": {
-        "label": "Parque del Retiro",
-        "alt": "Placeholderfoto van het Retiropark in Madrid"
-      },
-      "fallas": {
-        "label": "Fallas-sfeer",
-        "alt": "Placeholderfoto met de sfeer van Las Fallas in València"
+        "label": "Ciudad de las Artes y las Ciencias"
       },
       "beach": {
-        "label": "Strand",
-        "alt": "Placeholderfoto van het strand bij València"
+        "label": "Strand"
+      },
+      "skyline": {
+        "label": "Historisch Madrid"
+      },
+      "mercado": {
+        "label": "Mercado Central"
       }
     },
     "hand": "Zet 'm in je agenda!"
@@ -167,18 +161,19 @@
     "yes": "Ja",
     "no": "Nee",
     "items": {
-      "flights": "Vluchten heen en terug",
-      "train": "Trein Madrid – València",
-      "accommodation": "Overnachtingen",
+      "flights": "Vliegreis",
+      "train": "Treinreis van Madrid naar València",
+      "accommodation": "Twee verblijven, waarvan één hotel",
       "visits": "Bedrijfs- en universiteitsbezoeken",
-      "dayTrips": "Dagtrips",
+      "dayTrips": "Dagtrip",
       "transport": "Openbaar vervoer ter plekke",
       "meals": "Maaltijden",
-      "insurance": "Reisverzekering"
+      "insurance": "Verzekering"
     },
     "questions": "Vragen over betalen?",
     "questionsLink": "Neem contact op",
-    "receipt": "Bonnetje"
+    "receipt": "Bonnetje",
+    "priceNote": "Dit bedrag kan nog lager uitvallen als er extra sponsoring bijkomt."
   },
   "signup": {
     "title": "Aanmelden",
@@ -287,5 +282,47 @@
     "intro": "Deze bedrijven steunen de studiereis van 2027.",
     "footer": "Met dank aan onze sponsoren",
     "logo": "Logo van {name}"
+  },
+  "photos": {
+    "madrid-avond": {
+      "alt": "Avondlicht in een brede straat in het centrum van Madrid, met de koepel van het Metropolis-gebouw"
+    },
+    "madrid-skyline": {
+      "alt": "Uitzicht over bomen op historische gebouwen met koepels in Madrid"
+    },
+    "madrid-metropolis": {
+      "alt": "Het Metropolis-gebouw in Madrid met zijn zwart-gouden koepel, verkeer op de voorgrond"
+    },
+    "madrid-klokkentoren": {
+      "alt": "Roze gevel met een klokkentoren tegen een strakblauwe lucht in Madrid"
+    },
+    "madrid-straatje": {
+      "alt": "Smal straatje met balkons en een lantaarnpaal in Madrid"
+    },
+    "madrid-plein": {
+      "alt": "Brede straat in Madrid met fietsers, voetgangers en statige gebouwen"
+    },
+    "valencia-opera": {
+      "alt": "Het witte, golvende operagebouw in de Ciudad de las Artes y las Ciencias in València"
+    },
+    "valencia-palmen": {
+      "alt": "Witte gevels en palmbomen in een straat in València"
+    },
+    "valencia-strand": {
+      "alt": "Breed zandstrand met palmbomen langs de boulevard van València"
+    },
+    "valencia-tegels": {
+      "alt": "Gele en blauwe sierlijke tegels bij de Mercado Central in València"
+    }
+  },
+  "gallery": {
+    "title": "Een voorproefje",
+    "hand": "zo ziet het eruit",
+    "intro": "Een paar sfeerbeelden van de twee steden waar we heen gaan.",
+    "label": "Sfeerbeelden van Madrid en València"
+  },
+  "credits": {
+    "label": "Foto's via Unsplash:",
+    "by": "Foto van {name} op Unsplash"
   }
 }

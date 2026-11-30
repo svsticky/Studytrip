@@ -480,11 +480,14 @@ main:focus {
 }
 
 .hero__bg-img {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+
+.hero__bg-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.8s var(--ease);
 }
 
 .hero__bg-img.is-active {
@@ -858,15 +861,15 @@ main:focus {
   transform: rotate(0deg) translateY(-4px);
 }
 
-.carousel__img {
+.carousel__img img {
   width: 100%;
   height: auto;
-  aspect-ratio: 288 / 356;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 2px;
 }
 
-.carousel__slide:not(.is-active) .carousel__img {
+.carousel__slide:not(.is-active) .carousel__img img {
   filter: saturate(0.85) brightness(0.9);
 }
 
@@ -1027,7 +1030,8 @@ main:focus {
 }
 
 .city-card__title {
-  font-size: 1.75rem;
+  font-size: clamp(1.35rem, 6.5vw, 1.75rem);
+  hyphens: manual;
   margin-bottom: 0.75rem;
 }
 
@@ -1195,6 +1199,14 @@ main:focus {
 
 .price-card__amount {
   font-size: 1.75rem;
+}
+
+.price-card__note {
+  flex-basis: 100%;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--maroon-soft);
 }
 
 .price-card__amount .tbd {
@@ -2255,6 +2267,142 @@ a.sponsor-mini:hover {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* ---------- Photos ---------- */
+
+/* City card on home: a small taped polaroid next to the text. */
+.city-card {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.city-card__photo {
+  display: block;
+  padding: 0.4rem 0.4rem 1.1rem;
+  background: var(--cream);
+  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--maroon-deep) 70%, transparent);
+  transform: rotate(-2deg);
+}
+
+.city-card:nth-child(even) .city-card__photo {
+  transform: rotate(2deg);
+}
+
+.city-card__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.city-card {
+  grid-template-columns: minmax(6rem, 38%) 1fr;
+}
+
+/* Programme: wide photo above each city's days. */
+.city-banner {
+  display: block;
+  margin: 0 0 2rem;
+  padding: 0.5rem;
+  background: var(--cream-2);
+  box-shadow: var(--shadow);
+  transform: rotate(-0.5deg);
+}
+
+.city-banner img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 26rem;
+  object-fit: cover;
+}
+
+/* Home gallery: loose wall of polaroids. */
+.gallery {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem 1.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .gallery {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.polaroid-photo {
+  position: relative;
+  margin: 0;
+  padding: 0.45rem 0.45rem 0.3rem;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+  transition: transform 0.25s var(--ease);
+}
+
+.gallery__item:nth-child(3n + 2) .polaroid-photo {
+  transform: rotate(1.8deg);
+}
+
+.gallery__item:nth-child(3n) .polaroid-photo {
+  transform: rotate(-0.8deg);
+}
+
+.polaroid-photo:hover {
+  transform: rotate(0) scale(1.03);
+}
+
+.polaroid-photo__img img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.polaroid-photo__caption {
+  padding-top: 0.35rem;
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Photo credits in the footer. */
+.site-footer__credits {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin: 1.75rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--cream) 20%, transparent);
+}
+
+.photo-credits {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--cream);
+}
+
+.photo-credits a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.2em;
+}
+
+.photo-credits a:hover {
+  color: var(--gold);
 }
 
 /* ---------- Reduced motion ---------- */

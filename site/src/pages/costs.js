@@ -13,6 +13,7 @@ export function costs(ctx) {
     <div class="price-card__main">
       <dt>${ctx.t("costs.price")}</dt>
       <dd class="price-card__amount">${orTbd(ctx, c.price, money, "amount")}</dd>
+      ${c.price === null ? "" : html`<dd class="price-card__note">${ctx.t("costs.priceNote")}</dd>`}
     </div>
     <div><dt>${ctx.t("costs.deposit")}</dt><dd>${orTbd(ctx, c.deposit, money, "amount")}</dd></div>
     <div><dt>${ctx.t("costs.paymentDeadline")}</dt><dd>${orTbd(ctx, c.paymentDeadline, (d) => formatDate(d, ctx.locale), "date")}</dd></div>

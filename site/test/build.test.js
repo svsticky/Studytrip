@@ -10,6 +10,7 @@ import { loadDictionary, createTranslator } from "../src/lib/i18n.js";
 import { SignupStatus } from "../src/pages/signup.js";
 import { FaqList } from "../src/pages/faq.js";
 import { tokens } from "../src/tokens.js";
+import { photos, cropRect } from "../src/photos.js";
 
 let out;
 before(() => {
@@ -73,8 +74,45 @@ test("root page redirects to the saved or default language", () => {
   assert.match(html, /url=\/nl\//);
 });
 
-test("placeholder images exist for every slide", () => {
-  for (const s of config.slides) for (const kind of ["card", "hero"]) assert.ok(existsSync(join(out, `static/img/placeholder-${s.id}-${kind}.svg`)));
+test("every photo exists in both sizes as WebP and JPG", () => {
+  for (const p of photos) for (const size of ["lg", "sm"]) for (const ext of ["webp", "jpg"]) {
+    assert.ok(existsSync(join(out, `static/photos/${p.id}-${size}.${ext}`)), `${p.id}-${size}.${ext}`);
+  }
+});
+
+test("photos: alt text per language, webp source, lazy below the fold", () => {
+  const nlHome = read("nl", "home");
+  const enHome = read("en", "home");
+  const nl = loadDictionary("nl");
+  const en = loadDictionary("en");
+  for (const p of photos) {
+    assert.ok(nlHome.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
+    assert.ok(enHome.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
+  }
+  assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-avond-lg\.webp"/);
+  // Only the first hero background and the first two cards load eagerly.
+  const eager = nlHome.match(/<img(?![^>]*loading="lazy")[^>]*src="\/static\/photos\/[^"]+"/g) ?? [];
+  assert.equal(eager.length, 3, eager.join("\n"));
+  // The gallery and programme banners are lazy.
+  assert.match(read("nl", "programme"), /madrid-plein-lg\.jpg"[^>]*loading="lazy"/);
+});
+
+test("footer credits link every photographer once to Unsplash", () => {
+  const html = read("nl", "faq");
+  const footer = html.slice(html.indexOf('<footer class="site-footer">'));
+  for (const user of new Set(photos.map((p) => p.user))) {
+    assert.equal(footer.split(`href="https://unsplash.com/@${user}"`).length - 1, 1, user);
+  }
+});
+
+test("cropRect keeps the aspect ratio, stays inside the image and follows the focus", () => {
+  const r = cropRect(6000, 4000, 1920, 1080, [0.5, 0.5]);
+  assert.deepEqual(r, { x: 0, y: 313, w: 6000, h: 3375 });
+  const top = cropRect(6000, 4000, 1920, 1080, [0.5, 0]);
+  assert.equal(top.y, 0);
+  const right = cropRect(6000, 4000, 720, 900, [1, 0.5]);
+  assert.equal(right.x + right.w, 6000);
+  assert.equal(right.h, 4000);
 });
 
 test("sign-up: empty state without a URL, external link with one", () => {
@@ -116,4 +154,18 @@ test("sponsors: nothing is rendered without sponsors", async () => {
   const ctx = { lang: "nl", locale: "nl-NL", t: createTranslator(loadDictionary("nl"), "nl"), page: "home", config: { ...config, sponsors: [] } };
   assert.equal(SponsorWall(ctx), "");
   assert.equal(SponsorStrip(ctx), "");
+});
+
+test("costs: price per language with the sponsorship note, included items marked", () => {
+  const nl = read("nl", "costs");
+  const en = read("en", "costs");
+  assert.ok(nl.includes("€ 649,00"));
+  assert.ok(en.includes("€649.00"));
+  assert.match(nl, /extra sponsoring/);
+  assert.match(en, /extra sponsorship/);
+  assert.equal((nl.match(/status--yes/g) ?? []).length, config.costs.items.filter((i) => i.included === true).length);
+});
+
+test("sponsors: iTrainee is in the middle", () => {
+  assert.deepEqual(config.sponsors.map((s) => s.name), ["ChipSoft", "iTrainee", "Avisi"]);
 });

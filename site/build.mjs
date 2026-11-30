@@ -9,7 +9,6 @@ import { loadDictionary, createTranslator } from "./src/lib/i18n.js";
 import { pages } from "./src/pages/index.js";
 import { Layout } from "./src/components/layout.js";
 import { tokensCss } from "./src/tokens.js";
-import { placeholderSvg } from "./src/placeholders.js";
 import { rootPage } from "./src/root.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -46,13 +45,8 @@ export function build(outDir = join(here, "dist")) {
   }
   write("static/css/tokens.css", tokensCss());
 
-  // Placeholder photos. Labels are place names, the same in both languages.
-  const nlSlides = dicts.nl.hero.slides;
-  for (const slide of config.slides) {
-    for (const kind of ["card", "hero"]) {
-      write(`static/img/placeholder-${slide.id}-${kind}.svg`, placeholderSvg(slide.id, nlSlides[slide.id].label, kind));
-    }
-  }
+  // Atmosphere photos (made by scripts/process-photos.mjs).
+  cpSync(join(here, "assets/photos"), join(outDir, "static/photos"), { recursive: true });
   return outDir;
 }
 

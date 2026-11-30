@@ -7,6 +7,8 @@ import { BoardingPass } from "../components/boarding-pass.js";
 import { Tape, Pin, Waves } from "../components/deco.js";
 import { Tbd } from "../components/tbd.js";
 import { SponsorWall } from "../components/sponsors.js";
+import { Gallery } from "../components/gallery.js";
+import { Picture } from "../components/picture.js";
 
 export function home(ctx) {
   const { cities, keyDates } = ctx.config;
@@ -15,10 +17,13 @@ export function home(ctx) {
   <div class="city-grid">${cities.map(
     (city) => html`<article class="city-card paper-card">
       ${Tape("card")}
+      ${Picture(ctx, city.card, "sm", { className: "city-card__photo" })}
+      <div class="city-card__body">
       <p class="city-card__dates">${formatDateRange(city.from, city.to, ctx.locale, { day: "numeric", month: "long" })}</p>
       <h3 class="city-card__title">${ctx.t(`home.cities.${city.id}.title`)}</h3>
       <p>${ctx.t(`home.cities.${city.id}.text`)}</p>
       <a class="text-link" href="${pathFor(ctx.lang, "programme", city.id)}">${ctx.t("home.cityLink")}<span class="sr-only">: ${ctx.t(`home.cities.${city.id}.title`)}</span></a>
+      </div>
     </article>`
   )}</div>`;
 
@@ -52,6 +57,7 @@ export function home(ctx) {
     main: html`${Hero(ctx)}
 ${SponsorWall(ctx)}
 ${Section(ctx, { id: "cities", title: ctx.t("home.citiesTitle"), intro: ctx.t("home.citiesIntro"), body: cityCards })}
+${Gallery(ctx)}
 <section class="section section--maroon section--note" aria-labelledby="dates-title">${Waves("note")}<div class="container">${note}</div></section>
 ${Section(ctx, { id: "ticket", tone: "light", body: ticket, headingId: "ticket-title" })}`,
   };

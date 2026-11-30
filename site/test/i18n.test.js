@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDictionary, leafKeys, createTranslator } from "../src/lib/i18n.js";
 import { config } from "../src/config.js";
+import { photos } from "../src/photos.js";
 
 const nl = loadDictionary("nl");
 const en = loadDictionary("en");
@@ -26,7 +27,10 @@ test("both languages use the same {variables} per key", () => {
 
 test("every slide, city, cost item and key date has texts", () => {
   for (const dict of [nl, en]) {
-    for (const s of config.slides) assert.ok(dict.hero.slides[s.id]?.label && dict.hero.slides[s.id]?.alt, s.id);
+    for (const s of config.slides) assert.ok(dict.hero.slides[s.id]?.label, `slide label ${s.id}`);
+    for (const p of photos) assert.ok(dict.photos[p.id]?.alt, `photo alt ${p.id}`);
+    for (const s of config.slides) assert.ok(photos.some((p) => p.id === s.photo), `slide photo ${s.photo}`);
+    for (const c of config.cities) for (const id of [c.card, c.banner]) assert.ok(photos.some((p) => p.id === id), `city photo ${id}`);
     for (const c of config.cities) assert.ok(dict.programme.cities[c.id], c.id);
     for (const i of config.costs.items) assert.ok(dict.costs.items[i.id], i.id);
     for (const d of config.keyDates) assert.ok(dict.home.keyDates[d.id], d.id);

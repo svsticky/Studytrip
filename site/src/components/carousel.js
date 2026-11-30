@@ -2,8 +2,8 @@ import { html, attrs } from "../lib/html.js";
 import { pathFor } from "../routes.js";
 import { icons } from "./icons.js";
 import { Tape } from "./deco.js";
+import { Picture } from "./picture.js";
 
-export const slideImage = (id, kind) => `/static/img/placeholder-${id}-${kind}.svg`;
 
 // Horizontal carousel of photo cards. Every card is a link. Works without JS
 // as a scrollable row; the script adds arrows, keyboard, swipe and autoplay.
@@ -19,7 +19,7 @@ export function Carousel(ctx) {
     })}>
       <a class="carousel__card polaroid" href="${pathFor(ctx.lang, slide.link.page, slide.link.hash)}">
         ${Tape("polaroid")}
-        <img class="carousel__img" src="${slideImage(slide.id, "card")}" alt="${ctx.t(`hero.slides.${slide.id}.alt`)}" width="288" height="356" loading="${i < 3 ? "eager" : "lazy"}" />
+        ${Picture(ctx, slide.photo, "sm", { className: "carousel__img", eager: i < 2 })}
         <span class="carousel__label">${label}</span>
       </a>
     </div>`;

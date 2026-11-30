@@ -47,28 +47,22 @@
     "slideOf": "{n} of {total}",
     "slides": {
       "madrid": {
-        "label": "Madrid",
-        "alt": "Placeholder photo of Madrid"
+        "label": "Madrid"
       },
       "valencia": {
-        "label": "València",
-        "alt": "Placeholder photo of València"
+        "label": "València"
       },
       "cac": {
-        "label": "City of Arts and Sciences",
-        "alt": "Placeholder photo of the City of Arts and Sciences in València"
-      },
-      "retiro": {
-        "label": "Retiro Park",
-        "alt": "Placeholder photo of Retiro Park in Madrid"
-      },
-      "fallas": {
-        "label": "Fallas spirit",
-        "alt": "Placeholder photo capturing the spirit of Las Fallas in València"
+        "label": "City of Arts and Sciences"
       },
       "beach": {
-        "label": "Beach",
-        "alt": "Placeholder photo of the beach near València"
+        "label": "Beach"
+      },
+      "skyline": {
+        "label": "Historic Madrid"
+      },
+      "mercado": {
+        "label": "Mercado Central"
       }
     },
     "hand": "Save the date!"
@@ -167,18 +161,19 @@
     "yes": "Yes",
     "no": "No",
     "items": {
-      "flights": "Return flights",
-      "train": "Train Madrid – València",
-      "accommodation": "Accommodation",
+      "flights": "Flights",
+      "train": "Train from Madrid to València",
+      "accommodation": "Two places to stay, one of them a hotel",
       "visits": "Company and university visits",
-      "dayTrips": "Day trips",
+      "dayTrips": "Day trip",
       "transport": "Local public transport",
       "meals": "Meals",
-      "insurance": "Travel insurance"
+      "insurance": "Insurance"
     },
     "questions": "Questions about paying?",
     "questionsLink": "Get in touch",
-    "receipt": "Receipt"
+    "receipt": "Receipt",
+    "priceNote": "This may still come down if we find extra sponsorship."
   },
   "signup": {
     "title": "Sign up",
@@ -287,5 +282,47 @@
     "intro": "These companies support the 2027 study trip.",
     "footer": "With thanks to our sponsors",
     "logo": "{name} logo"
+  },
+  "photos": {
+    "madrid-avond": {
+      "alt": "Evening light over a wide street in central Madrid, with the dome of the Metropolis building"
+    },
+    "madrid-skyline": {
+      "alt": "View over trees towards historic domed buildings in Madrid"
+    },
+    "madrid-metropolis": {
+      "alt": "The Metropolis building in Madrid with its black and gold dome, traffic in front"
+    },
+    "madrid-klokkentoren": {
+      "alt": "Pink facade with a clock tower against a clear blue sky in Madrid"
+    },
+    "madrid-straatje": {
+      "alt": "Narrow street with balconies and a street lamp in Madrid"
+    },
+    "madrid-plein": {
+      "alt": "Wide street in Madrid with cyclists, pedestrians and grand buildings"
+    },
+    "valencia-opera": {
+      "alt": "The white, wave-shaped opera house in the City of Arts and Sciences in València"
+    },
+    "valencia-palmen": {
+      "alt": "White facades and palm trees on a street in València"
+    },
+    "valencia-strand": {
+      "alt": "Wide sandy beach with palm trees along València's promenade"
+    },
+    "valencia-tegels": {
+      "alt": "Ornate yellow and blue tiles at the Mercado Central in València"
+    }
+  },
+  "gallery": {
+    "title": "A little preview",
+    "hand": "here's a taste",
+    "intro": "A few snapshots of the two cities we're heading to.",
+    "label": "Snapshots of Madrid and València"
+  },
+  "credits": {
+    "label": "Photos via Unsplash:",
+    "by": "Photo by {name} on Unsplash"
   }
 }

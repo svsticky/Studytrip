@@ -2,6 +2,7 @@ import { html } from "../lib/html.js";
 import { pathFor } from "../routes.js";
 import { LangSwitch } from "./lang-switch.js";
 import { SponsorStrip } from "./sponsors.js";
+import { PhotoCredits } from "./gallery.js";
 
 export function Footer(ctx) {
   return html`<footer class="site-footer">
@@ -17,5 +18,6 @@ export function Footer(ctx) {
     </ul>
     ${LangSwitch(ctx)}
   </div>
+  <div class="site-footer__credits">${PhotoCredits(ctx)}</div>
 </footer>`;
 }
