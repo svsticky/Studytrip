@@ -179,3 +179,17 @@ test("costs: price per language with the sponsorship note, included items marked
 test("sponsors: iTrainee is in the middle", () => {
   assert.deepEqual(config.sponsors.map((s) => s.name), ["ChipSoft", "iTrainee", "Avisi"]);
 });
+
+test("timeline on home: all events in order, per language, with placeholders", () => {
+  const nl = read("nl", "home");
+  const en = read("en", "home");
+  assert.match(nl, /id="timeline"/);
+  const ids = [...nl.matchAll(/class="timeline__item[^"]*" data-date="([^"]+)"|class="timeline__item[^"]*">/g)].length;
+  assert.equal(ids, config.timeline.length);
+  assert.ok(nl.indexOf("Hypeborrel") < nl.indexOf("Vertrek naar Madrid"));
+  assert.match(nl, /bedrijf volgt/);
+  assert.match(en, /company to follow/);
+  assert.match(nl, /17:15–19:30/);
+  // Badges are only turned on in the browser.
+  assert.doesNotMatch(nl, /timeline__badge--next"(?! hidden)/);
+});

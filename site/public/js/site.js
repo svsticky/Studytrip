@@ -1,5 +1,6 @@
 // Study Trip 2027: interactions. Texts come from #site-data (translation files).
 import { remaining, digits, changedPositions, spokenDuration, UNITS } from "./countdown.js";
+import { timelineState, todayIn } from "./timeline.js";
 
 const data = JSON.parse(document.getElementById("site-data").textContent);
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -9,6 +10,21 @@ initMenu();
 initLanguageMemory();
 document.querySelectorAll("[data-countdown]").forEach(initCountdown);
 document.querySelectorAll("[data-carousel]").forEach(initCarousel);
+document.querySelectorAll("[data-timeline]").forEach(initTimeline);
+
+/* ---------- Timeline ---------- */
+
+// Marks events that are over and the next one, for today in Amsterdam.
+function initTimeline(list) {
+  const items = [...list.querySelectorAll(".timeline__item")];
+  const { past, next } = timelineState(items.map((li) => li.dataset.date ?? null), todayIn("Europe/Amsterdam"));
+  items.forEach((li, i) => {
+    li.classList.toggle("is-past", past[i]);
+    li.classList.toggle("is-next", i === next);
+    li.querySelector(".timeline__badge--past").hidden = !past[i];
+    li.querySelector(".timeline__badge--next").hidden = i !== next;
+  });
+}
 
 /* ---------- Mobile menu ---------- */
 

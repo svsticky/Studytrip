@@ -111,23 +111,6 @@
         "text": "Tekst over València volgt."
       }
     },
-    "datesTitle": "Zet ze in je agenda:",
-    "datesCaption": "Belangrijke data voor de studiereis",
-    "datesCols": {
-      "date": "Datum",
-      "what": "Wat",
-      "status": "Status"
-    },
-    "keyDates": {
-      "signupOpens": "Aanmelding opent",
-      "signupDeadline": "Deadline aanmelden",
-      "departure": "Vertrek naar Madrid",
-      "return": "Terug in Nederland"
-    },
-    "status": {
-      "set": "Bevestigd",
-      "tbd": "Volgt"
-    },
     "citiesHand": "eerst Madrid, dan València"
   },
   "programme": {
@@ -325,5 +308,46 @@
   "credits": {
     "label": "Foto's via Unsplash:",
     "by": "Foto van {name} op Unsplash"
+  },
+  "timeline": {
+    "title": "Op weg naar Madrid",
+    "hand": "van hypeborrel tot vertrek",
+    "intro": "Alle momenten richting de reis. Er komen er onderweg nog meer bij, dus houd deze pagina in de gaten.",
+    "label": "Tijdlijn richting de studiereis",
+    "next": "Eerstvolgende",
+    "past": "Geweest",
+    "host": "bij {company}",
+    "hostTbd": "bedrijf volgt",
+    "types": {
+      "borrel": "Borrel",
+      "lunch": "Lunchlezing",
+      "trip": "Studiereis"
+    },
+    "events": {
+      "hypeborrel": {
+        "title": "Hypeborrel"
+      },
+      "deelnemersborrel1": {
+        "title": "Deelnemersborrel"
+      },
+      "lunch1": {
+        "title": "Lunchlezing"
+      },
+      "lunch2": {
+        "title": "Lunchlezing"
+      },
+      "deelnemersborrel2": {
+        "title": "Deelnemersborrel"
+      },
+      "departure": {
+        "title": "Vertrek naar Madrid"
+      },
+      "train": {
+        "title": "Met de trein naar València"
+      },
+      "return": {
+        "title": "Terug naar Nederland"
+      }
+    }
   }
 }

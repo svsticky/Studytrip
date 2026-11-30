@@ -1877,38 +1877,150 @@ body::before {
   text-shadow: 2px 2px 0 var(--line);
 }
 
-.agenda {
+.scallop--timeline {
+  max-width: 42rem;
+}
+
+.timeline__hand {
+  margin: 0 0 0.25rem;
+  font-size: 1.375rem;
+  color: var(--maroon-soft);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.timeline__intro {
+  margin: -0.75rem 0 1.75rem;
+  color: var(--maroon-soft);
+}
+
+/* The moments, joined by a dashed line running through the date tiles. */
+.timeline {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.agenda__item {
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 2rem;
+  left: 2rem;
+  border-left: 2px dashed var(--maroon-soft);
+}
+
+.timeline__item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1.1rem;
-  padding: 1rem 0;
-  border-bottom: 1px dashed var(--maroon-soft);
+  padding: 0.85rem 0;
 }
 
-.agenda__item:last-child {
-  border-bottom: 0;
+.timeline__item .date-tile {
+  position: relative;
+  z-index: 1;
 }
 
-.agenda__item p {
+.timeline__body {
+  min-width: 0;
+}
+
+.timeline__body p {
   margin: 0;
 }
 
-.agenda__what {
+.timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.timeline__type {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
   font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--maroon-soft);
+}
+
+.timeline__badge {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.timeline__badge[hidden] {
+  display: none;
+}
+
+.timeline__badge--next {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+.timeline__badge--past {
+  border: 1px solid var(--maroon-soft);
+  color: var(--maroon-soft);
+}
+
+.timeline__title {
+  margin: 0.1rem 0 0;
+  font-family: var(--font);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--maroon);
 }
 
-.agenda__when {
+.timeline__host {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.timeline__when {
   font-size: 1.125rem;
   color: var(--ink);
+}
+
+.timeline__time {
+  font-family: var(--hand);
+  white-space: nowrap;
+}
+
+/* Trip days in gold; departure gets the big serif title. */
+.timeline__item--trip .date-tile {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--maroon);
+}
+
+.timeline__item--highlight .timeline__title {
+  font-family: var(--display);
+  font-size: 1.5rem;
+}
+
+/* The next moment stands out; moments that are over step back without
+   losing text contrast (only the tile fades, the text stays readable). */
+.timeline__item.is-next .date-tile {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.timeline__item.is-past .date-tile {
+  background: var(--line);
+  color: var(--maroon-soft);
+  box-shadow: none;
+}
+
+.timeline__item:nth-child(even) .date-tile {
+  transform: rotate(2deg);
 }
 
 .date-tile {
@@ -1924,10 +2036,6 @@ body::before {
   box-shadow: 3px 3px 0 var(--gold);
   transform: rotate(-3deg);
   line-height: 1;
-}
-
-.agenda__item:nth-child(even) .date-tile {
-  transform: rotate(2deg);
 }
 
 .date-tile__day {
@@ -1946,17 +2054,6 @@ body::before {
   color: var(--maroon-soft);
   border: 2px dashed var(--maroon-soft);
   box-shadow: none;
-}
-
-.agenda__item--highlight .date-tile {
-  background: var(--gold);
-  color: var(--ink);
-  box-shadow: 3px 3px 0 var(--maroon);
-}
-
-.agenda__item--highlight .agenda__what {
-  font-family: var(--display);
-  font-size: 1.6rem;
 }
 
 /* ---------- Boarding pass ---------- */
