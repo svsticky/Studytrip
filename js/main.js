@@ -76,7 +76,6 @@ function initBoard(config) {
       rows.next.show(secondStop.city, count, () => {
         rows.home.show(home, count, () => {
           setStatus("Confirmed", true);
-          if (!reduceMotion) confetti();
         });
       });
     });
@@ -106,7 +105,6 @@ function renderCountdown(ms) {
   $("#cd-days").textContent = Math.floor(s / 86400);
   $("#cd-hours").textContent = String(Math.floor((s / 3600) % 24)).padStart(2, "0");
   $("#cd-min").textContent = String(Math.floor((s / 60) % 60)).padStart(2, "0");
-  $("#cd-sec").textContent = String(s % 60).padStart(2, "0");
 }
 
 function setStatus(text, final = false) {
@@ -548,7 +546,7 @@ function initNav() {
 
 /* ---------- Confetti ---------- */
 
-// Bursts confetti from origin (viewport coordinates); defaults to the board area.
+// Bursts confetti from origin (viewport coordinates); defaults to the middle of the screen.
 function confetti(origin) {
   const canvas = $("#confetti");
   const ctx = canvas.getContext("2d");

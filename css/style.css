@@ -142,61 +142,6 @@ h3 {
   transform: scaleY(-1);
 }
 
-.tape {
-  position: absolute;
-  z-index: 3;
-  width: 170px;
-  height: 38px;
-  background-color: rgba(226, 186, 62, 0.88);
-  background-image: linear-gradient(rgba(80, 18, 26, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80, 18, 26, 0.1) 1px, transparent 1px);
-  background-size: 8px 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  /* torn ends */
-  clip-path: polygon(
-    0 8%, 3% 0, 97% 4%, 100% 0, 98% 30%, 100% 55%, 97% 100%, 4% 96%, 0 100%, 2% 60%
-  );
-}
-
-.tape--board-left {
-  top: -16px;
-  left: -26px;
-  transform: rotate(-30deg);
-  width: 120px;
-  height: 30px;
-}
-
-.tape--board-right {
-  top: -16px;
-  right: -26px;
-  transform: rotate(30deg);
-  width: 120px;
-  height: 30px;
-}
-
-.tape--pass {
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 150px;
-}
-
-.tape--photo-left {
-  top: -14px;
-  left: 6%;
-  transform: rotate(-6deg);
-  width: 140px;
-  height: 32px;
-}
-
-.tape--photo-right {
-  top: -14px;
-  right: 6%;
-  transform: rotate(5deg);
-  width: 140px;
-  height: 32px;
-}
-
 .pin {
   position: absolute;
   z-index: 3;
@@ -321,24 +266,6 @@ h3 {
 
 .hero__title span {
   display: block;
-}
-
-.plane {
-  width: clamp(120px, 15vw, 190px);
-  margin: 0.5rem 0 -0.5rem auto;
-  margin-right: clamp(0rem, 8vw, 10rem);
-  filter: drop-shadow(4px 8px 0 rgba(42, 11, 16, 0.4));
-  animation: float 5s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-6deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(-2deg);
-  }
 }
 
 /* ---------- Split-flap board ---------- */
@@ -499,7 +426,7 @@ h3 {
 
 .countdown__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 5.5rem));
+  grid-template-columns: repeat(3, minmax(0, 5.5rem));
   gap: 0.75rem;
   justify-content: center;
 }
@@ -918,78 +845,7 @@ h3 {
 
 /* ---------- Travel ---------- */
 
-.rail {
-  margin-top: 3.5rem;
-  margin-bottom: 2.5rem;
-  max-width: 860px;
-}
-
-.rail__caption {
-  margin: 0 0 0.5rem;
-  text-align: center;
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 1.5rem;
-  color: var(--gold);
-}
-
-.rail__scene {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(0.5rem, 2vw, 1.25rem);
-}
-
-.rail__city {
-  flex: none;
-  width: clamp(64px, 13vw, 120px);
-  text-align: center;
-  font-family: var(--display);
-  font-size: clamp(0.75rem, 2vw, 0.95rem);
-  color: var(--gold);
-}
-
-.rail__city img {
-  width: 100%;
-  margin-bottom: 0.25rem;
-}
-
 /* Rail with sleepers; the train runs on top of it */
-.rail__track {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: clamp(44px, 8vw, 70px);
-  margin-bottom: 1.5rem;
-  background: linear-gradient(var(--gold), var(--gold)) bottom 5px left / 100% 3px no-repeat,
-    repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 14px) bottom left / 100% 9px no-repeat;
-}
-
-.rail__train {
-  position: absolute;
-  bottom: 6px;
-  left: 30%;
-  width: clamp(110px, 24vw, 230px);
-  animation: ride 7s ease-in-out infinite;
-}
-
-@keyframes ride {
-  0% {
-    left: 0;
-    opacity: 0;
-    transform: translateX(-12%);
-  }
-  12%,
-  78% {
-    opacity: 1;
-  }
-  90%,
-  100% {
-    left: 100%;
-    opacity: 0;
-    transform: translateX(-88%);
-  }
-}
-
 .flight__route {
   display: flex;
   align-items: center;
@@ -1438,14 +1294,6 @@ a.partner:focus-visible {
   margin-left: -15px;
 }
 
-.tape--polaroid {
-  top: -14px;
-  left: 50%;
-  width: 110px;
-  height: 28px;
-  transform: translateX(-50%) rotate(-4deg);
-}
-
 .polaroid img {
   width: 100%;
   height: auto;
@@ -1572,25 +1420,6 @@ a.partner:focus-visible {
 
   .hero__dates {
     justify-content: center;
-  }
-
-  .plane {
-    margin: 1.5rem auto -0.5rem;
-  }
-
-  .tape--board-left,
-  .tape--board-right {
-    width: 70px;
-    height: 22px;
-    top: -12px;
-  }
-
-  .tape--board-left {
-    left: -14px;
-  }
-
-  .tape--board-right {
-    right: -14px;
   }
 
   .pass {
