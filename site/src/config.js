@@ -24,16 +24,17 @@ export const config = {
     price: 649, // may still drop with extra sponsorship (costs.priceNote)
     deposit: null,
     paymentDeadline: null,
-    // included: true / false / null (not confirmed yet)
+    // included: true / false / null (not confirmed yet; shown as a third list)
     items: [
       { id: "flights", included: true },
       { id: "train", included: true },
       { id: "accommodation", included: true },
-      { id: "visits", included: null },
       { id: "dayTrips", included: true },
-      { id: "transport", included: null },
-      { id: "meals", included: null },
       { id: "insurance", included: true },
+      { id: "universityVisit", included: true },
+      { id: "companyVisit", included: true },
+      { id: "transport", included: false },
+      { id: "meals", included: false },
     ],
   },
 

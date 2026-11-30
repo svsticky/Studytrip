@@ -206,35 +206,6 @@ main:focus {
   line-height: 1.5;
 }
 
-.status {
-  display: inline-block;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.status--set,
-.status--yes {
-  background: var(--maroon);
-  color: var(--cream);
-}
-
-.status--no {
-  background: var(--line);
-  color: var(--ink);
-}
-
-.status--tbd {
-  border: 1px dashed var(--maroon-soft);
-  color: var(--maroon-soft);
-  background: var(--cream-2);
-}
-
 /* ---------- Header ---------- */
 
 .site-header {
@@ -1080,35 +1051,6 @@ main:focus {
   margin-bottom: 0.75rem;
 }
 
-/* Tables (costs) */
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-}
-
-.table th,
-.table td {
-  padding: 0.9rem 0.75rem 0.9rem 0;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
-}
-
-.table thead th {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--maroon-soft);
-  border-bottom: 2px solid var(--maroon);
-}
-
-.table tbody th {
-  font-weight: 600;
-  color: var(--ink);
-}
-
 /* ---------- Programme ---------- */
 
 .days {
@@ -1258,18 +1200,94 @@ main:focus {
   font-size: 1rem;
 }
 
-.table {
-  max-width: 40rem;
+/* Included / not included: two paper lists side by side. */
+.packing {
+  display: grid;
+  gap: 2rem 1.75rem;
+  max-width: 56rem;
 }
 
-/* Dutch labels run longer; let them wrap instead of widening the page. */
-.table .status {
-  white-space: normal;
+@media (min-width: 48rem) {
+  .packing {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    align-items: start;
+  }
 }
 
-.table th {
-  overflow-wrap: anywhere;
-  hyphens: auto;
+.packing__list {
+  padding: 2rem 1.5rem 1.5rem;
+  transform: rotate(-0.8deg);
+}
+
+.packing__list--excluded {
+  transform: rotate(0.8deg);
+}
+
+.packing__title {
+  margin-bottom: 1rem;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 1.875rem;
+  color: var(--maroon);
+}
+
+.packing__note {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.9375rem;
+  color: var(--maroon-soft);
+}
+
+.packing__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.packing__item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.packing__item:last-child {
+  border-bottom: 0;
+}
+
+.packing__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.packing__list--included .packing__mark {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.packing__list--excluded .packing__mark {
+  border: 2px solid var(--maroon-soft);
+  color: var(--maroon-soft);
+}
+
+.packing__list--excluded .packing__item {
+  font-weight: 500;
+  color: var(--maroon-soft);
+}
+
+.packing__list--pending .packing__mark {
+  border: 2px dashed var(--maroon-soft);
+  color: var(--maroon-soft);
 }
 
 /* ---------- Sign-up ---------- */

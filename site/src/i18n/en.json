@@ -155,27 +155,26 @@
     "deposit": "Deposit",
     "paymentDeadline": "Pay by",
     "includedTitle": "What's included?",
-    "includedCaption": "Parts of the trip and whether they're included in the price",
-    "cols": {
-      "item": "Item",
-      "included": "Included"
-    },
-    "yes": "Yes",
-    "no": "No",
     "items": {
       "flights": "Flights",
       "train": "Train from Madrid to València",
       "accommodation": "Two places to stay, one of them a hotel",
-      "visits": "Company and university visits",
       "dayTrips": "Day trip",
       "transport": "Local public transport",
       "meals": "Meals",
-      "insurance": "Insurance"
+      "insurance": "Insurance",
+      "universityVisit": "A university visit",
+      "companyVisit": "A company visit"
     },
     "questions": "Questions about paying?",
     "questionsLink": "Get in touch",
     "receipt": "Receipt",
-    "priceNote": "This may still come down if we find extra sponsorship."
+    "priceNote": "This may still come down if we find extra sponsorship.",
+    "hand": "the packing list",
+    "includedList": "Included",
+    "excludedList": "Not included",
+    "excludedNote": "You pay for these yourself.",
+    "pendingList": "Not confirmed yet"
   },
   "signup": {
     "title": "Sign up",

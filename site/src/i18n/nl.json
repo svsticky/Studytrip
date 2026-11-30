@@ -155,27 +155,26 @@
     "deposit": "Aanbetaling",
     "paymentDeadline": "Uiterlijk betalen op",
     "includedTitle": "Wat is inbegrepen?",
-    "includedCaption": "Onderdelen van de reis en of ze bij de prijs zitten",
-    "cols": {
-      "item": "Onderdeel",
-      "included": "Inbegrepen"
-    },
-    "yes": "Ja",
-    "no": "Nee",
     "items": {
       "flights": "Vliegreis",
       "train": "Treinreis van Madrid naar València",
       "accommodation": "Twee verblijven, waarvan één hotel",
-      "visits": "Bedrijfs- en universiteitsbezoeken",
       "dayTrips": "Dagtrip",
       "transport": "Openbaar vervoer ter plekke",
       "meals": "Maaltijden",
-      "insurance": "Verzekering"
+      "insurance": "Verzekering",
+      "universityVisit": "Een universiteitsbezoek",
+      "companyVisit": "Een bedrijfsbezoek"
     },
     "questions": "Vragen over betalen?",
     "questionsLink": "Neem contact op",
     "receipt": "Bonnetje",
-    "priceNote": "Dit bedrag kan nog lager uitvallen als er extra sponsoring bijkomt."
+    "priceNote": "Dit bedrag kan nog lager uitvallen als er extra sponsoring bijkomt.",
+    "hand": "het inpaklijstje",
+    "includedList": "Zit erin",
+    "excludedList": "Zit er niet in",
+    "excludedNote": "Hiervoor betaal je zelf.",
+    "pendingList": "Nog niet bevestigd"
   },
   "signup": {
     "title": "Aanmelden",

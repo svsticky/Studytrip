@@ -163,7 +163,17 @@ test("costs: price per language with the sponsorship note, included items marked
   assert.ok(en.includes("€649.00"));
   assert.match(nl, /extra sponsoring/);
   assert.match(en, /extra sponsorship/);
-  assert.equal((nl.match(/status--yes/g) ?? []).length, config.costs.items.filter((i) => i.included === true).length);
+  const listItems = (html, key) => {
+    const start = html.indexOf(`packing__list--${key}`);
+    if (start === -1) return 0;
+    const end = html.indexOf("</section>", start);
+    return (html.slice(start, end).match(/class="packing__item"/g) ?? []).length;
+  };
+  assert.equal(listItems(nl, "included"), config.costs.items.filter((i) => i.included === true).length);
+  assert.equal(listItems(nl, "excluded"), config.costs.items.filter((i) => i.included === false).length);
+  // No "not confirmed" list while every item is decided.
+  assert.equal(nl.includes("packing__list--pending"), config.costs.items.some((i) => i.included === null));
+  assert.doesNotMatch(nl, /<table/);
 });
 
 test("sponsors: iTrainee is in the middle", () => {
