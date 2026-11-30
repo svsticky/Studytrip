@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "siteName": "Studiereis 2027",
+    "description": "Van 17 tot en met 26 april 2027 gaat Sticky op studiereis naar Madrid en València.",
+    "pageTitle": "{page} · Studiereis 2027 Madrid & València"
+  },
+  "a11y": {
+    "skip": "Ga naar de inhoud",
+    "menu": "Menu",
+    "mainNav": "Hoofdmenu",
+    "langNav": "Taal",
+    "external": "(opent een externe website)",
+    "home": "Studiereis 2027, naar de homepage"
+  },
+  "lang": {
+    "nl": "Nederlands",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Home",
+    "programme": "Programma",
+    "costs": "Kosten",
+    "signup": "Aanmelden",
+    "faq": "FAQ",
+    "contact": "Contact"
+  },
+  "tbd": {
+    "generic": "nog niet bekend",
+    "amount": "bedrag volgt",
+    "date": "datum volgt",
+    "time": "tijd volgt",
+    "programme": "Programma volgt",
+    "text": "tekst volgt",
+    "status": "nog niet bevestigd"
+  },
+  "hero": {
+    "title": "Madrid & València",
+    "intro": "Tien dagen, twee steden en één groep. In april 2027 trekken we met Sticky eerst door Madrid en daarna naar València.",
+    "cta": "Meld je aan",
+    "carousel": "Hoogtepunten van de reis",
+    "carouselRole": "carrousel",
+    "slideRole": "dia",
+    "prev": "Vorige",
+    "next": "Volgende",
+    "pause": "Carrousel pauzeren",
+    "play": "Carrousel afspelen",
+    "slideOf": "{n} van {total}",
+    "slides": {
+      "madrid": {
+        "label": "Madrid",
+        "alt": "Placeholderfoto van Madrid"
+      },
+      "valencia": {
+        "label": "València",
+        "alt": "Placeholderfoto van València"
+      },
+      "cac": {
+        "label": "Ciudad de las Artes y las Ciencias",
+        "alt": "Placeholderfoto van de Ciudad de las Artes y las Ciencias in València"
+      },
+      "retiro": {
+        "label": "Parque del Retiro",
+        "alt": "Placeholderfoto van het Retiropark in Madrid"
+      },
+      "fallas": {
+        "label": "Fallas-sfeer",
+        "alt": "Placeholderfoto met de sfeer van Las Fallas in València"
+      },
+      "beach": {
+        "label": "Strand",
+        "alt": "Placeholderfoto van het strand bij València"
+      }
+    },
+    "hand": "Zet 'm in je agenda!"
+  },
+  "countdown": {
+    "title": "Vertrek",
+    "label": "Aftellen tot vertrek",
+    "units": {
+      "days": "dagen",
+      "hours": "uren",
+      "minutes": "min",
+      "seconds": "sec"
+    },
+    "words": {
+      "days": {
+        "one": "dag",
+        "other": "dagen"
+      },
+      "hours": {
+        "one": "uur",
+        "other": "uur"
+      },
+      "minutes": {
+        "one": "minuut",
+        "other": "minuten"
+      }
+    },
+    "spoken": "Nog {time} tot vertrek op {date}.",
+    "static": "Vertrek op {date}.",
+    "done": "WE ZIJN ONDERWEG",
+    "doneSpoken": "We zijn onderweg!"
+  },
+  "home": {
+    "citiesTitle": "Twee steden, tien dagen",
+    "citiesIntro": "We beginnen in Madrid en reizen halverwege met de trein naar València. Het volledige programma staat per dag op de programmapagina.",
+    "cityLink": "Bekijk het programma",
+    "cities": {
+      "madrid": {
+        "title": "Madrid",
+        "text": "Tekst over Madrid volgt."
+      },
+      "valencia": {
+        "title": "València",
+        "text": "Tekst over València volgt."
+      }
+    },
+    "datesTitle": "Zet ze in je agenda:",
+    "datesCaption": "Belangrijke data voor de studiereis",
+    "datesCols": {
+      "date": "Datum",
+      "what": "Wat",
+      "status": "Status"
+    },
+    "keyDates": {
+      "signupOpens": "Aanmelding opent",
+      "signupDeadline": "Deadline aanmelden",
+      "departure": "Vertrek naar Madrid",
+      "return": "Terug in Nederland"
+    },
+    "status": {
+      "set": "Bevestigd",
+      "tbd": "Volgt"
+    },
+    "citiesHand": "eerst Madrid, dan València"
+  },
+  "programme": {
+    "title": "Programma",
+    "eyebrow": "Per dag",
+    "intro": "Hier zie je per dag waar we zijn. We vullen het programma aan zodra bezoeken en activiteiten vaststaan.",
+    "dayLabel": "Dag {n}",
+    "cityDates": "{range}",
+    "cities": {
+      "madrid": "Madrid",
+      "valencia": "València"
+    },
+    "items": {
+      "flightOut": "Vlucht Amsterdam – Madrid",
+      "train": "Trein van Madrid naar València",
+      "flightBack": "Vlucht València – Amsterdam"
+    }
+  },
+  "costs": {
+    "title": "Kosten",
+    "eyebrow": "Wat je betaalt",
+    "intro": "Hier staat wat de reis kost en wat je daarvoor krijgt. Bedragen die nog niet vaststaan vullen we zo snel mogelijk in.",
+    "summaryTitle": "Overzicht",
+    "price": "Deelnameprijs",
+    "deposit": "Aanbetaling",
+    "paymentDeadline": "Uiterlijk betalen op",
+    "includedTitle": "Wat is inbegrepen?",
+    "includedCaption": "Onderdelen van de reis en of ze bij de prijs zitten",
+    "cols": {
+      "item": "Onderdeel",
+      "included": "Inbegrepen"
+    },
+    "yes": "Ja",
+    "no": "Nee",
+    "items": {
+      "flights": "Vluchten heen en terug",
+      "train": "Trein Madrid – València",
+      "accommodation": "Overnachtingen",
+      "visits": "Bedrijfs- en universiteitsbezoeken",
+      "dayTrips": "Dagtrips",
+      "transport": "Openbaar vervoer ter plekke",
+      "meals": "Maaltijden",
+      "insurance": "Reisverzekering"
+    },
+    "questions": "Vragen over betalen?",
+    "questionsLink": "Neem contact op",
+    "receipt": "Bonnetje"
+  },
+  "signup": {
+    "title": "Aanmelden",
+    "eyebrow": "Mee op reis",
+    "intro": "Je meldt je aan via een apart aanmeldformulier. Hieronder zie je hoe dat gaat.",
+    "closedTitle": "De aanmelding is nog niet open",
+    "closedText": "Zodra je je kunt aanmelden, staat hier de knop naar het formulier.",
+    "opens": "Aanmelding opent",
+    "deadline": "Deadline",
+    "openTitle": "De aanmelding is open",
+    "button": "Naar het aanmeldformulier",
+    "stepsTitle": "Zo werkt het",
+    "steps": {
+      "read": "Lees wat de reis kost en wat er inbegrepen is.",
+      "form": "Vul het aanmeldformulier in.",
+      "next": "Daarna hoor je van ons wat de volgende stap is."
+    },
+    "privacy": "Het formulier staat op een externe website. Lees daar hoe je gegevens worden gebruikt.",
+    "faqHint": "Nog vragen? Kijk bij de veelgestelde vragen."
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "eyebrow": "FAQ & praktische info",
+    "intro": "Staat je vraag er niet tussen? Neem dan contact met ons op.",
+    "practicalTitle": "Praktisch",
+    "practical": {
+      "time": {
+        "title": "Tijdzone",
+        "text": "Spanje zit in dezelfde tijdzone als Nederland."
+      },
+      "money": {
+        "title": "Geld",
+        "text": "In Spanje betaal je met de euro."
+      },
+      "language": {
+        "title": "Taal",
+        "text": "Je hoort vooral Spaans. In València spreken mensen ook Valenciaans."
+      },
+      "power": {
+        "title": "Stopcontacten",
+        "text": "Dezelfde stekkers als in Nederland, dus je hebt geen verloopstekker nodig."
+      }
+    },
+    "questionsTitle": "Vragen",
+    "empty": "Er staan nog geen vragen. Neem contact op als je iets wilt weten.",
+    "items": {
+      "when": {
+        "q": "Wanneer is de reis?",
+        "a": "Van {range}. We beginnen in Madrid en reizen daarna door naar València."
+      },
+      "who": {
+        "q": "Wie organiseert de reis?",
+        "a": "De studiereiscommissie van Stichting Sticky."
+      },
+      "cost": {
+        "q": "Wat kost de reis?",
+        "a": "Dat lees je op de kostenpagina. Bedragen die nog niet vaststaan, vullen we daar aan."
+      },
+      "signup": {
+        "q": "Hoe meld ik me aan?",
+        "a": "Via het aanmeldformulier. Op de aanmeldpagina zie je wanneer de aanmelding opent."
+      },
+      "documents": {
+        "q": "Welke reisdocumenten heb ik nodig?",
+        "a": "Informatie over reisdocumenten volgt."
+      },
+      "luggage": {
+        "q": "Hoeveel bagage mag ik meenemen?",
+        "a": "Informatie over bagage volgt zodra de vluchten vaststaan."
+      }
+    },
+    "contactLink": "Naar contact"
+  },
+  "contact": {
+    "title": "Contact",
+    "eyebrow": "Vragen?",
+    "intro": "Heb je een vraag over de reis? Stuur de studiereiscommissie een bericht.",
+    "email": "E-mail",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "organiser": "Georganiseerd door de studiereiscommissie van Stichting Sticky.",
+    "contact": "Contact",
+    "faq": "FAQ"
+  },
+  "root": {
+    "choose": "Kies je taal"
+  },
+  "ticket": {
+    "title": "Jouw ticket",
+    "intro": "Tien dagen, twee steden. Lees eerst wat de reis kost en wat er inbegrepen is, en meld je dan aan.",
+    "label": "Boardingpass voor de studiereis",
+    "class": "Studieklasse",
+    "passenger": "Passagier",
+    "passengerValue": "Jij?",
+    "departure": "Vertrek",
+    "return": "Terug",
+    "seat": "Stoel",
+    "seatValue": "Raam, natuurlijk",
+    "boarding": "Instappen",
+    "costs": "Bekijk de kosten"
+  }
+}

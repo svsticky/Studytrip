@@ -1,0 +1,31 @@
+import { html } from "../lib/html.js";
+import { pathFor } from "../routes.js";
+import { formatDateRange } from "../lib/format.js";
+import { ButtonLink } from "./button.js";
+import { Carousel, slideImage } from "./carousel.js";
+import { FlapBoard } from "./flap-board.js";
+import { Tape, Swoosh, Plane, Waves } from "./deco.js";
+
+// Full-width hero: photo background that follows the active carousel card,
+// heading, intro, CTA and countdown on the left, carousel on the right.
+export function Hero(ctx) {
+  const { trip, slides } = ctx.config;
+  const backgrounds = slides.map(
+    (slide, i) => html`<img class="hero__bg-img${i === 0 ? " is-active" : ""}" data-bg="${slide.id}" src="${slideImage(slide.id, "hero")}" alt="" ${i === 0 ? "" : html`loading="lazy"`} />`
+  );
+  return html`<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">${backgrounds}</div>
+  ${Tape("hero-left")}${Tape("hero-right")}${Waves("hero")}
+  <div class="hero__inner">
+    <div class="hero__text">
+      <h1 class="hero__title" id="hero-title">${ctx.t("hero.title")}</h1>
+      <p class="hero__hand">${ctx.t("hero.hand")}${Swoosh()}</p>
+      <p class="hero__dates">${formatDateRange(trip.start, trip.end, ctx.locale)}</p>
+      <p class="hero__intro">${ctx.t("hero.intro")}</p>
+      <div class="hero__cta">${ButtonLink(ctx, { href: pathFor(ctx.lang, "signup"), label: ctx.t("hero.cta") })}</div>
+      <div class="hero__board">${Tape("board-left")}${Tape("board-right")}${FlapBoard(ctx)}</div>
+    </div>
+    <div class="hero__carousel">${Plane("hero")}${Carousel(ctx)}</div>
+  </div>
+</section>`;
+}

@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "siteName": "Study Trip 2027",
+    "description": "From 17 to 26 April 2027, Sticky goes on a study trip to Madrid and València.",
+    "pageTitle": "{page} · Study Trip 2027 Madrid & València"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main menu",
+    "langNav": "Language",
+    "external": "(opens an external website)",
+    "home": "Study Trip 2027, go to the home page"
+  },
+  "lang": {
+    "nl": "Nederlands",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Home",
+    "programme": "Programme",
+    "costs": "Costs",
+    "signup": "Sign up",
+    "faq": "FAQ",
+    "contact": "Contact"
+  },
+  "tbd": {
+    "generic": "not known yet",
+    "amount": "amount to follow",
+    "date": "date to follow",
+    "time": "time to follow",
+    "programme": "Programme to follow",
+    "text": "text to follow",
+    "status": "not confirmed yet"
+  },
+  "hero": {
+    "title": "Madrid & València",
+    "intro": "Ten days, two cities, one group. In April 2027 we're off with Sticky to explore Madrid first, then València.",
+    "cta": "Sign up",
+    "carousel": "Trip highlights",
+    "carouselRole": "carousel",
+    "slideRole": "slide",
+    "prev": "Previous",
+    "next": "Next",
+    "pause": "Pause carousel",
+    "play": "Play carousel",
+    "slideOf": "{n} of {total}",
+    "slides": {
+      "madrid": {
+        "label": "Madrid",
+        "alt": "Placeholder photo of Madrid"
+      },
+      "valencia": {
+        "label": "València",
+        "alt": "Placeholder photo of València"
+      },
+      "cac": {
+        "label": "City of Arts and Sciences",
+        "alt": "Placeholder photo of the City of Arts and Sciences in València"
+      },
+      "retiro": {
+        "label": "Retiro Park",
+        "alt": "Placeholder photo of Retiro Park in Madrid"
+      },
+      "fallas": {
+        "label": "Fallas spirit",
+        "alt": "Placeholder photo capturing the spirit of Las Fallas in València"
+      },
+      "beach": {
+        "label": "Beach",
+        "alt": "Placeholder photo of the beach near València"
+      }
+    },
+    "hand": "Save the date!"
+  },
+  "countdown": {
+    "title": "Departure",
+    "label": "Countdown to departure",
+    "units": {
+      "days": "days",
+      "hours": "hours",
+      "minutes": "min",
+      "seconds": "sec"
+    },
+    "words": {
+      "days": {
+        "one": "day",
+        "other": "days"
+      },
+      "hours": {
+        "one": "hour",
+        "other": "hours"
+      },
+      "minutes": {
+        "one": "minute",
+        "other": "minutes"
+      }
+    },
+    "spoken": "{time} to go until we leave on {date}.",
+    "static": "We leave on {date}.",
+    "done": "WE'RE ON OUR WAY",
+    "doneSpoken": "We're on our way!"
+  },
+  "home": {
+    "citiesTitle": "Two cities, ten days",
+    "citiesIntro": "We start in Madrid and take the train to València halfway through. The programme page has the full plan, day by day.",
+    "cityLink": "See the programme",
+    "cities": {
+      "madrid": {
+        "title": "Madrid",
+        "text": "Text about Madrid to follow."
+      },
+      "valencia": {
+        "title": "València",
+        "text": "Text about València to follow."
+      }
+    },
+    "datesTitle": "Save the dates:",
+    "datesCaption": "Key dates for the study trip",
+    "datesCols": {
+      "date": "Date",
+      "what": "What",
+      "status": "Status"
+    },
+    "keyDates": {
+      "signupOpens": "Sign-up opens",
+      "signupDeadline": "Sign-up deadline",
+      "departure": "Departure for Madrid",
+      "return": "Back in the Netherlands"
+    },
+    "status": {
+      "set": "Confirmed",
+      "tbd": "To follow"
+    },
+    "citiesHand": "Madrid first, then València"
+  },
+  "programme": {
+    "title": "Programme",
+    "eyebrow": "Day by day",
+    "intro": "Here's where we'll be each day. We'll fill in the programme as visits and activities are confirmed.",
+    "dayLabel": "Day {n}",
+    "cityDates": "{range}",
+    "cities": {
+      "madrid": "Madrid",
+      "valencia": "València"
+    },
+    "items": {
+      "flightOut": "Flight Amsterdam – Madrid",
+      "train": "Train from Madrid to València",
+      "flightBack": "Flight València – Amsterdam"
+    }
+  },
+  "costs": {
+    "title": "Costs",
+    "eyebrow": "What you pay",
+    "intro": "What the trip costs and what you get for it. We'll add any amounts that aren't fixed yet as soon as we can.",
+    "summaryTitle": "Overview",
+    "price": "Trip price",
+    "deposit": "Deposit",
+    "paymentDeadline": "Pay by",
+    "includedTitle": "What's included?",
+    "includedCaption": "Parts of the trip and whether they're included in the price",
+    "cols": {
+      "item": "Item",
+      "included": "Included"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "items": {
+      "flights": "Return flights",
+      "train": "Train Madrid – València",
+      "accommodation": "Accommodation",
+      "visits": "Company and university visits",
+      "dayTrips": "Day trips",
+      "transport": "Local public transport",
+      "meals": "Meals",
+      "insurance": "Travel insurance"
+    },
+    "questions": "Questions about paying?",
+    "questionsLink": "Get in touch",
+    "receipt": "Receipt"
+  },
+  "signup": {
+    "title": "Sign up",
+    "eyebrow": "Join the trip",
+    "intro": "You sign up through a separate form. Here's how it works.",
+    "closedTitle": "Sign-up isn't open yet",
+    "closedText": "As soon as you can sign up, you'll find the button to the form right here.",
+    "opens": "Sign-up opens",
+    "deadline": "Deadline",
+    "openTitle": "Sign-up is open",
+    "button": "Go to the sign-up form",
+    "stepsTitle": "How it works",
+    "steps": {
+      "read": "Check what the trip costs and what's included.",
+      "form": "Fill in the sign-up form.",
+      "next": "We'll then let you know what happens next."
+    },
+    "privacy": "The form is on an external website. Check there how your details are used.",
+    "faqHint": "Still have questions? Have a look at the FAQ."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "eyebrow": "FAQ & practical info",
+    "intro": "Can't find your question? Just get in touch.",
+    "practicalTitle": "Practical",
+    "practical": {
+      "time": {
+        "title": "Time zone",
+        "text": "Spain is in the same time zone as the Netherlands."
+      },
+      "money": {
+        "title": "Money",
+        "text": "Spain uses the euro."
+      },
+      "language": {
+        "title": "Language",
+        "text": "You'll mostly hear Spanish. In València people also speak Valencian."
+      },
+      "power": {
+        "title": "Plugs",
+        "text": "Same plugs as in the Netherlands, so no adapter needed."
+      }
+    },
+    "questionsTitle": "Questions",
+    "empty": "No questions here yet. Get in touch if you'd like to know something.",
+    "items": {
+      "when": {
+        "q": "When is the trip?",
+        "a": "From {range}. We start in Madrid and then travel on to València."
+      },
+      "who": {
+        "q": "Who organises the trip?",
+        "a": "The study trip committee of Stichting Sticky."
+      },
+      "cost": {
+        "q": "How much does the trip cost?",
+        "a": "See the costs page. We'll add any amounts that aren't fixed yet there."
+      },
+      "signup": {
+        "q": "How do I sign up?",
+        "a": "Through the sign-up form. The sign-up page shows when sign-up opens."
+      },
+      "documents": {
+        "q": "Which travel documents do I need?",
+        "a": "Information about travel documents will follow."
+      },
+      "luggage": {
+        "q": "How much luggage can I bring?",
+        "a": "Luggage information will follow once the flights are booked."
+      }
+    },
+    "contactLink": "Go to contact"
+  },
+  "contact": {
+    "title": "Contact",
+    "eyebrow": "Questions?",
+    "intro": "Got a question about the trip? Send the study trip committee a message.",
+    "email": "Email",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "organiser": "Organised by the study trip committee of Stichting Sticky.",
+    "contact": "Contact",
+    "faq": "FAQ"
+  },
+  "root": {
+    "choose": "Choose your language"
+  },
+  "ticket": {
+    "title": "Your ticket",
+    "intro": "Ten days, two cities. Check what the trip costs and what's included first, then sign up.",
+    "label": "Boarding pass for the study trip",
+    "class": "Study class",
+    "passenger": "Passenger",
+    "passengerValue": "You?",
+    "departure": "Departure",
+    "return": "Return",
+    "seat": "Seat",
+    "seatValue": "Window, obviously",
+    "boarding": "Boarding",
+    "costs": "See the costs"
+  }
+}
