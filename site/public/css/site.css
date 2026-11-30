@@ -1558,28 +1558,6 @@ body::before {
     linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1px);
 }
 
-.tape--hero-left,
-.tape--hero-right {
-  display: none;
-}
-
-@media (min-width: 64rem) {
-  .tape--hero-left {
-    display: block;
-    top: calc(var(--header-h) + 0.5rem);
-    left: -2rem;
-    width: 13rem;
-    transform: rotate(-8deg);
-  }
-  .tape--hero-right {
-    display: block;
-    bottom: 2.5rem;
-    right: -2.5rem;
-    width: 15rem;
-    transform: rotate(6deg);
-  }
-}
-
 .tape--board-left,
 .tape--board-right {
   top: -0.9rem;
@@ -1679,8 +1657,11 @@ body::before {
   stroke-linecap: round;
 }
 
+/* Shrink-wrap the board so the tapes sit on its own corners. */
 .hero__board {
   position: relative;
+  width: fit-content;
+  max-width: 100%;
   transform: rotate(-1.2deg);
 }
 

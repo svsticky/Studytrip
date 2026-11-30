@@ -22,7 +22,7 @@ export function Hero(ctx) {
   );
   return html`<section class="hero" aria-labelledby="hero-title">
   <div class="hero__bg" aria-hidden="true">${backgrounds}</div>
-  ${Tape("hero-left")}${Tape("hero-right")}${Waves("hero")}
+  ${Waves("hero")}
   <div class="hero__inner">
     <div class="hero__text">
       <h1 class="hero__title" id="hero-title"><span class="hero__title-line">${ctx.t("hero.titleLine1")}</span> <span class="hero__title-line">${ctx.t("hero.titleLine2")}</span></h1>
