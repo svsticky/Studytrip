@@ -25,7 +25,7 @@ export function Hero(ctx) {
   ${Tape("hero-left")}${Tape("hero-right")}${Waves("hero")}
   <div class="hero__inner">
     <div class="hero__text">
-      <h1 class="hero__title" id="hero-title">${ctx.t("hero.title")}</h1>
+      <h1 class="hero__title" id="hero-title"><span class="hero__title-line">${ctx.t("hero.titleLine1")}</span> <span class="hero__title-line">${ctx.t("hero.titleLine2")}</span></h1>
       <p class="hero__hand">${ctx.t("hero.hand")}${Swoosh()}</p>
       <p class="hero__dates">${formatDateRange(trip.start, trip.end, ctx.locale)}</p>
       <p class="hero__intro">${ctx.t("hero.intro")}</p>

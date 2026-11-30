@@ -65,7 +65,9 @@
         "label": "Mercado Central"
       }
     },
-    "hand": "Save the date!"
+    "hand": "Save the date!",
+    "titleLine1": "Madrid &",
+    "titleLine2": "València"
   },
   "countdown": {
     "title": "Departure",

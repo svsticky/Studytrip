@@ -65,7 +65,9 @@
         "label": "Mercado Central"
       }
     },
-    "hand": "Zet 'm in je agenda!"
+    "hand": "Zet 'm in je agenda!",
+    "titleLine1": "Madrid &",
+    "titleLine2": "València"
   },
   "countdown": {
     "title": "Vertrek",

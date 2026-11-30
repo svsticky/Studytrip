@@ -173,7 +173,6 @@ function makeLeaf(half, char) {
 /* ---------- Carousel ---------- */
 
 function initCarousel(root) {
-  const track = root.querySelector(".carousel__track");
   const viewport = root.querySelector(".carousel__viewport");
   const slides = [...root.querySelectorAll(".carousel__slide")];
   const cards = slides.map((slide) => slide.querySelector(".carousel__card"));
@@ -182,7 +181,7 @@ function initCarousel(root) {
   const nextBtn = root.querySelector("[data-carousel-next]");
   const toggleBtn = root.querySelector("[data-carousel-toggle]");
   const backgrounds = [...document.querySelectorAll(".hero__bg-img")];
-  const AUTOPLAY_MS = 6000;
+  const AUTOPLAY_MS = 5000;
 
   let index = 0;
   let timer = null;
@@ -195,25 +194,25 @@ function initCarousel(root) {
 
   const go = (to, { announce = false, focus = false } = {}) => {
     index = (to + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    // Place every card relative to the active one: 0 in the centre, -1 left,
+    // +1 right, the rest hidden further out. Moving "next" slides the row to
+    // the left, so the carousel runs left to right through the cards.
+    const n = slides.length;
+    slides.forEach((slide, i) => {
+      const k = ((i - index + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
+      slide.style.setProperty("--k", String(k));
+      slide.classList.toggle("is-active", k === 0);
+      slide.classList.toggle("is-side", Math.abs(k) === 1);
+      slide.classList.toggle("is-far", Math.abs(k) > 1);
+    });
     // Roving tabindex: Tab reaches one card, the arrow keys move between them.
     cards.forEach((card, i) => (card.tabIndex = i === index ? 0 : -1));
     backgrounds.forEach((bg) => bg.classList.toggle("is-active", bg.dataset.bg === slides[index].dataset.slide));
-    position();
     if (announce) {
       const label = slides[index].querySelector(".carousel__label").textContent;
       status.textContent = `${label}, ${data.carousel.slideOf.replace("{n}", index + 1).replace("{total}", slides.length)}`;
     }
     if (focus) cards[index].focus({ preventScroll: true });
-  };
-
-  // Slide the active card to the left edge of the viewport. Widths change while
-  // the active card grows, so measure after layout.
-  const position = () => {
-    requestAnimationFrame(() => {
-      const offset = slides[index].offsetLeft - slides[0].offsetLeft;
-      track.style.transform = `translateX(${-offset}px)`;
-    });
   };
 
   const autoplayAllowed = () => !reducedMotion() && !userPaused && !hovering && !focusWithin && !document.hidden;
@@ -262,7 +261,6 @@ function initCarousel(root) {
   });
   document.addEventListener("visibilitychange", schedule);
   motionQuery.addEventListener("change", () => (syncToggle(), schedule()));
-  window.addEventListener("resize", position);
 
   // Swipe: a horizontal drag of 40px or more moves one card and cancels the click.
   let startX = null;

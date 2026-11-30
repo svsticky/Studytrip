@@ -524,6 +524,13 @@ main:focus {
   font-size: clamp(2.5rem, 11vw, 5.25rem);
   line-height: 1.02;
   letter-spacing: -0.01em;
+  hyphens: manual;
+}
+
+/* "Madrid &" and "València" each on their own line, never hyphenated. */
+.hero__title-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero__dates {
@@ -584,6 +591,11 @@ main:focus {
     gap: 3rem;
   }
 
+  /* More room between the text column and the left edge. */
+  .hero__text {
+    padding-left: clamp(1rem, 3vw, 3rem);
+  }
+
   .hero::before {
     background: linear-gradient(90deg, color-mix(in srgb, var(--maroon-deep) 90%, transparent) 0%, color-mix(in srgb, var(--maroon-deep) 82%, transparent) 45%, color-mix(in srgb, var(--maroon-deep) 45%, transparent) 75%, color-mix(in srgb, var(--maroon-deep) 30%, transparent) 100%);
   }
@@ -593,9 +605,7 @@ main:focus {
     margin-top: 2rem;
   }
 
-  /* Carousel bleeds off the right edge, like the template. */
   .hero__carousel {
-    margin-right: calc(-1 * var(--gutter) - max(0px, (100vw - 90rem) / 2));
     min-width: 0;
   }
 }
@@ -616,7 +626,8 @@ main:focus {
 
 @media (min-width: 64rem) {
   .flapboard {
-    --flap-w: 2.6rem;
+    /* Scales with the text column so the board never outgrows its frame. */
+    --flap-w: clamp(1.8rem, 2.4vw, 2.6rem);
   }
 }
 
@@ -766,7 +777,7 @@ main:focus {
   display: flex;
   justify-content: flex-end;
   gap: 0.6rem;
-  margin: 0 var(--gutter) 1rem 0;
+  margin: 0 0.5rem 0.25rem 0;
 }
 
 .carousel__btn {
@@ -801,34 +812,84 @@ main:focus {
   display: inline;
 }
 
+/* Card width and the distance between card centres. The three visible cards
+   (active plus one each side, scaled down) always fit inside the viewport. */
+.carousel {
+  --card-w: clamp(9rem, 48vw, 16rem);
+  --step: calc(var(--card-w) * 0.5);
+}
+
+@media (min-width: 48rem) {
+  .carousel {
+    --step: calc(var(--card-w) * 0.62);
+  }
+}
+
+@media (min-width: 64rem) {
+  .carousel {
+    --card-w: clamp(13rem, 20vw, 17rem);
+    --step: calc(var(--card-w) * 0.7);
+  }
+}
+
+/* Without JS: a plain scrollable row. */
 .carousel__viewport {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 0.5rem 0 0.5rem 0.5rem;
-  margin-left: -0.5rem;
-}
-
-.js .carousel__viewport {
-  overflow: hidden;
-  touch-action: pan-y;
+  padding: 1.5rem 0.5rem 0.75rem;
 }
 
 .carousel__track {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  transition: transform 0.6s var(--ease);
 }
 
 .carousel__slide {
   flex: none;
-  width: clamp(9.5rem, 40vw, 14rem);
-  scroll-snap-align: start;
-  transition: width 0.6s var(--ease);
+  width: var(--card-w);
+  scroll-snap-align: center;
 }
 
-.carousel__slide.is-active {
-  width: clamp(12rem, 56vw, 18rem);
+/* With JS: cards are stacked around the centre. Each slide gets --k, its
+   place relative to the active card (0 = centre, -1 left, 1 right). Only
+   transform and opacity animate, so nothing reflows mid-slide and the jump
+   from the last card back to the first is just one more step. */
+.js .carousel__viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.js .carousel__track {
+  position: relative;
+  display: block;
+  height: calc(var(--card-w) * 1.25 + 4.5rem);
+}
+
+.js .carousel__slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(calc(-50% + var(--k, 0) * var(--step))) scale(var(--s, 1));
+  transform-origin: 50% 40%;
+  transition: transform 0.7s var(--ease), opacity 0.7s var(--ease);
+}
+
+.js .carousel__slide.is-active {
+  --s: 1;
+  z-index: 3;
+}
+
+.js .carousel__slide.is-side {
+  --s: 0.8;
+  z-index: 2;
+}
+
+.js .carousel__slide.is-far {
+  --s: 0.65;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Polaroid: cream frame, photo, handwritten caption on the active card. */
@@ -897,22 +958,6 @@ main:focus {
 /* Tape only on the active polaroid. */
 .carousel__slide:not(.is-active) .tape--polaroid {
   display: none;
-}
-
-.carousel__viewport {
-  padding-top: 1.5rem;
-}
-
-@media (min-width: 64rem) {
-  .carousel__slide {
-    width: 15rem;
-  }
-  .carousel__slide.is-active {
-    width: 18rem;
-  }
-  .carousel__controls {
-    margin-right: calc(var(--gutter) + max(0px, (100vw - 90rem) / 2));
-  }
 }
 
 /* ---------- Page header (other pages) ---------- */
