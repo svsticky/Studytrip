@@ -5,7 +5,7 @@ import { ButtonLink } from "./button.js";
 import { Carousel } from "./carousel.js";
 import { Picture } from "./picture.js";
 import { FlapBoard } from "./flap-board.js";
-import { Tape, Swoosh, Plane, Waves } from "./deco.js";
+import { Tape, Swoosh, Waves } from "./deco.js";
 
 // Full-width hero: photo background that follows the active carousel card,
 // heading, intro, CTA and countdown on the left, carousel on the right.
@@ -32,7 +32,7 @@ export function Hero(ctx) {
       <div class="hero__cta">${ButtonLink(ctx, { href: pathFor(ctx.lang, "signup"), label: ctx.t("hero.cta") })}</div>
       <div class="hero__board">${Tape("board-left")}${Tape("board-right")}${FlapBoard(ctx)}</div>
     </div>
-    <div class="hero__carousel">${Plane("hero")}${Carousel(ctx)}</div>
+    <div class="hero__carousel">${Carousel(ctx)}</div>
   </div>
 </section>`;
 }

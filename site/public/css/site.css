@@ -1684,17 +1684,29 @@ body::before {
   fill: var(--maroon);
 }
 
-.plane--hero {
+/* On the ticket section, flying past the heading towards the boarding pass. */
+.ticket-intro {
+  position: relative;
+}
+
+.plane--ticket {
   display: none;
 }
 
-@media (min-width: 64rem) {
-  .plane--hero {
+@media (min-width: 48rem) {
+  .plane--ticket {
     display: block;
     top: -0.5rem;
-    left: 0;
-    width: 9rem;
+    right: -9rem;
+    width: 8.5rem;
     transform: rotate(-8deg);
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .plane--ticket {
+    right: -4rem;
+    width: 6.5rem;
   }
 }
 
@@ -2031,7 +2043,7 @@ body::before {
 
 .pass__code {
   font-family: var(--display);
-  font-size: clamp(1.6rem, 6vw, 2.75rem);
+  font-size: clamp(1.4rem, 3.6vw, 2.75rem);
   line-height: 1;
   color: var(--maroon);
 }

@@ -4,7 +4,7 @@ import { formatDate, formatDateRange } from "../lib/format.js";
 import { Hero } from "../components/hero.js";
 import { Section } from "../components/section.js";
 import { BoardingPass } from "../components/boarding-pass.js";
-import { Tape, Pin, Waves } from "../components/deco.js";
+import { Tape, Pin, Waves, Plane } from "../components/deco.js";
 import { Tbd } from "../components/tbd.js";
 import { SponsorWall } from "../components/sponsors.js";
 import { Gallery } from "../components/gallery.js";
@@ -47,6 +47,7 @@ export function home(ctx) {
   </div>`;
 
   const ticket = html`<div class="ticket-intro">
+    ${Plane("ticket")}
     <h2 class="section__title section__title--shadow" id="ticket-title">${ctx.t("ticket.title")}</h2>
     <p>${ctx.t("ticket.intro")}</p>
   </div>
