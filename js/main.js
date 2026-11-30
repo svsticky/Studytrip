@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   bindTripInfo(config.trip);
   initBoard(config);
-  renderTimeline(config.timeline ?? []);
+  renderTimeline(config.timeline ?? [], config.trip.start.slice(0, 10));
   renderJourney(config.journey ?? []);
   renderStays(config.stays ?? []);
   renderDayTrips(config.dayTrips ?? []);
@@ -134,37 +134,219 @@ function cardHead(title, pill, isPlaceholder = false) {
   return h("div", "card__head", heading, pill ? h("span", "pill", pill) : null);
 }
 
-function renderTimeline(items) {
+/* ---------- Timeline ---------- */
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+// Creates an SVG element with the given attributes.
+function svg(tag, attrs = {}, ...children) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  el.append(...children);
+  return el;
+}
+
+// Line-art icons (64×64, stroked) shown in a medallion when an event has no image.
+const EVENT_ICONS = {
+  borrel: [
+    "M20 10h24l-2 16a10 10 0 0 1-20 0z",
+    "M32 36v16",
+    "M22 54h20",
+    "M21 18h22",
+  ],
+  lunch: ["M20 8v18a6 6 0 0 0 12 0V8", "M26 8v48", "M44 8c-6 4-6 18 0 22v26"],
+  inhouse: ["M12 56V20l20-10 20 10v36", "M8 56h48", "M24 56V40h16v16", "M22 26h4M38 26h4M22 32h4M38 32h4"],
+  // Top view of a plane, nose up; turned to point up-right (see ICON_TRANSFORMS).
+  trip: [
+    "M32 6c2.4 0 3.6 2.6 3.6 6v12.5L54 35v5l-18.4-5.5V46l6 4.5V55L32 52l-9.6 3v-4.5l6-4.5V34.5L10 40v-5l18.4-10.5V12c0-3.4 1.2-6 3.6-6z",
+  ],
+  default: ["M32 8l6 18h18l-15 11 6 18-15-11-15 11 6-18L8 26h18z"],
+};
+
+const ICON_TRANSFORMS = {
+  trip: "rotate(45 32 32)",
+};
+
+function medallion(item, index) {
+  const art = h("div", "stop__art");
+  art.setAttribute("aria-hidden", "true");
+
+  const disc = h("div", "stop__disc");
+  if (item.image) {
+    // Photos fill the circle; illustrations sit inside it.
+    const img = h("img", item.imageStyle === "illustration" ? "stop__img stop__img--illustration" : "stop__img");
+    img.src = item.image;
+    img.alt = "";
+    img.loading = "lazy";
+    disc.append(img);
+  } else {
+    const paths = EVENT_ICONS[item.type] ?? EVENT_ICONS.default;
+    disc.append(
+      svg(
+        "svg",
+        { class: "stop__icon", viewBox: "0 0 64 64" },
+        svg("g", { transform: ICON_TRANSFORMS[item.type] ?? "" }, ...paths.map((d) => svg("path", { d })))
+      )
+    );
+  }
+
+  // Event type written along the outside of the circle, like "BORREL •".
+  const label = (EVENT_TYPES[item.type] ?? item.type ?? "").toUpperCase();
+  const arcId = `stop-arc-${index}`;
+  const ring = svg(
+    "svg",
+    { class: "stop__ring", viewBox: "0 0 200 200" },
+    svg("path", { id: arcId, d: "M6 100a94 94 0 0 0 188 0", fill: "none" }),
+    svg(
+      "text",
+      {},
+      svg("textPath", { href: `#${arcId}`, startOffset: "50%", "text-anchor": "middle" }, label ? `${label} •` : "")
+    )
+  );
+
+  art.append(disc, ring);
+  return art;
+}
+
+function renderTimeline(items, departureDate) {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Amsterdam" });
   const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date));
   const next = sorted.find((item) => item.date >= today);
+  const list = $("#timeline-list");
 
-  $("#timeline-list").append(
-    ...sorted.map((item) => {
-      const classes = ["timeline__item"];
-      if (item.type === "trip") classes.push("timeline__item--trip");
+  list.append(
+    ...sorted.map((item, index) => {
+      const classes = ["stop"];
+      if (item.type === "trip") classes.push("stop--trip");
+      if (item.date === departureDate && item.type === "trip") classes.push("stop--departure");
       if (item.date < today) classes.push("is-past");
       if (item === next) classes.push("is-next");
 
       const label = EVENT_TYPES[item.type] ?? item.type;
-      const meta = [label, item.time].filter(Boolean).join(" · ");
-      const time = h("time", "pill", formatDate(item.date));
+      const time = h("time", "stop__date", formatDate(item.date, { day: "numeric", month: "short" }));
       time.dateTime = item.date;
+      const year = h("span", "stop__year", item.date.slice(0, 4));
+      const meta = [item.time].filter(Boolean).join(" · ");
 
       return h(
         "li",
         classes.join(" "),
+        medallion(item, index),
         h(
-          "article",
-          "card",
-          h("div", "card__head", h("h3", "card__title", item.title), time),
-          item === next ? h("p", "timeline__next", "Next up") : null,
-          meta ? h("p", "card__meta", meta) : null,
-          item.description ? h("p", "card__text", item.description) : null
+          "div",
+          "stop__text",
+          item === next ? h("p", "stop__next", "Next up") : null,
+          h("p", "stop__when", time, " ", year),
+          h("h3", "stop__title", item.title),
+          label ? h("p", "sr-only", label) : null,
+          meta ? h("p", "stop__meta", meta) : null,
+          item.description ? h("p", "stop__desc", item.description) : null
         )
       );
     })
   );
+
+  initTimelinePath(
+    list,
+    sorted.map((item) => item.date),
+    today
+  );
+}
+
+// Draws the line through the medallions: solid for the part already travelled,
+// dotted for what is still ahead, with a "Today" marker in between.
+// The whole line is revealed while scrolling. Geometry lives in timeline-path.js.
+function initTimelinePath(list, dates, today) {
+  const stops = [...list.querySelectorAll(".stop")];
+  if (stops.length === 0) return;
+
+  const revealPath = svg("path", { class: "timeline__reveal" });
+  const mask = svg("mask", { id: "timeline-reveal", maskUnits: "userSpaceOnUse" }, revealPath);
+  const pastPath = svg("path", { class: "timeline__path" });
+  const futurePath = svg("path", { class: "timeline__path timeline__path--ahead" });
+  const marker = svg("circle", { class: "timeline__today", r: 7 });
+  const markerLabel = svg("text", { class: "timeline__today-label" }, "Today");
+  const canvas = svg(
+    "svg",
+    { class: "timeline__line", "aria-hidden": "true", focusable: "false" },
+    svg("defs", {}, mask),
+    svg("g", { mask: "url(#timeline-reveal)" }, futurePath, pastPath, marker, markerLabel)
+  );
+  const wrap = list.parentElement;
+  wrap.prepend(canvas);
+
+  const location = todayLocation(dates, today);
+  let length = 0;
+  let centres = [];
+
+  const layout = () => {
+    const box = wrap.getBoundingClientRect();
+    const { width, height } = box;
+    canvas.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    for (const [key, value] of Object.entries({ x: -40, y: -40, width: width + 80, height: height + 80 })) {
+      mask.setAttribute(key, value);
+    }
+
+    centres = stops.map((stop) => {
+      const r = stop.querySelector(".stop__disc").getBoundingClientRect();
+      return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+    });
+
+    const segments = timelineSegments(centres, height);
+    const { past, future, point } = splitAtToday(segments, location);
+    pastPath.setAttribute("d", segmentsToPath(past));
+    futurePath.setAttribute("d", segmentsToPath(future));
+    marker.setAttribute("cx", point.x);
+    marker.setAttribute("cy", point.y);
+    // Label on the roomier side of the marker.
+    const leftSide = point.x > width / 2;
+    markerLabel.setAttribute("x", point.x + (leftSide ? -14 : 14));
+    markerLabel.setAttribute("y", point.y + 5);
+    markerLabel.setAttribute("text-anchor", leftSide ? "end" : "start");
+
+    revealPath.setAttribute("d", segmentsToPath(segments));
+    length = revealPath.getTotalLength();
+    revealPath.style.strokeDasharray = `${length}`;
+    update();
+  };
+
+  const update = () => {
+    if (reduceMotion) {
+      revealPath.style.strokeDashoffset = "0";
+      stops.forEach((stop) => stop.classList.add("is-reached"));
+      return;
+    }
+    // The line is drawn down to roughly 70% of the viewport height.
+    const box = wrap.getBoundingClientRect();
+    const reach = window.innerHeight * 0.7 - box.top;
+    const progress = Math.max(0, Math.min(1, reach / box.height));
+    revealPath.style.strokeDashoffset = `${length * (1 - progress)}`;
+    stops.forEach((stop, i) => stop.classList.toggle("is-reached", reach >= centres[i].y - 40));
+    celebrateDeparture();
+  };
+
+  // Confetti bursts from the departure (17 April) medallion the first time the line reaches it.
+  const departure = list.querySelector(".stop--departure");
+  let celebrated = false;
+  const celebrateDeparture = () => {
+    if (!departure || celebrated || !departure.classList.contains("is-reached")) return;
+    celebrated = true;
+    const r = departure.querySelector(".stop__disc").getBoundingClientRect();
+    confetti({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  };
+
+  let frame = 0;
+  const schedule = (fn) => () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fn);
+  };
+
+  layout();
+  new ResizeObserver(schedule(layout)).observe(wrap);
+  window.addEventListener("scroll", schedule(update), { passive: true });
+  // Web fonts and images change the layout after first paint.
+  document.fonts?.ready.then(layout);
+  list.querySelectorAll("img").forEach((img) => img.addEventListener("load", schedule(layout)));
 }
 
 function detail(label, value) {
@@ -366,7 +548,8 @@ function initNav() {
 
 /* ---------- Confetti ---------- */
 
-function confetti() {
+// Bursts confetti from origin (viewport coordinates); defaults to the board area.
+function confetti(origin) {
   const canvas = $("#confetti");
   const ctx = canvas.getContext("2d");
   const dpr = window.devicePixelRatio || 1;
@@ -375,11 +558,12 @@ function confetti() {
   canvas.width = w * dpr;
   canvas.height = h * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const from = origin ?? { x: w / 2, y: h * 0.45 };
 
   const colors = ["#e2ba3e", "#f0d27a", "#e8b50a", "#f6f0e1", "#fffbee", "#8c2f3a"];
   const pieces = Array.from({ length: 180 }, () => ({
-    x: w / 2 + (Math.random() - 0.5) * 120,
-    y: h * 0.45,
+    x: from.x + (Math.random() - 0.5) * 120,
+    y: from.y,
     vx: (Math.random() - 0.5) * 16,
     vy: Math.random() * -16 - 4,
     size: Math.random() * 7 + 4,

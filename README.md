@@ -12,6 +12,8 @@ and no dependencies.
 index.html          Page layout, sections and recap
 css/style.css       Styling (Madrid & València house style)
 js/main.js          Departure board, countdown, confetti, programme rendering
+js/timeline-path.js Geometry of the winding timeline line (pure functions)
+test/               Tests for timeline-path.js: run `node --test`
 data/trip.json      Trip dates, stops and programme content
 assets/             Logos and images
 assets/brand/       Studytrip 2027 logos and city illustrations
@@ -50,6 +52,11 @@ shows "TBA" or "To be announced" instead.
     "description": null
   }
   ```
+
+  Each event gets a round medallion. Add `"image"` with a photo path to show a
+  photo (shown in black and white); add `"imageStyle": "illustration"` as well
+  for line art such as `assets/brand/madrid.png`, which is shown smaller on the
+  maroon circle. Without an image, the medallion shows an icon for the `type`.
 
 - **Travel** (`journey`): the flights and the train between Madrid and València.
   Fill in `date`, `departure`, `arrival` and `number` per leg.
