@@ -280,5 +280,12 @@
     "seatValue": "Window, obviously",
     "boarding": "Boarding",
     "costs": "See the costs"
+  },
+  "sponsors": {
+    "title": "Our sponsors",
+    "hand": "huge thanks to",
+    "intro": "These companies support the 2027 study trip.",
+    "footer": "With thanks to our sponsors",
+    "logo": "{name} logo"
   }
 }

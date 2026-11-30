@@ -93,3 +93,25 @@ test("FAQ shows an empty state without questions", () => {
   const ctx = { lang: "en", locale: "en-GB", t: createTranslator(loadDictionary("en"), "en"), page: "faq", config };
   assert.match(String(FaqList(ctx, [])), /No questions here yet/);
 });
+
+test("sponsors: wall on both home pages, logo row in the footer of every page", () => {
+  for (const lang of config.languages) {
+    assert.match(read(lang, "home"), /id="sponsors"/);
+    for (const page of PAGES) {
+      const html = read(lang, page);
+      const footer = html.slice(html.indexOf('<footer class="site-footer">'));
+      for (const s of config.sponsors) {
+        assert.ok(footer.includes(`src="/static/sponsors/${s.logo}"`), `${lang}/${page}: ${s.name} logo`);
+        assert.ok(footer.includes(`${s.name}</span>`), `${lang}/${page}: ${s.name} name`);
+      }
+    }
+  }
+  for (const s of config.sponsors) assert.ok(existsSync(join(out, "static/sponsors", s.logo)), s.logo);
+});
+
+test("sponsors: nothing is rendered without sponsors", async () => {
+  const { SponsorWall, SponsorStrip } = await import("../src/components/sponsors.js");
+  const ctx = { lang: "nl", locale: "nl-NL", t: createTranslator(loadDictionary("nl"), "nl"), page: "home", config: { ...config, sponsors: [] } };
+  assert.equal(SponsorWall(ctx), "");
+  assert.equal(SponsorStrip(ctx), "");
+});

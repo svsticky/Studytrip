@@ -6,6 +6,7 @@ import { Section } from "../components/section.js";
 import { BoardingPass } from "../components/boarding-pass.js";
 import { Tape, Pin, Waves } from "../components/deco.js";
 import { Tbd } from "../components/tbd.js";
+import { SponsorWall } from "../components/sponsors.js";
 
 export function home(ctx) {
   const { cities, keyDates } = ctx.config;
@@ -49,6 +50,7 @@ export function home(ctx) {
   return {
     overlayHeader: true,
     main: html`${Hero(ctx)}
+${SponsorWall(ctx)}
 ${Section(ctx, { id: "cities", title: ctx.t("home.citiesTitle"), intro: ctx.t("home.citiesIntro"), body: cityCards })}
 <section class="section section--maroon section--note" aria-labelledby="dates-title">${Waves("note")}<div class="container">${note}</div></section>
 ${Section(ctx, { id: "ticket", tone: "light", body: ticket, headingId: "ticket-title" })}`,

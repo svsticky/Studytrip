@@ -39,6 +39,16 @@ export const config = {
 
   contact: { email: null, instagram: null },
 
+  // Sponsors, shown below the hero on home and in the footer of every page.
+  // logo: file in site/assets/sponsors/ (official logos from each sponsor's
+  // own website), with its pixel size. tone "dark" puts the logo on a dark
+  // tile, for negative (white) logos. url: null for no link.
+  sponsors: [
+    { name: "ChipSoft", logo: "chipsoft.svg", width: 260, height: 72, tone: "light", url: null },
+    { name: "Avisi", logo: "avisi.png", width: 1929, height: 501, tone: "light", url: null },
+    { name: "iTrainee", logo: "itrainee.webp", width: 414, height: 123, tone: "dark", url: null },
+  ],
+
   // Days of the trip. `items` refer to programme.items.* in the translation files;
   // days without items show "programme to follow".
   days: [

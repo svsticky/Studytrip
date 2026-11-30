@@ -41,6 +41,9 @@ export function build(outDir = join(here, "dist")) {
     cpSync(join(here, "../assets/brand", file), join(outDir, "static/brand", file));
   }
   cpSync(join(here, "../favicon.ico"), join(outDir, "favicon.ico"));
+  for (const sponsor of config.sponsors) {
+    cpSync(join(here, "assets/sponsors", sponsor.logo), join(outDir, "static/sponsors", sponsor.logo));
+  }
   write("static/css/tokens.css", tokensCss());
 
   // Placeholder photos. Labels are place names, the same in both languages.

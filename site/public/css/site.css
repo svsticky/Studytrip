@@ -2126,6 +2126,148 @@ body::before {
   padding-top: 2.25rem;
 }
 
+/* ---------- Sponsors ---------- */
+
+.section--sponsors {
+  text-align: center;
+}
+
+.section--sponsors .section__intro {
+  margin-inline: auto;
+}
+
+.sponsors__hand {
+  margin: 0 0 0.25rem;
+  transform-origin: center;
+}
+
+/* Taped polaroids with the logo and the name. */
+.sponsor-wall {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.sponsor {
+  position: relative;
+  display: block;
+  width: clamp(14rem, 72vw, 17rem);
+  padding: 0.6rem 0.6rem 0.4rem;
+  background: var(--cream);
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  transform: rotate(-3deg);
+  transition: transform 0.25s var(--ease);
+}
+
+.sponsor-wall li:nth-child(even) .sponsor {
+  transform: rotate(2.5deg);
+}
+
+a.sponsor:hover {
+  transform: rotate(0) translateY(-4px);
+}
+
+/* Logo tile: landscape, logo centred with breathing room. */
+.sponsor__tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: 1.25rem 1.5rem;
+  border-radius: 2px;
+}
+
+.sponsor__tile--light,
+.sponsor-mini__tile--light {
+  background: var(--cream-2);
+}
+
+.sponsor__tile--dark,
+.sponsor-mini__tile--dark {
+  background: var(--maroon-deep);
+}
+
+.sponsor__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sponsor__name {
+  display: block;
+  padding-top: 0.4rem;
+  font-family: var(--hand);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+/* Footer row on every page. */
+.sponsor-strip {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin: 0 auto 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--cream) 20%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.sponsor-strip__title {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.375rem;
+  color: var(--gold);
+}
+
+.sponsor-strip__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.sponsor-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sponsor-mini__tile {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+/* In the dark footer the dark tile needs an edge to read as a tile. */
+.sponsor-mini__tile--dark {
+  outline: 1px solid color-mix(in srgb, var(--cream) 30%, transparent);
+}
+
+.sponsor-mini__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+a.sponsor-mini:hover .sponsor-mini__name {
+  color: var(--gold);
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

@@ -280,5 +280,12 @@
     "seatValue": "Raam, natuurlijk",
     "boarding": "Instappen",
     "costs": "Bekijk de kosten"
+  },
+  "sponsors": {
+    "title": "Onze sponsoren",
+    "hand": "met dank aan",
+    "intro": "Deze bedrijven steunen de studiereis van 2027.",
+    "footer": "Met dank aan onze sponsoren",
+    "logo": "Logo van {name}"
   }
 }

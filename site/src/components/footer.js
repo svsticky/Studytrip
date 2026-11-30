@@ -1,9 +1,11 @@
 import { html } from "../lib/html.js";
 import { pathFor } from "../routes.js";
 import { LangSwitch } from "./lang-switch.js";
+import { SponsorStrip } from "./sponsors.js";
 
 export function Footer(ctx) {
   return html`<footer class="site-footer">
+  ${SponsorStrip(ctx)}
   <div class="site-footer__inner">
     <div class="site-footer__brand">
       <img src="/static/brand/sticky-head-gold.svg" alt="" width="40" height="40" />
