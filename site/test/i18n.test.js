@@ -25,7 +25,7 @@ test("both languages use the same {variables} per key", () => {
   for (const key of leafKeys(nl)) assert.deepEqual(vars(tn(key)), vars(te(key)), key);
 });
 
-test("every slide, city, cost item and timeline event has texts", () => {
+test("every slide, city, cost item, programme item, timeline event and trip has texts", () => {
   for (const dict of [nl, en]) {
     for (const s of config.slides) assert.ok(dict.hero.slides[s.id]?.label, `slide label ${s.id}`);
     for (const p of photos) assert.ok(dict.photos[p.id]?.alt, `photo alt ${p.id}`);
@@ -35,9 +35,11 @@ test("every slide, city, cost item and timeline event has texts", () => {
     for (const i of config.costs.items) assert.ok(dict.costs.items[i.id], i.id);
     for (const e of config.timeline) {
       assert.ok(dict.timeline.events[e.id]?.title, `timeline title ${e.id}`);
-      assert.ok(dict.timeline.types[e.type], `timeline type ${e.type}`);
     }
-    for (const day of config.days) for (const item of day.items) assert.ok(dict.programme.items[item], item);
+    for (const p of config.programme) assert.ok(dict.programme.items[p.item], p.item);
+    for (const trip of config.pastTrips) {
+      assert.ok(dict.recap.trips[trip.id]?.city && dict.recap.trips[trip.id]?.country, `trip ${trip.id}`);
+    }
   }
 });
 

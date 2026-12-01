@@ -829,53 +829,6 @@ main:focus {
   position: relative;
 }
 
-.carousel__controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  margin: 0 0.5rem 0.25rem 0;
-}
-
-/* Icon buttons from the button system: 52px, filling cream on hover. */
-.carousel__btn {
-  display: inline-grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--cream) 70%, transparent);
-  background: color-mix(in srgb, var(--flap-bg) 35%, transparent);
-  color: var(--cream);
-  cursor: pointer;
-  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
-}
-
-.carousel__btn:hover {
-  background: var(--cream);
-  border-color: var(--cream);
-  color: var(--ink);
-}
-
-.carousel__btn:focus-visible {
-  outline: 3px dashed var(--gold);
-  outline-offset: 4px;
-  border-radius: 50%;
-  box-shadow: none;
-}
-
-.carousel__btn[hidden] {
-  display: none;
-}
-
-.carousel__icon-play,
-.carousel.is-paused .carousel__icon-pause {
-  display: none;
-}
-
-.carousel.is-paused .carousel__icon-play {
-  display: inline;
-}
-
 /* Card width and the distance between card centres. The three visible cards
    (active plus one each side, scaled down) always fit inside the viewport. */
 .carousel {
@@ -960,6 +913,7 @@ main:focus {
 .carousel__card {
   position: relative;
   display: block;
+  margin: 0;
   padding: 0.5rem 0.5rem 0.6rem;
   background: var(--cream-2);
   color: var(--ink);
@@ -980,10 +934,6 @@ main:focus {
 
 .carousel__slide.is-active .carousel__card {
   --tilt: -1deg;
-}
-
-.carousel__card:hover {
-  transform: rotate(0deg) translateY(-4px);
 }
 
 .carousel__img img {
@@ -1170,34 +1120,14 @@ main:focus {
 }
 
 .day-row__date {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.day-row__n {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--maroon-soft);
-}
-
-.day-row__full {
   font-weight: 600;
   color: var(--maroon);
 }
 
-.day-row__full::first-letter {
+.day-row__date::first-letter {
   text-transform: uppercase;
 }
 
-.day-row__items {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
 /* ---------- Sign-up ---------- */
 
@@ -1781,29 +1711,57 @@ body::before {
   color: var(--maroon-soft);
 }
 
-/* The moments, joined by a dashed line running through the date tiles. */
+/* The moments, joined by a dashed line running through the date tiles. Each
+   item draws its own piece of line, so it also works in two columns. */
 .timeline {
-  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 2rem;
-  bottom: 2rem;
-  left: 2rem;
-  border-left: 2px dashed var(--maroon-soft);
 }
 
 .timeline__item {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 1.1rem;
-  padding: 0.85rem 0;
+  gap: 0.9rem;
+  padding: 0.4rem 0;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.5rem;
+  border-left: 2px dashed var(--maroon-soft);
+}
+
+.timeline__item:first-child::before {
+  top: 50%;
+}
+
+.timeline__item:last-child::before {
+  bottom: 50%;
+}
+
+/* Wide screens: two columns, filled top to bottom (--rows is set in the HTML). */
+@media (min-width: 52rem) {
+  .scallop--timeline {
+    max-width: 58rem;
+  }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows), auto);
+    grid-auto-flow: column;
+    column-gap: 2.5rem;
+  }
+  .timeline__item.is-col-start::before {
+    top: 50%;
+  }
+  .timeline__item.is-col-end::before {
+    bottom: 50%;
+  }
 }
 
 .timeline__item .date-tile {
@@ -1819,28 +1777,15 @@ body::before {
   margin: 0;
 }
 
-.timeline__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.6rem;
-}
-
-.timeline__type {
-  font-family: var(--mono);
+.timeline__badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--maroon-soft);
-}
-
-.timeline__badge {
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
   line-height: 1.5;
+  vertical-align: 0.15em;
 }
 
 .timeline__badge[hidden] {
@@ -1858,9 +1803,9 @@ body::before {
 }
 
 .timeline__title {
-  margin: 0.1rem 0 0;
+  margin: 0;
   font-family: var(--font);
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--maroon);
@@ -1872,12 +1817,11 @@ body::before {
 }
 
 .timeline__when {
-  font-size: 1.125rem;
+  font-size: 0.9375rem;
   color: var(--ink);
 }
 
 .timeline__time {
-  font-family: var(--hand);
   white-space: nowrap;
 }
 
@@ -1890,7 +1834,7 @@ body::before {
 
 .timeline__item--highlight .timeline__title {
   font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 /* The next moment stands out; moments that are over step back without
@@ -1941,6 +1885,20 @@ body::before {
   color: var(--maroon-soft);
   border: 2px dashed var(--maroon-soft);
   box-shadow: none;
+}
+
+/* Smaller tiles in the timeline. */
+.timeline .date-tile {
+  width: 3rem;
+  height: 3rem;
+}
+
+.timeline .date-tile__day {
+  font-size: 1.2rem;
+}
+
+.timeline .date-tile__month {
+  font-size: 0.6875rem;
 }
 
 /* ---------- Boarding pass ---------- */
@@ -2153,23 +2111,19 @@ body::before {
   color: var(--maroon-soft);
 }
 
-.pass__perk ul {
-  list-style: none;
+.pass__perk-items {
   margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.2rem;
   font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
-.pass__perk li {
-  display: flex;
-  gap: 0.45rem;
+/* Items are lowercase so they read as one line; the first one starts with a capital. */
+.pass__perk-items::first-letter {
+  text-transform: uppercase;
 }
 
 .pass__mark {
-  flex: none;
-  width: 1rem;
+  margin-right: 0.4rem;
   font-weight: 700;
   color: var(--maroon);
 }
@@ -2532,28 +2486,135 @@ a.sponsor-mini:hover {
   color: var(--gold);
 }
 
-.recap-hero__logo {
-  justify-self: start;
-  width: min(16rem, 70%);
-  height: auto;
-  padding: 0.75rem;
-  background: var(--cream);
-  border-radius: 6px;
-  box-shadow: var(--shadow);
-  transform: rotate(-4deg);
+.recap-hero__intro {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  color: var(--cream);
 }
 
 @media (min-width: 48rem) {
   .recap-hero {
     padding: calc(var(--header-h) + 5rem) 0 5.5rem;
   }
-  .recap-hero__inner {
-    grid-template-columns: 1fr auto;
+}
+
+/* Overview: one card per previous trip. Trips without photos show their
+   airport code on maroon, like a luggage tag. */
+.trip-grid {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 40rem) {
+  .trip-grid {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   }
-  .recap-hero__logo {
-    justify-self: end;
-    width: 18rem;
+}
+
+.trip-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.6rem 1.25rem;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.trip-card:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.trip-card:nth-child(even) {
+  transform: rotate(0.7deg);
+}
+
+.trip-card__photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.trip-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trip-card__photo--code {
+  display: grid;
+  place-items: center;
+  background: var(--maroon);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.trip-card__body {
+  padding: 1rem 0.65rem 0;
+}
+
+.trip-card__body p {
+  margin: 0;
+}
+
+.trip-card__year {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--maroon-soft);
+}
+
+.trip-card__title {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.trip-card__country {
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  color: var(--maroon-soft);
+}
+
+.trip-card__body .trip-card__dates {
+  margin: 0.75rem 0 1rem;
+  font-weight: 600;
+}
+
+/* Tokyo 2026: logo next to the story, then facts and album. */
+.recap-story {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .recap-story:not(.recap-story--text) {
+    grid-template-columns: 14rem 1fr;
   }
+}
+
+.recap-story__logo {
+  width: min(14rem, 70%);
+  height: auto;
+  padding: 0.6rem;
+  background: var(--cream-2);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  transform: rotate(-4deg);
+}
+
+.recap-album__title {
+  margin: 3rem 0 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
 }
 
 /* Lead text and the trip in four facts, as stamped ticket stubs. */
@@ -2649,61 +2710,6 @@ a.sponsor-mini:hover {
   display: block;
   aspect-ratio: auto;
   object-fit: fill;
-}
-
-/* Teaser on home: three fixed columns of two photos each (see RECAP_TEASER).
-   Tablets show the first two columns, phones the first. */
-.recap-columns {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: 2rem;
-}
-
-.recap-columns__col {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1.75rem;
-  align-content: start;
-}
-
-.recap-columns .polaroid-photo {
-  padding: 0.6rem;
-}
-
-.recap-columns .polaroid-photo__img img {
-  display: block;
-  aspect-ratio: auto;
-  object-fit: fill;
-}
-
-/* Middle column sits a bit lower, like photos pinned up by hand. */
-.recap-columns__col:nth-child(2) {
-  padding-top: 2.5rem;
-}
-
-.recap-columns__col:nth-child(n + 2) {
-  display: none;
-}
-
-@media (min-width: 30rem) {
-  .recap-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .recap-columns__col:nth-child(2) {
-    display: grid;
-  }
-}
-
-@media (min-width: 64rem) {
-  .recap-columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.25rem;
-  }
-  .recap-columns__col:nth-child(3) {
-    display: grid;
-  }
 }
 
 .recap-teaser__more {

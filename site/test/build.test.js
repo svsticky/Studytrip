@@ -115,6 +115,15 @@ test("photos: alt text per language, webp source, lazy below the fold", () => {
   assert.equal(eager.length, 3, eager.join("\n"));
 });
 
+test("the hero carousel shows photos without links or buttons", () => {
+  for (const lang of config.languages) {
+    const home = read(lang, "home");
+    const carousel = home.slice(home.indexOf("data-carousel"), home.indexOf("data-carousel-status"));
+    assert.equal((carousel.match(/<figure class="carousel__card polaroid">/g) ?? []).length, config.slides.length, lang);
+    assert.doesNotMatch(carousel, /<a |<button/, lang);
+  }
+});
+
 test("the footer has no photo credits", () => {
   for (const lang of config.languages) for (const page of PAGES) {
     const html = read(lang, page);
@@ -196,10 +205,10 @@ test("timeline on home: all events in order, per language, with placeholders", (
   const ids = [...nl.matchAll(/class="timeline__item[^"]*" data-date="([^"]+)"|class="timeline__item[^"]*">/g)].length;
   assert.equal(ids, config.timeline.length);
   assert.ok(nl.indexOf("Hypeborrel") < nl.indexOf("Vertrek naar Madrid"));
-  assert.match(nl, /Lunchlezing <span class="timeline__host">bij ChipSoft<\/span>/);
-  assert.match(en, /Lunch lecture <span class="timeline__host">at ChipSoft<\/span>/);
+  assert.match(nl, /Lunchlezing <span class="timeline__host">van ChipSoft<\/span>/);
+  assert.match(en, /Lunch lecture <span class="timeline__host">by ChipSoft<\/span>/);
   assert.match(nl, /25 februari 2027<span class="timeline__time">, 11:00–12:30/);
-  assert.match(nl, /bij iTrainee/);
+  assert.match(nl, /van iTrainee/);
   assert.match(nl, /17:15–19:30/);
   // Badges are only turned on in the browser.
   assert.doesNotMatch(nl, /timeline__badge--next"(?! hidden)/);
@@ -223,69 +232,84 @@ test("home: the boarding pass shows the price and what is and isn't included", (
   for (const item of config.costs.items.filter((i) => i.included !== null)) {
     assert.ok(pass(nl).includes(nlDict.costs.items[item.id]), item.id);
   }
-  // The pass comes before the city cards, the timeline and the recap teaser.
+  // The pass comes before the city cards, the timeline and the previous trips.
   assert.ok(nl.indexOf('class="pass"') < nl.indexOf('id="programme"'));
   assert.ok(nl.indexOf('id="programme"') < nl.indexOf('id="timeline"'));
-  assert.ok(nl.indexOf('id="timeline"') < nl.indexOf('id="recap"'));
-  // The FAQ comes last, after the Tokyo teaser.
-  assert.ok(nl.indexOf('id="recap"') < nl.indexOf('id="faq"'));
+  assert.ok(nl.indexOf('id="timeline"') < nl.indexOf('id="previous"'));
+  // The FAQ comes last, after the previous trips.
+  assert.ok(nl.indexOf('id="previous"') < nl.indexOf('id="faq"'));
 });
 
-test("programme: every day under its city on home, the carousel links to the cities", () => {
+test("programme: only planned items, under their city on home", () => {
   for (const lang of config.languages) {
+    const dict = loadDictionary(lang);
     const home = read(lang, "home");
     for (const city of config.cities) {
       const start = home.indexOf(`<article class="city-card paper-card" id="${city.id}"`);
       assert.ok(start !== -1, `${lang}: ${city.id}`);
       const card = home.slice(start, home.indexOf("</article>", start));
-      assert.equal((card.match(/class="day-row"/g) ?? []).length, config.days.filter((d) => d.city === city.id).length, `${lang}: ${city.id}`);
+      const items = config.programme.filter((p) => p.city === city.id);
+      assert.equal((card.match(/class="day-row"/g) ?? []).length, items.length, `${lang}: ${city.id}`);
+      for (const p of items) assert.ok(card.includes(dict.programme.items[p.item]), `${lang}: ${p.item}`);
     }
-    for (const slide of config.slides) assert.ok(home.includes(`href="${pathFor(lang, slide.link.page, slide.link.hash)}"`), slide.id);
   }
-  assert.match(read("nl", "home"), /Vlucht Amsterdam – Madrid/);
+  // Items follow the config order; the day trip has no date yet.
+  const madrid = read("nl", "home").slice(read("nl", "home").indexOf('id="madrid"'));
+  assert.match(madrid, /Vlucht Amsterdam – Madrid[^]*datum volgt<\/span><\/span>\s*<span class="day-row__what">Dagtrip vanuit Madrid/);
+  // The visit in València comes before the flight home.
+  const valencia = read("nl", "home").slice(read("nl", "home").indexOf('id="valencia"'));
+  assert.ok(valencia.indexOf("Universiteits- en/of bedrijfsbezoek") < valencia.indexOf("Vlucht València – Amsterdam"));
+  // Five days in Madrid, four in València: the train goes on 22 April.
+  assert.equal(config.timeline.find((e) => e.id === "train").date, "2027-04-22");
 });
 
-test("recap: own page per language with every Tokyo photo, teaser on home, link in the footer", async () => {
-  const { recapPhotos, RECAP_TEASER } = await import("../src/recap.js");
-  assert.equal(pathFor("nl", "recap"), "/nl/terugblik/");
-  assert.equal(pathFor("en", "recap"), "/en/recap/");
+test("previous trips: page per language with every album photo, cards on home, link in the footer", async () => {
+  const { albums, photoSrc } = await import("../src/recap.js");
+  assert.equal(pathFor("nl", "recap"), "/nl/voorgaande-jaren/");
+  assert.equal(pathFor("en", "recap"), "/en/previous-trips/");
   for (const lang of config.languages) {
     const dict = loadDictionary(lang);
     const page = read(lang, "recap");
-    for (const p of recapPhotos) {
-      assert.ok(existsSync(join(out, "static/recap", p.file)), p.file);
-      assert.ok(page.includes(`src="/static/recap/${p.file}"`), `${lang}: ${p.id}`);
-      assert.ok(page.includes(`alt="${dict.recap.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `${lang}: alt ${p.id}`);
+    for (const [trip, album] of Object.entries(albums)) {
+      const section = page.slice(page.indexOf(`id="${trip}"`));
+      for (const p of album.photos) {
+        assert.ok(existsSync(join(out, photoSrc(trip, p).slice(1))), `${trip}: ${p.file}`);
+        assert.ok(section.includes(`src="${photoSrc(trip, p)}"`), `${lang}: ${trip} ${p.id}`);
+        assert.ok(section.includes(`alt="${dict.recap.trips[trip].photos[p.id].alt.replaceAll("'", "&#39;")}"`), `${lang}: alt ${trip} ${p.id}`);
+        assert.ok(section.includes(`width="${p.width}" height="${p.height}"`), `${trip}: ${p.id} size`);
+      }
     }
+    // Home: a card for every previous trip, and a link to the page.
     const home = read(lang, "home");
-    const teaser = home.slice(home.indexOf('id="recap"'));
-    assert.equal((teaser.match(/src="\/static\/recap\//g) ?? []).length, RECAP_TEASER.flat().length);
-    assert.ok(teaser.includes(`href="${pathFor(lang, "recap")}"`));
+    const previous = home.slice(home.indexOf('id="previous"'), home.indexOf("</section>", home.indexOf('id="previous"')));
+    assert.equal((previous.match(/class="trip-card paper-card"/g) ?? []).length, config.pastTrips.length, lang);
+    assert.ok(previous.includes(`href="${pathFor(lang, "recap")}"`));
     const footer = page.slice(page.indexOf('<footer class="site-footer">'));
     assert.ok(footer.includes(`href="${pathFor(lang, "recap")}"`));
   }
   assert.ok(existsSync(join(out, "static/recap/tokyo-2026-logo.png")));
 });
 
-test("recap teaser on home: six photos in three columns of equal height", async () => {
-  const { RECAP_TEASER, recapPhoto } = await import("../src/recap.js");
-  assert.equal(RECAP_TEASER.length, 3);
-  // Same width per column, so equal summed height ratios mean equal column heights.
-  const heights = RECAP_TEASER.map((col) => col.reduce((sum, id) => sum + recapPhoto(id).height / recapPhoto(id).width, 0));
-  for (const h of heights) assert.ok(Math.abs(h - heights[0]) < 0.01, heights.join(", "));
-  const home = read("nl", "home");
-  const teaser = home.slice(home.indexOf('id="recap"'));
-  assert.equal((teaser.match(/class="recap-columns__col"/g) ?? []).length, 3);
-  assert.equal(new Set(RECAP_TEASER.flat()).size, 6);
-});
-
-test("recap photos have no captions and keep their own aspect ratio", async () => {
-  const { recapPhotos } = await import("../src/recap.js");
+test("previous trips: no dates, cards link to the album when there is one", async () => {
+  const { albums } = await import("../src/recap.js");
   for (const lang of config.languages) {
     const page = read(lang, "recap");
-    const wall = page.slice(page.indexOf('class="gallery gallery--recap"'));
-    assert.doesNotMatch(wall.slice(0, wall.indexOf("</ul>")), /figcaption/, lang);
-    for (const p of recapPhotos) assert.ok(page.includes(`width="${p.width}" height="${p.height}"`), p.id);
+    const grid = page.slice(page.indexOf('class="trip-grid"'), page.indexOf("</ul>", page.indexOf('class="trip-grid"')));
+    assert.doesNotMatch(grid, /datum volgt|date to follow|20\d\d-\d\d-\d\d/, lang);
+    for (const trip of config.pastTrips) {
+      const href = `href="${pathFor(lang, "recap", trip.id)}"`;
+      assert.equal(grid.includes(href), Boolean(albums[trip.id]), `${lang}: ${trip.id}`);
+      if (albums[trip.id]) assert.match(page, new RegExp(`<section class="section[^>]*id="${trip.id}"`));
+    }
+  }
+});
+
+test("album photos have no captions", () => {
+  for (const lang of config.languages) {
+    const page = read(lang, "recap");
+    for (const wall of page.split('class="gallery gallery--recap"').slice(1)) {
+      assert.doesNotMatch(wall.slice(0, wall.indexOf("</ul>")), /figcaption/, lang);
+    }
   }
 });
 
@@ -342,11 +366,21 @@ test("FAQ on home: every question, the price from the config", () => {
   }
 });
 
-test("recap page: photo header with the logo and the trip in four facts", () => {
+test("previous trips: a card per trip, newest first, and the Tokyo story with four facts", () => {
+  const years = config.pastTrips.map((t) => t.year);
+  assert.deepEqual(years, [...years].sort((a, b) => b - a));
   for (const lang of config.languages) {
+    const dict = loadDictionary(lang);
     const page = read(lang, "recap");
-    assert.match(page, /<h1 class="recap-hero__title" id="page-title">Tokyo 2026<\/h1>/, lang);
-    assert.ok(page.includes('class="recap-hero__logo" src="/static/recap/tokyo-2026-logo.png"'), lang);
+    assert.match(page, new RegExp(`<h1 class="recap-hero__title" id="page-title">${dict.recap.title}</h1>`), lang);
+    const grid = page.slice(page.indexOf('class="trip-grid"'), page.indexOf("</ul>", page.indexOf('class="trip-grid"')));
+    assert.equal((grid.match(/class="trip-card paper-card"/g) ?? []).length, config.pastTrips.length, lang);
+    for (const trip of config.pastTrips) {
+      assert.ok(grid.includes(dict.recap.trips[trip.id].city), `${lang}: ${trip.id}`);
+      // Trips with an album link to it; the target exists on the page.
+      if (trip.album) assert.ok(grid.includes(`href="#${trip.id}"`) && page.includes(`id="${trip.id}"`), `${lang}: ${trip.id} album`);
+    }
+    assert.ok(page.includes('class="recap-story__logo" src="/static/recap/tokyo-2026-logo.png"'), lang);
     assert.equal((page.match(/class="recap-facts__item"/g) ?? []).length, 4, lang);
   }
 });

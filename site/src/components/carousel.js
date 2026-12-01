@@ -1,12 +1,10 @@
 import { html, attrs } from "../lib/html.js";
-import { pathFor } from "../routes.js";
-import { icons } from "./icons.js";
 import { Tape } from "./deco.js";
 import { Picture } from "./picture.js";
 
 
-// Horizontal carousel of photo cards. Every card is a link. Works without JS
-// as a scrollable row; the script adds arrows, keyboard, swipe and autoplay.
+// Horizontal carousel of photo cards (photos only, no links). Works without JS
+// as a scrollable row; the script adds keyboard, swipe and autoplay (no buttons).
 export function Carousel(ctx) {
   const slides = ctx.config.slides;
   const total = slides.length;
@@ -17,26 +15,17 @@ export function Carousel(ctx) {
       "aria-label": ctx.t("hero.slideOf", { n: i + 1, total }),
       "data-slide": slide.id,
     })}>
-      <a class="carousel__card polaroid" href="${pathFor(ctx.lang, slide.link.page, slide.link.hash)}">
+      <figure class="carousel__card polaroid">
         ${Tape("polaroid")}
         ${Picture(ctx, slide.photo, "sm", { className: "carousel__img", eager: i < 2 })}
-        <span class="carousel__label">${label}</span>
-      </a>
+        <figcaption class="carousel__label">${label}</figcaption>
+      </figure>
     </div>`;
   });
   return html`<div class="carousel" data-carousel role="region" ${attrs({
     "aria-roledescription": ctx.t("hero.carouselRole"),
     "aria-label": ctx.t("hero.carousel"),
-    "data-label-pause": ctx.t("hero.pause"),
-    "data-label-play": ctx.t("hero.play"),
   })}>
-  <div class="carousel__controls">
-    <button class="carousel__btn" type="button" data-carousel-toggle hidden aria-label="${ctx.t("hero.pause")}">
-      <span class="carousel__icon-pause">${icons.pause()}</span><span class="carousel__icon-play">${icons.play()}</span>
-    </button>
-    <button class="carousel__btn" type="button" data-carousel-prev aria-label="${ctx.t("hero.prev")}" hidden>${icons.prev()}</button>
-    <button class="carousel__btn" type="button" data-carousel-next aria-label="${ctx.t("hero.next")}" hidden>${icons.next()}</button>
-  </div>
   <div class="carousel__viewport">
     <div class="carousel__track">${cards}</div>
   </div>

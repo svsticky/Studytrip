@@ -20,16 +20,25 @@ export function Timeline(ctx) {
   const host = (e) =>
     e.company ? ctx.t("timeline.host", { company: e.company }) : html`<span class="tbd">${ctx.t("timeline.hostTbd")}</span>`;
 
-  const items = events.map(
-    (e) => html`<li ${attrs({ class: `timeline__item timeline__item--${e.type}${e.id === "departure" ? " timeline__item--highlight" : ""}`, "data-date": e.date })}>
+  // On wide screens the list runs in two columns (top to bottom, then the
+  // second column), so every item knows whether it starts or ends a column.
+  const rows = Math.ceil(events.length / 2);
+  const items = events.map((e, i) => {
+    const cls = [
+      "timeline__item",
+      `timeline__item--${e.type}`,
+      e.id === "departure" ? "timeline__item--highlight" : "",
+      i === 0 || i === rows ? "is-col-start" : "",
+      i === rows - 1 || i === events.length - 1 ? "is-col-end" : "",
+    ].filter(Boolean).join(" ");
+    return html`<li ${attrs({ class: cls, "data-date": e.date })}>
       ${tile(e)}
       <div class="timeline__body">
-        <p class="timeline__meta"><span class="timeline__type">${ctx.t(`timeline.types.${e.type}`)}</span><span class="timeline__badge timeline__badge--next" hidden>${ctx.t("timeline.next")}</span><span class="timeline__badge timeline__badge--past" hidden>${ctx.t("timeline.past")}</span></p>
-        <h3 class="timeline__title">${ctx.t(`timeline.events.${e.id}.title`)}${e.type === "lunch" ? html` <span class="timeline__host">${host(e)}</span>` : ""}</h3>
-        <p class="timeline__when hand">${e.date ? formatDate(e.date, ctx.locale) : Tbd(ctx, "date")}${e.time ? html`<span class="timeline__time">, ${e.time}</span>` : ""}</p>
+        <h3 class="timeline__title">${ctx.t(`timeline.events.${e.id}.title`)}${e.type === "lunch" ? html` <span class="timeline__host">${host(e)}</span>` : ""}<span class="timeline__badge timeline__badge--next" hidden>${ctx.t("timeline.next")}</span><span class="timeline__badge timeline__badge--past" hidden>${ctx.t("timeline.past")}</span></h3>
+        <p class="timeline__when">${e.date ? formatDate(e.date, ctx.locale) : Tbd(ctx, "date")}${e.time ? html`<span class="timeline__time">, ${e.time}</span>` : ""}</p>
       </div>
-    </li>`
-  );
+    </li>`;
+  });
 
   return html`<section class="section section--maroon section--note" id="timeline" aria-labelledby="timeline-title">
   ${Waves("note")}
@@ -39,7 +48,7 @@ export function Timeline(ctx) {
       <p class="hand timeline__hand">${ctx.t("timeline.hand")}</p>
       <h2 class="scallop__title" id="timeline-title">${ctx.t("timeline.title")}</h2>
       <p class="timeline__intro">${ctx.t("timeline.intro")}</p>
-      <ol class="timeline" aria-label="${ctx.t("timeline.label")}" data-timeline>${items}</ol>
+      <ol class="timeline" aria-label="${ctx.t("timeline.label")}" style="--rows: ${rows}" data-timeline>${items}</ol>
     </div>
   </div>
 </section>`;

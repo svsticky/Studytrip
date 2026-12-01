@@ -5,7 +5,8 @@ import { orTbd } from "./tbd.js";
 import { ButtonLink } from "./button.js";
 import { Tape } from "./deco.js";
 
-// Boarding pass with the route, dates, what's in and out of the price, and
+// Boarding pass with the route, dates, what's in and out of the price (each a
+// short comma-separated line), and
 // on the stub the price and the sign-up button.
 export function BoardingPass(ctx) {
   const { trip, costs } = ctx.config;
@@ -40,8 +41,8 @@ export function BoardingPass(ctx) {
     </dl>
     <div class="pass__perks">${perks.map(
       (g) => html`<div class="pass__perk pass__perk--${g.key}">
-        <h3 class="pass__perk-title">${ctx.t(`costs.${g.key}List`)}</h3>
-        <ul>${g.items.map((item) => html`<li><span class="pass__mark" aria-hidden="true">${g.mark}</span>${ctx.t(`costs.items.${item.id}`)}</li>`)}</ul>
+        <h3 class="pass__perk-title"><span class="pass__mark" aria-hidden="true">${g.mark}</span>${ctx.t(`costs.${g.key}List`)}</h3>
+        <p class="pass__perk-items">${g.items.map((item) => ctx.t(`costs.items.${item.id}`)).join(", ")}</p>
       </div>`
     )}</div>
   </div>

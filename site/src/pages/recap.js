@@ -1,49 +1,65 @@
 import { html } from "../lib/html.js";
-import { formatDateRange } from "../lib/format.js";
 import { Section } from "../components/section.js";
 import { NextTrip } from "../components/next-trip.js";
-import { RecapWall } from "../components/recap.js";
+import { RecapWall, TripCards } from "../components/recap.js";
 import { Waves } from "../components/deco.js";
-import { recapPhotos } from "../recap.js";
+import { albums } from "../recap.js";
 
-const FACTS = ["days", "distance", "uni", "disney"];
+// Extra bits per trip: the Tokyo logo, and short facts under
+// recap.trips.<id>.facts.<fact> in the translation files.
+const EXTRAS = {
+  tokyo: {
+    logo: { src: "/static/recap/tokyo-2026-logo.png", width: 813, height: 466 },
+    facts: ["days", "distance", "uni", "disney"],
+  },
+};
 
-// Look back at the 2026 trip to Tokyo: a big photo header with the trip logo,
-// the trip in four facts, the photo album and the flight on to 2027.
+// Previous study trips: a photo header, one card per trip (config.pastTrips),
+// then a section with the photo album of every trip that has one, and the
+// flight on to 2027.
 export function recap(ctx) {
-  const dates = formatDateRange("2026-04-11", "2026-04-22", ctx.locale);
-
   const header = html`<section class="recap-hero" aria-labelledby="page-title">
   <img class="recap-hero__bg" src="/static/recap/group-photo.jpg" alt="" width="1024" height="768" />
   ${Waves("hero")}
   <div class="container recap-hero__inner">
     <div class="recap-hero__text">
-      <p class="hand recap-hero__hand">${ctx.t("recap.hand")}</p>
+      <p class="hand recap-hero__hand">${ctx.t("recap.pageHand")}</p>
       <h1 class="recap-hero__title" id="page-title">${ctx.t("recap.title")}</h1>
-      <p class="recap-hero__dates">${dates}</p>
+      <p class="recap-hero__intro">${ctx.t("recap.pageIntro")}</p>
     </div>
-    <img class="recap-hero__logo" src="/static/recap/tokyo-2026-logo.png" alt="${ctx.t("recap.logoAlt")}" width="813" height="466" />
   </div>
 </section>`;
 
-  const facts = html`<p class="recap-lead">${ctx.t("recap.intro")}</p>
-  <dl class="recap-facts" aria-label="${ctx.t("recap.factsLabel")}">${FACTS.map(
-    (id) => html`<div class="recap-facts__item">
-      <dt>${ctx.t(`recap.facts.${id}.label`)}</dt>
-      <dd>${ctx.t(`recap.facts.${id}.value`)}</dd>
+  const tripSection = (trip, i) => {
+    const key = `recap.trips.${trip.id}`;
+    const extra = EXTRAS[trip.id] ?? {};
+    const body = html`<p class="hand section__hand">${trip.year}</p>
+  <h2 class="section__title section__title--shadow" id="${trip.id}-title">${ctx.t(`${key}.city`)}, ${ctx.t(`${key}.country`)}</h2>
+  <div class="recap-story${extra.logo ? "" : " recap-story--text"}">
+    ${extra.logo ? html`<img class="recap-story__logo" src="${extra.logo.src}" alt="${ctx.t("recap.logoAlt")}" width="${extra.logo.width}" height="${extra.logo.height}" />` : ""}
+    <p class="recap-lead">${ctx.t(`${key}.intro`)}</p>
+  </div>
+  ${extra.facts
+    ? html`<dl class="recap-facts" aria-label="${ctx.t("recap.factsLabel")}">${extra.facts.map(
+        (id) => html`<div class="recap-facts__item">
+      <dt>${ctx.t(`${key}.facts.${id}.label`)}</dt>
+      <dd>${ctx.t(`${key}.facts.${id}.value`)}</dd>
     </div>`
-  )}</dl>`;
+      )}</dl>`
+    : ""}
+  <h3 class="recap-album__title">${ctx.t("recap.albumTitle")}</h3>
+  ${RecapWall(ctx, trip.id, { label: ctx.t(`${key}.albumLabel`) })}`;
+    return Section(ctx, { id: trip.id, tone: i % 2 ? "light" : "cream", body, headingId: `${trip.id}-title` });
+  };
 
-  const album = html`<p class="hand section__hand">${ctx.t("recap.albumHand")}</p>
-  <h2 class="section__title section__title--shadow" id="photos-title">${ctx.t("recap.albumTitle")}</h2>
-  ${RecapWall(ctx, recapPhotos.map((p) => p.id), { label: ctx.t("recap.label") })}`;
+  const withAlbum = ctx.config.pastTrips.filter((trip) => albums[trip.id]);
 
   return {
     title: ctx.t("recap.pageTitle"),
     overlayHeader: true,
     main: html`${header}
-${Section(ctx, { id: "facts", tone: "light", body: facts })}
-${Section(ctx, { id: "photos", body: album, headingId: "photos-title" })}
+${Section(ctx, { id: "trips", tone: "light", title: ctx.t("recap.overviewTitle"), body: TripCards(ctx) })}
+${withAlbum.map(tripSection)}
 ${NextTrip(ctx)}`,
   };
 }

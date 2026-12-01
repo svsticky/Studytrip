@@ -20,7 +20,7 @@
     "programme": "Programme",
     "timeline": "Timeline",
     "faq": "FAQ",
-    "recap": "Tokyo 2026",
+    "recap": "Previous trips",
     "signup": "Sign up",
     "contact": "Contact"
   },
@@ -31,7 +31,8 @@
     "time": "time to follow",
     "programme": "Programme to follow",
     "text": "text to follow",
-    "status": "not confirmed yet"
+    "status": "not confirmed yet",
+    "photos": "photos to follow"
   },
   "hero": {
     "title": "Madrid & València",
@@ -40,10 +41,6 @@
     "carousel": "Trip highlights",
     "carouselRole": "carousel",
     "slideRole": "slide",
-    "prev": "Previous",
-    "next": "Next",
-    "pause": "Pause carousel",
-    "play": "Play carousel",
     "slideOf": "{n} of {total}",
     "slides": {
       "madrid": {
@@ -99,7 +96,7 @@
   },
   "home": {
     "citiesTitle": "Two cities, ten days",
-    "citiesIntro": "We start in Madrid and take the train to València halfway through. Below each city you'll find what we do each day; we'll fill it in as visits and activities are confirmed.",
+    "citiesIntro": "We spend five days in Madrid, then take the train to València for four days. Under each city you'll see what's already planned.",
     "cities": {
       "madrid": {
         "title": "Madrid",
@@ -113,11 +110,14 @@
     "citiesHand": "Madrid first, then València"
   },
   "programme": {
-    "label": "Day-by-day programme in {city}",
-    "dayLabel": "Day {n}",
+    "label": "Programme in {city}",
+    "more": "More of the programme will follow as it's confirmed.",
     "items": {
       "flightOut": "Flight Amsterdam – Madrid",
-      "train": "Train from Madrid to València",
+      "dayTrip": "Day trip from Madrid",
+      "visit": "University and/or company visit",
+      "trainOut": "Train to València",
+      "trainIn": "Arrival by train from Madrid",
       "flightBack": "Flight València – Amsterdam"
     }
   },
@@ -126,15 +126,15 @@
     "includedList": "Included",
     "excludedList": "Not included",
     "items": {
-      "flights": "Flights",
-      "train": "Train from Madrid to València",
-      "accommodation": "Two places to stay, one of them a hotel",
-      "dayTrips": "Day trip",
-      "transport": "Local public transport",
-      "meals": "Meals",
-      "insurance": "Insurance",
-      "universityVisit": "A university visit",
-      "companyVisit": "A company visit"
+      "flights": "flights",
+      "train": "train",
+      "accommodation": "2 stays (1 hotel)",
+      "dayTrips": "day trip",
+      "transport": "local transport",
+      "meals": "meals",
+      "insurance": "insurance",
+      "universityVisit": "university visit",
+      "companyVisit": "company visit"
     }
   },
   "signup": {
@@ -236,7 +236,7 @@
     "organiser": "Organised by the study trip committee of Stichting Sticky.",
     "contact": "Contact",
     "faq": "FAQ",
-    "recap": "Looking back: Tokyo 2026"
+    "recap": "Previous trips"
   },
   "root": {
     "choose": "Choose your language"
@@ -361,13 +361,8 @@
     "label": "Timeline leading up to the study trip",
     "next": "Next up",
     "past": "Done",
-    "host": "at {company}",
+    "host": "by {company}",
     "hostTbd": "company to follow",
-    "types": {
-      "borrel": "Drinks",
-      "lunch": "Lunch lecture",
-      "trip": "Study trip"
-    },
     "events": {
       "hypeborrel": {
         "title": "Hype drinks"
@@ -396,92 +391,161 @@
     }
   },
   "recap": {
-    "title": "Tokyo 2026",
-    "pageTitle": "Looking back: Tokyo 2026",
-    "hand": "last year",
-    "teaser": "Last year we travelled more than 9,000 km east to Tokyo. A few snapshots:",
-    "intro": "From 11 to 22 April 2026 we were in Tokyo, for a mix of technology, universities and Japanese culture. A few snapshots from the trip.",
-    "more": "See all photos from Tokyo",
-    "label": "Photos of the 2026 study trip to Tokyo",
+    "title": "Previous trips",
+    "pageTitle": "Previous trips",
+    "more": "See all previous trips",
     "logoAlt": "Study trip 2026 — Tokyo, Japan",
     "nextLink": "On to the 2027 trip",
-    "photos": {
-      "group": {
-        "alt": "The whole crew with the Sticky flag"
-      },
-      "tower": {
-        "alt": "Tokyo Tower lit up at night"
-      },
-      "sushi": {
-        "alt": "Group selfie at a sushi restaurant"
-      },
-      "asakusa": {
-        "alt": "Walking down a street in Asakusa"
-      },
-      "neon": {
-        "alt": "Busy street full of neon signs"
-      },
-      "utokyo": {
-        "alt": "University of Tokyo campus"
-      },
-      "sake": {
-        "alt": "Wall of decorated sake barrels"
-      },
-      "crossing": {
-        "alt": "Crowded pedestrian crossing seen from above"
-      },
-      "nightOut": {
-        "alt": "The group at a bar in the evening"
-      },
-      "pagoda": {
-        "alt": "Red five-storied pagoda among trees"
-      },
-      "disneyGroup": {
-        "alt": "Group photo at Tokyo DisneySea"
-      },
-      "alley": {
-        "alt": "Narrow alley with lanterns at night"
-      },
-      "torii": {
-        "alt": "Selfie in front of a torii gate"
-      },
-      "sunset": {
-        "alt": "Tokyo street at sunset"
-      },
-      "disney": {
-        "alt": "Rocky cliff with a waterfall at Tokyo DisneySea"
-      },
-      "park": {
-        "alt": "The group walking through a park"
-      },
-      "street": {
-        "alt": "Street with a train passing over a bridge"
-      }
-    },
     "next": {
       "label": "Next flight",
       "title": "Next trip: Madrid & València 2027"
     },
     "factsLabel": "The trip at a glance",
-    "facts": {
-      "days": {
-        "value": "12",
-        "label": "days in Tokyo"
+    "albumTitle": "Snapshots from the trip",
+    "pageHand": "where we've been",
+    "pageIntro": "Every year Sticky goes on a study trip. Here's where we went in previous years.",
+    "overviewTitle": "All trips",
+    "overviewLabel": "Previous study trips",
+    "photosLink": "See the photos",
+    "trips": {
+      "tokyo": {
+        "city": "Tokyo",
+        "country": "Japan",
+        "intro": "In 2026 we spent twelve days in Tokyo, for a mix of technology, universities and Japanese culture. A few snapshots from the trip.",
+        "albumLabel": "Photos of the 2026 study trip to Tokyo",
+        "facts": {
+          "days": {
+            "value": "12",
+            "label": "days in Tokyo"
+          },
+          "distance": {
+            "value": "9,000+ km",
+            "label": "to the east"
+          },
+          "uni": {
+            "value": "UTokyo",
+            "label": "visit to the University of Tokyo"
+          },
+          "disney": {
+            "value": "DisneySea",
+            "label": "a day at the theme park"
+          }
+        },
+        "photos": {
+          "group": {
+            "alt": "The whole crew with the Sticky flag"
+          },
+          "tower": {
+            "alt": "Tokyo Tower lit up at night"
+          },
+          "sushi": {
+            "alt": "Group selfie at a sushi restaurant"
+          },
+          "asakusa": {
+            "alt": "Walking down a street in Asakusa"
+          },
+          "neon": {
+            "alt": "Busy street full of neon signs"
+          },
+          "utokyo": {
+            "alt": "University of Tokyo campus"
+          },
+          "sake": {
+            "alt": "Wall of decorated sake barrels"
+          },
+          "crossing": {
+            "alt": "Crowded pedestrian crossing seen from above"
+          },
+          "nightOut": {
+            "alt": "The group at a bar in the evening"
+          },
+          "pagoda": {
+            "alt": "Red five-storied pagoda among trees"
+          },
+          "disneyGroup": {
+            "alt": "Group photo at Tokyo DisneySea"
+          },
+          "alley": {
+            "alt": "Narrow alley with lanterns at night"
+          },
+          "torii": {
+            "alt": "Selfie in front of a torii gate"
+          },
+          "sunset": {
+            "alt": "Tokyo street at sunset"
+          },
+          "disney": {
+            "alt": "Rocky cliff with a waterfall at Tokyo DisneySea"
+          },
+          "park": {
+            "alt": "The group walking through a park"
+          },
+          "street": {
+            "alt": "Street with a train passing over a bridge"
+          }
+        }
       },
-      "distance": {
-        "value": "9,000+ km",
-        "label": "to the east"
+      "istanbul": {
+        "city": "Istanbul",
+        "country": "Turkey"
       },
-      "uni": {
-        "value": "UTokyo",
-        "label": "visit to the University of Tokyo"
-      },
-      "disney": {
-        "value": "DisneySea",
-        "label": "a day at the theme park"
+      "hanoi": {
+        "city": "Hanoi",
+        "country": "Vietnam",
+        "intro": "In 2024 we went to Hanoi, the capital of Vietnam: from the train street and lantern-filled restaurants to temples and pagodas by the lake.",
+        "albumLabel": "Photos of the 2024 study trip to Hanoi",
+        "photos": {
+          "trainStreetLanterns": {
+            "alt": "Hanoi's train street lined with yellow lanterns"
+          },
+          "trainPassing": {
+            "alt": "A train passing through the narrow train street at night"
+          },
+          "lakeNight": {
+            "alt": "Hoàn Kiếm Lake with the red bridge lit up at night"
+          },
+          "lanternRestaurant": {
+            "alt": "The group at a table in a restaurant full of lanterns"
+          },
+          "dinnerTable": {
+            "alt": "Table full of Vietnamese dishes"
+          },
+          "groupTour": {
+            "alt": "The group on a tour of the city"
+          },
+          "hucBridge": {
+            "alt": "The red Thê Húc bridge across the lake"
+          },
+          "cathedral": {
+            "alt": "St Joseph's Cathedral in Hanoi"
+          },
+          "trainStreetDay": {
+            "alt": "The train street by day, with lanterns above the tracks"
+          },
+          "templeOfLiterature": {
+            "alt": "Entrance gate of the Temple of Literature"
+          },
+          "templeAltar": {
+            "alt": "Red and gold altar in a temple"
+          },
+          "banhMi": {
+            "alt": "A bánh mì wrapped in paper"
+          },
+          "streetFoodSelfie": {
+            "alt": "Group selfie at a street food stall"
+          },
+          "tranQuocLake": {
+            "alt": "Trấn Quốc Pagoda on West Lake"
+          },
+          "onePillarPagoda": {
+            "alt": "The One Pillar Pagoda"
+          },
+          "tranQuocPagoda": {
+            "alt": "The red tower of Trấn Quốc Pagoda"
+          }
+        }
       }
     },
-    "albumHand": "the photo album",
-    "albumTitle": "Snapshots from the trip"
+    "homeHand": "trips gone by"
   }
 }

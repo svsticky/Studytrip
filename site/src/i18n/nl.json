@@ -20,7 +20,7 @@
     "programme": "Programma",
     "timeline": "Tijdlijn",
     "faq": "FAQ",
-    "recap": "Tokyo 2026",
+    "recap": "Voorgaande jaren",
     "signup": "Aanmelden",
     "contact": "Contact"
   },
@@ -31,7 +31,8 @@
     "time": "tijd volgt",
     "programme": "Programma volgt",
     "text": "tekst volgt",
-    "status": "nog niet bevestigd"
+    "status": "nog niet bevestigd",
+    "photos": "foto's volgen"
   },
   "hero": {
     "title": "Madrid & València",
@@ -40,10 +41,6 @@
     "carousel": "Hoogtepunten van de reis",
     "carouselRole": "carrousel",
     "slideRole": "dia",
-    "prev": "Vorige",
-    "next": "Volgende",
-    "pause": "Carrousel pauzeren",
-    "play": "Carrousel afspelen",
     "slideOf": "{n} van {total}",
     "slides": {
       "madrid": {
@@ -99,7 +96,7 @@
   },
   "home": {
     "citiesTitle": "Twee steden, tien dagen",
-    "citiesIntro": "We beginnen in Madrid en reizen halverwege met de trein naar València. Per stad zie je hieronder wat we per dag doen; we vullen het aan zodra bezoeken en activiteiten vaststaan.",
+    "citiesIntro": "We zijn vijf dagen in Madrid en reizen dan met de trein naar València, waar we vier dagen blijven. Per stad zie je wat er al vaststaat.",
     "cities": {
       "madrid": {
         "title": "Madrid",
@@ -113,11 +110,14 @@
     "citiesHand": "eerst Madrid, dan València"
   },
   "programme": {
-    "label": "Programma per dag in {city}",
-    "dayLabel": "Dag {n}",
+    "label": "Programma in {city}",
+    "more": "Meer onderdelen van het programma volgen zodra ze vaststaan.",
     "items": {
       "flightOut": "Vlucht Amsterdam – Madrid",
-      "train": "Trein van Madrid naar València",
+      "dayTrip": "Dagtrip vanuit Madrid",
+      "visit": "Universiteits- en/of bedrijfsbezoek",
+      "trainOut": "Met de trein naar València",
+      "trainIn": "Aankomst met de trein uit Madrid",
       "flightBack": "Vlucht València – Amsterdam"
     }
   },
@@ -126,15 +126,15 @@
     "includedList": "Zit erin",
     "excludedList": "Zit er niet in",
     "items": {
-      "flights": "Vliegreis",
-      "train": "Treinreis van Madrid naar València",
-      "accommodation": "Twee verblijven, waarvan één hotel",
-      "dayTrips": "Dagtrip",
-      "transport": "Openbaar vervoer ter plekke",
-      "meals": "Maaltijden",
-      "insurance": "Verzekering",
-      "universityVisit": "Een universiteitsbezoek",
-      "companyVisit": "Een bedrijfsbezoek"
+      "flights": "vluchten",
+      "train": "trein",
+      "accommodation": "2 verblijven (1 hotel)",
+      "dayTrips": "dagtrip",
+      "transport": "OV ter plekke",
+      "meals": "maaltijden",
+      "insurance": "verzekering",
+      "universityVisit": "universiteitsbezoek",
+      "companyVisit": "bedrijfsbezoek"
     }
   },
   "signup": {
@@ -236,7 +236,7 @@
     "organiser": "Georganiseerd door de studiereiscommissie van Stichting Sticky.",
     "contact": "Contact",
     "faq": "FAQ",
-    "recap": "Terugblik Tokyo 2026"
+    "recap": "Voorgaande jaren"
   },
   "root": {
     "choose": "Kies je taal"
@@ -361,13 +361,8 @@
     "label": "Tijdlijn richting de studiereis",
     "next": "Eerstvolgende",
     "past": "Geweest",
-    "host": "bij {company}",
+    "host": "van {company}",
     "hostTbd": "bedrijf volgt",
-    "types": {
-      "borrel": "Borrel",
-      "lunch": "Lunchlezing",
-      "trip": "Studiereis"
-    },
     "events": {
       "hypeborrel": {
         "title": "Hypeborrel"
@@ -396,92 +391,161 @@
     }
   },
   "recap": {
-    "title": "Tokyo 2026",
-    "pageTitle": "Terugblik Tokyo 2026",
-    "hand": "vorig jaar",
-    "teaser": "Vorig jaar reisden we ruim 9.000 kilometer naar het oosten, naar Tokyo. Een paar kiekjes:",
-    "intro": "Van 11 tot en met 22 april 2026 waren we in Tokyo, voor een mix van technologie, universiteiten en Japanse cultuur. Een paar kiekjes van onderweg.",
-    "more": "Bekijk alle foto's van Tokyo",
-    "label": "Foto's van de studiereis naar Tokyo in 2026",
+    "title": "Voorgaande jaren",
+    "pageTitle": "Voorgaande jaren",
+    "more": "Bekijk alle voorgaande jaren",
     "logoAlt": "Studiereis 2026 — Tokyo, Japan",
     "nextLink": "Naar de reis van 2027",
-    "photos": {
-      "group": {
-        "alt": "De hele groep met de Sticky-vlag"
-      },
-      "tower": {
-        "alt": "Tokyo Tower verlicht in het donker"
-      },
-      "sushi": {
-        "alt": "Groepsselfie in een sushirestaurant"
-      },
-      "asakusa": {
-        "alt": "Wandelen door een straat in Asakusa"
-      },
-      "neon": {
-        "alt": "Drukke straat vol neonborden"
-      },
-      "utokyo": {
-        "alt": "Campus van de Universiteit van Tokyo"
-      },
-      "sake": {
-        "alt": "Muur van versierde sakevaten"
-      },
-      "crossing": {
-        "alt": "Drukke voetgangersoversteek van bovenaf gezien"
-      },
-      "nightOut": {
-        "alt": "De groep 's avonds in een bar"
-      },
-      "pagoda": {
-        "alt": "Rode pagode met vijf verdiepingen tussen de bomen"
-      },
-      "disneyGroup": {
-        "alt": "Groepsfoto in Tokyo DisneySea"
-      },
-      "alley": {
-        "alt": "Smal steegje met lampionnen in de avond"
-      },
-      "torii": {
-        "alt": "Selfie voor een torii-poort"
-      },
-      "sunset": {
-        "alt": "Straat in Tokyo bij zonsondergang"
-      },
-      "disney": {
-        "alt": "Rotswand met een waterval in Tokyo DisneySea"
-      },
-      "park": {
-        "alt": "De groep wandelt door een park"
-      },
-      "street": {
-        "alt": "Straat met een trein die over een brug rijdt"
-      }
-    },
     "next": {
       "label": "Volgende vlucht",
       "title": "Volgende reis: Madrid & València 2027"
     },
     "factsLabel": "De reis in het kort",
-    "facts": {
-      "days": {
-        "value": "12",
-        "label": "dagen in Tokyo"
+    "albumTitle": "Kiekjes van onderweg",
+    "pageHand": "waar we eerder waren",
+    "pageIntro": "Elk jaar gaat Sticky op studiereis. Hier zie je waar we de afgelopen jaren naartoe gingen.",
+    "overviewTitle": "Alle reizen",
+    "overviewLabel": "Vorige studiereizen",
+    "photosLink": "Bekijk de foto's",
+    "trips": {
+      "tokyo": {
+        "city": "Tokyo",
+        "country": "Japan",
+        "intro": "In 2026 waren we twaalf dagen in Tokyo, voor een mix van technologie, universiteiten en Japanse cultuur. Een paar kiekjes van onderweg.",
+        "albumLabel": "Foto's van de studiereis naar Tokyo in 2026",
+        "facts": {
+          "days": {
+            "value": "12",
+            "label": "dagen in Tokyo"
+          },
+          "distance": {
+            "value": "9.000+ km",
+            "label": "naar het oosten"
+          },
+          "uni": {
+            "value": "UTokyo",
+            "label": "bezoek aan de Universiteit van Tokyo"
+          },
+          "disney": {
+            "value": "DisneySea",
+            "label": "een dag in het pretpark"
+          }
+        },
+        "photos": {
+          "group": {
+            "alt": "De hele groep met de Sticky-vlag"
+          },
+          "tower": {
+            "alt": "Tokyo Tower verlicht in het donker"
+          },
+          "sushi": {
+            "alt": "Groepsselfie in een sushirestaurant"
+          },
+          "asakusa": {
+            "alt": "Wandelen door een straat in Asakusa"
+          },
+          "neon": {
+            "alt": "Drukke straat vol neonborden"
+          },
+          "utokyo": {
+            "alt": "Campus van de Universiteit van Tokyo"
+          },
+          "sake": {
+            "alt": "Muur van versierde sakevaten"
+          },
+          "crossing": {
+            "alt": "Drukke voetgangersoversteek van bovenaf gezien"
+          },
+          "nightOut": {
+            "alt": "De groep 's avonds in een bar"
+          },
+          "pagoda": {
+            "alt": "Rode pagode met vijf verdiepingen tussen de bomen"
+          },
+          "disneyGroup": {
+            "alt": "Groepsfoto in Tokyo DisneySea"
+          },
+          "alley": {
+            "alt": "Smal steegje met lampionnen in de avond"
+          },
+          "torii": {
+            "alt": "Selfie voor een torii-poort"
+          },
+          "sunset": {
+            "alt": "Straat in Tokyo bij zonsondergang"
+          },
+          "disney": {
+            "alt": "Rotswand met een waterval in Tokyo DisneySea"
+          },
+          "park": {
+            "alt": "De groep wandelt door een park"
+          },
+          "street": {
+            "alt": "Straat met een trein die over een brug rijdt"
+          }
+        }
       },
-      "distance": {
-        "value": "9.000+ km",
-        "label": "naar het oosten"
+      "istanbul": {
+        "city": "Istanboel",
+        "country": "Turkije"
       },
-      "uni": {
-        "value": "UTokyo",
-        "label": "bezoek aan de Universiteit van Tokyo"
-      },
-      "disney": {
-        "value": "DisneySea",
-        "label": "een dag in het pretpark"
+      "hanoi": {
+        "city": "Hanoi",
+        "country": "Vietnam",
+        "intro": "In 2024 gingen we naar Hanoi, de hoofdstad van Vietnam: van de treinstraat en restaurants vol lampionnen tot tempels en pagodes aan het meer.",
+        "albumLabel": "Foto's van de studiereis naar Hanoi in 2024",
+        "photos": {
+          "trainStreetLanterns": {
+            "alt": "Treinstraat in Hanoi vol gele lampionnen"
+          },
+          "trainPassing": {
+            "alt": "Een trein rijdt 's avonds door de smalle treinstraat"
+          },
+          "lakeNight": {
+            "alt": "Het Hoàn Kiếm-meer met de rode brug, 's avonds verlicht"
+          },
+          "lanternRestaurant": {
+            "alt": "De groep aan tafel in een restaurant vol lampionnen"
+          },
+          "dinnerTable": {
+            "alt": "Tafel vol Vietnamese gerechten"
+          },
+          "groupTour": {
+            "alt": "De groep tijdens een rondleiding door de stad"
+          },
+          "hucBridge": {
+            "alt": "De rode Thê Húc-brug over het meer"
+          },
+          "cathedral": {
+            "alt": "De Sint-Jozefkathedraal in Hanoi"
+          },
+          "trainStreetDay": {
+            "alt": "De treinstraat overdag, met lampionnen boven het spoor"
+          },
+          "templeOfLiterature": {
+            "alt": "Toegangspoort van de Tempel van de Literatuur"
+          },
+          "templeAltar": {
+            "alt": "Rood-gouden altaar in een tempel"
+          },
+          "banhMi": {
+            "alt": "Een bánh mì in papier"
+          },
+          "streetFoodSelfie": {
+            "alt": "Groepsselfie aan een straateettentje"
+          },
+          "tranQuocLake": {
+            "alt": "De Trấn Quốc-pagode aan het Westmeer"
+          },
+          "onePillarPagoda": {
+            "alt": "De Pagode op één pilaar"
+          },
+          "tranQuocPagoda": {
+            "alt": "De rode toren van de Trấn Quốc-pagode"
+          }
+        }
       }
     },
-    "albumHand": "het fotoalbum",
-    "albumTitle": "Kiekjes van onderweg"
+    "homeHand": "eerder op reis"
   }
 }

@@ -63,51 +63,58 @@ export const config = {
     { name: "Avisi", logo: "avisi.png", width: 1929, height: 501, tone: "light", url: null },
   ],
 
-  // Days of the trip, shown per city in the programme section on home. `items`
-  // refer to programme.items.* in the translation files; days without items
-  // show "programme to follow".
-  days: [
-    { date: "2027-04-17", city: "madrid", items: ["flightOut"] },
-    { date: "2027-04-18", city: "madrid", items: [] },
-    { date: "2027-04-19", city: "madrid", items: [] },
-    { date: "2027-04-20", city: "madrid", items: [] },
-    { date: "2027-04-21", city: "valencia", items: ["train"] },
-    { date: "2027-04-22", city: "valencia", items: [] },
-    { date: "2027-04-23", city: "valencia", items: [] },
-    { date: "2027-04-24", city: "valencia", items: [] },
-    { date: "2027-04-25", city: "valencia", items: [] },
-    { date: "2027-04-26", city: "valencia", items: ["flightBack"] },
+  // Programme: only what is planned, shown under its city on home in the
+  // order below. item refers to programme.items.<item> in the translation
+  // files; date: YYYY-MM-DD or null ("date to follow").
+  programme: [
+    { city: "madrid", item: "flightOut", date: "2027-04-17" },
+    { city: "madrid", item: "dayTrip", date: null },
+    { city: "madrid", item: "visit", date: null },
+    { city: "madrid", item: "trainOut", date: "2027-04-22" },
+    { city: "valencia", item: "trainIn", date: "2027-04-22" },
+    { city: "valencia", item: "visit", date: null },
+    { city: "valencia", item: "flightBack", date: "2027-04-26" },
   ],
 
   // card: photo on the city card in the programme section on home.
   cities: [
-    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-plazamayor" },
-    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-palau" },
+    { id: "madrid", from: "2027-04-17", to: "2027-04-22", card: "madrid-plazamayor" },
+    { id: "valencia", from: "2027-04-22", to: "2027-04-26", card: "valencia-palau" },
   ],
 
   // Carousel in the hero. Labels live in hero.slides.* per language; the photo
   // (src/photos.js) is used for the card and, large, as the hero background.
-  // link: where the card goes; hash is the id of a city card on home.
   slides: [
-    { id: "madrid", photo: "madrid-zonsondergang", link: { page: "home", hash: "madrid" } },
-    { id: "valencia", photo: "valencia-ayuntamiento", link: { page: "home", hash: "valencia" } },
-    { id: "cac", photo: "valencia-zonsondergang", link: { page: "home", hash: "valencia" } },
-    { id: "cibeles", photo: "madrid-cibeles", link: { page: "home", hash: "madrid" } },
-    { id: "beach", photo: "valencia-malvarrosa", link: { page: "home", hash: "valencia" } },
-    { id: "retiro", photo: "madrid-retiro", link: { page: "home", hash: "madrid" } },
+    { id: "madrid", photo: "madrid-zonsondergang" },
+    { id: "valencia", photo: "valencia-ayuntamiento" },
+    { id: "cac", photo: "valencia-zonsondergang" },
+    { id: "cibeles", photo: "madrid-cibeles" },
+    { id: "beach", photo: "valencia-malvarrosa" },
+    { id: "retiro", photo: "madrid-retiro" },
+  ],
+
+  // Previous study trips, newest first: on home and on the previous trips
+  // page. City and country live in recap.trips.<id> per language. A trip with
+  // an album in src/recap.js gets a photo section and a link to it; photo is
+  // the album photo on its card (null: the airport code is shown instead).
+  pastTrips: [
+    { id: "tokyo", year: 2026, code: "TYO", photo: "group" },
+    { id: "istanbul", year: 2025, code: "IST", photo: null },
+    { id: "hanoi", year: 2024, code: "HAN", photo: "trainStreetLanterns" },
   ],
 
   // Timeline on home. Texts live in timeline.events.<id> per language.
   // date: YYYY-MM-DD or null (shown as "date to follow"); company: lunch
-  // lecture host, or null. Order doesn't matter: see src/lib/timeline.js.
+  // lecture host, or null; before: for an undated event, the id of the event
+  // it comes just before. Order doesn't matter: see src/lib/timeline.js.
   timeline: [
     { id: "hypeborrel", type: "borrel", date: "2026-12-03", time: "17:15–19:30" },
     { id: "deelnemersborrel1", type: "borrel", date: "2026-12-15", time: null },
     { id: "lunch1", type: "lunch", date: "2027-02-25", time: "11:00–12:30", company: "ChipSoft" },
-    { id: "lunch2", type: "lunch", date: null, time: null, company: "iTrainee" },
+    { id: "lunch2", type: "lunch", date: null, time: null, company: "iTrainee", before: "deelnemersborrel2" },
     { id: "deelnemersborrel2", type: "borrel", date: "2027-03-10", time: null },
     { id: "departure", type: "trip", date: "2027-04-17", time: null },
-    { id: "train", type: "trip", date: "2027-04-21", time: null },
+    { id: "train", type: "trip", date: "2027-04-22", time: null },
     { id: "return", type: "trip", date: "2027-04-26", time: null },
   ],
 };

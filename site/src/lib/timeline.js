@@ -1,14 +1,18 @@
 // Pure timeline logic, shared by the build and the browser (static/js/timeline.js).
 
 // Dated events sorted by date. Events without a date yet keep their config
-// order and go just before the first trip event: everything undated happens
-// before departure, so that is where it will end up once it gets a date.
+// order and go just before the event named in `before`, or else just before
+// the first trip event: everything undated happens before departure, so that
+// is where it will end up once it gets a date.
 export function orderEvents(events) {
-  const dated = events.filter((e) => e.date).sort((a, b) => a.date.localeCompare(b.date));
-  const undated = events.filter((e) => !e.date);
-  const firstTrip = dated.findIndex((e) => e.type === "trip");
-  const at = firstTrip === -1 ? dated.length : firstTrip;
-  return [...dated.slice(0, at), ...undated, ...dated.slice(at)];
+  const out = events.filter((e) => e.date).sort((a, b) => a.date.localeCompare(b.date));
+  for (const e of events.filter((e) => !e.date)) {
+    let at = e.before ? out.findIndex((x) => x.id === e.before) : -1;
+    if (at === -1) at = out.findIndex((x) => x.type === "trip");
+    if (at === -1) at = out.length;
+    out.splice(at, 0, e);
+  }
+  return out;
 }
 
 // Which events are over, and which dated one is next, on a given day (YYYY-MM-DD).

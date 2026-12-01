@@ -16,6 +16,18 @@ test("dated events are sorted; undated ones go just before the trip", () => {
   assert.deepEqual(order, ["hype", "drinks", "lunch1", "lunch2", "departure", "return"]);
 });
 
+test("an undated event with `before` goes just before that event", () => {
+  const order = orderEvents([
+    ev("hype", "borrel", "2026-12-03"),
+    { ...ev("lunch2", "lunch", null), before: "drinks" },
+    ev("lunch1", "lunch", "2027-02-25"),
+    ev("drinks", "borrel", "2027-03-10"),
+    ev("departure", "trip", "2027-04-17"),
+    { ...ev("lost", "lunch", null), before: "nope" },
+  ]).map((e) => e.id);
+  assert.deepEqual(order, ["hype", "lunch1", "lunch2", "drinks", "lost", "departure"]);
+});
+
 test("without trip events, undated events go last", () => {
   assert.deepEqual(orderEvents([ev("a", "lunch", null), ev("b", "borrel", "2027-01-01")]).map((e) => e.id), ["b", "a"]);
 });

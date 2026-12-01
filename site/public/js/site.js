@@ -297,20 +297,13 @@ function initCarousel(root) {
   const slides = [...root.querySelectorAll(".carousel__slide")];
   const cards = slides.map((slide) => slide.querySelector(".carousel__card"));
   const status = root.querySelector("[data-carousel-status]");
-  const prevBtn = root.querySelector("[data-carousel-prev]");
-  const nextBtn = root.querySelector("[data-carousel-next]");
-  const toggleBtn = root.querySelector("[data-carousel-toggle]");
   const backgrounds = [...document.querySelectorAll(".hero__bg-img")];
   const AUTOPLAY_MS = 5000;
 
   let index = 0;
   let timer = null;
-  let userPaused = false;
   let hovering = false;
   let focusWithin = false;
-
-  prevBtn.hidden = false;
-  nextBtn.hidden = false;
 
   const go = (to, { announce = false, focus = false } = {}) => {
     index = (to + slides.length) % slides.length;
@@ -335,7 +328,9 @@ function initCarousel(root) {
     if (focus) cards[index].focus({ preventScroll: true });
   };
 
-  const autoplayAllowed = () => !reducedMotion() && !userPaused && !hovering && !focusWithin && !document.hidden;
+  // Autoplay stops while the pointer or focus is on the carousel, when the tab
+  // is hidden, and entirely with reduced motion.
+  const autoplayAllowed = () => !reducedMotion() && !hovering && !focusWithin && !document.hidden;
 
   const schedule = () => {
     clearTimeout(timer);
@@ -344,21 +339,6 @@ function initCarousel(root) {
       schedule();
     }, AUTOPLAY_MS);
   };
-
-  const syncToggle = () => {
-    // No autoplay with reduced motion, so no pause button either.
-    toggleBtn.hidden = reducedMotion();
-    root.classList.toggle("is-paused", userPaused);
-    toggleBtn.setAttribute("aria-label", userPaused ? root.dataset.labelPlay : root.dataset.labelPause);
-  };
-
-  prevBtn.addEventListener("click", () => go(index - 1, { announce: true }));
-  nextBtn.addEventListener("click", () => go(index + 1, { announce: true }));
-  toggleBtn.addEventListener("click", () => {
-    userPaused = !userPaused;
-    syncToggle();
-    schedule();
-  });
 
   viewport.addEventListener("keydown", (event) => {
     const moves = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: slides.length - 1 };
@@ -380,7 +360,7 @@ function initCarousel(root) {
     }
   });
   document.addEventListener("visibilitychange", schedule);
-  motionQuery.addEventListener("change", () => (syncToggle(), schedule()));
+  motionQuery.addEventListener("change", schedule);
 
   // Swipe: a horizontal drag of 40px or more moves one card and cancels the click.
   let startX = null;
@@ -416,7 +396,6 @@ function initCarousel(root) {
   // Stop the browser from dragging the image/link itself.
   viewport.addEventListener("dragstart", (event) => event.preventDefault());
 
-  syncToggle();
   go(0);
   schedule();
 }

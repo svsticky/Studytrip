@@ -1,12 +1,12 @@
 // URL per page and language. Switching language keeps you on the same page.
 // Programme, timeline and FAQ are sections on home; the nav links to them with
-// a hash (see components/header.js).
+// a hash (see components/header.js). "recap" is the previous trips page.
 
 export const PAGES = ["home", "signup", "contact", "recap"];
 
 export const SLUGS = {
-  nl: { home: "", signup: "aanmelden", contact: "contact", recap: "terugblik" },
-  en: { home: "", signup: "sign-up", contact: "contact", recap: "recap" },
+  nl: { home: "", signup: "aanmelden", contact: "contact", recap: "voorgaande-jaren" },
+  en: { home: "", signup: "sign-up", contact: "contact", recap: "previous-trips" },
 };
 
 export function pathFor(lang, page, hash) {
