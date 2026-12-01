@@ -320,6 +320,8 @@ test("contact: committee email and every member with their role, per language", 
     const dict = loadDictionary(lang);
     const page = read(lang, "contact");
     assert.ok(page.includes('href="mailto:studytrip@stichtingsticky.nl"'), lang);
+    // There is no Instagram account, so no row (and no "not known yet") for it.
+    assert.doesNotMatch(page, /instagram/i, lang);
     const crew = page.slice(page.indexOf('class="crew"'));
     assert.equal((crew.match(/class="crew__member/g) ?? []).length, config.committee.length);
     for (const m of config.committee) {

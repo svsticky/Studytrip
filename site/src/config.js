@@ -38,7 +38,7 @@ export const config = {
     ],
   },
 
-  contact: { email: "studytrip@stichtingsticky.nl", instagram: null },
+  contact: { email: "studytrip@stichtingsticky.nl" },
 
   // Study trip committee, shown on the contact page in this order. roles refer
   // to contact.roles.<role> in the translation files; someone can have several.
