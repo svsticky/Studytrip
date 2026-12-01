@@ -408,6 +408,9 @@ test("sign-up page links to the Google Form in both languages", () => {
 
 test("contact: committee email and every member with their role, per language", () => {
   assert.ok(!config.committee.some((m) => m.name === "Julian Splinter"));
+  // Charlotte is treasurer; the interim role is gone.
+  assert.deepEqual(config.committee.find((m) => m.name === "Charlotte Bielschowsky")?.roles, ["treasurer"]);
+  assert.ok(!config.committee.some((m) => m.roles.includes("treasurerInterim")));
   assert.equal(config.contact.email, "studytrip@stichtingsticky.nl");
   for (const lang of config.languages) {
     const dict = loadDictionary(lang);

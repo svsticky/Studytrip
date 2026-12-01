@@ -207,7 +207,7 @@
       "transport": "Vervoer",
       "culture": "Cultuur",
       "internalAffairs": "Interne zaken",
-      "treasurerInterim": "Penningmeester (tijdelijk)"
+      "treasurer": "Penningmeester"
     },
     "form": {
       "title": "Stuur een bericht",

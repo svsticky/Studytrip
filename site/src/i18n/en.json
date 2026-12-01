@@ -207,7 +207,7 @@
       "transport": "Transport",
       "culture": "Culture",
       "internalAffairs": "Internal Affairs",
-      "treasurerInterim": "Treasurer (interim)"
+      "treasurer": "Treasurer"
     },
     "form": {
       "title": "Send a message",

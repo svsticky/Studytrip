@@ -44,12 +44,13 @@ export const config = {
   // to contact.roles.<role> in the translation files; someone can have several.
   committee: [
     { name: "Furkan Kaçmaz", roles: ["chairman"] },
+    { name: "Charlotte Bielschowsky", roles: ["treasurer"] },
     { name: "Bram de Haas", roles: ["acquisition"] },
     { name: "Jari van Polen", roles: ["partnerships"] },
     { name: "Leontina van Kampen", roles: ["accommodation"] },
     { name: "David Burg", roles: ["transport"] },
     { name: "Bodhi Ridderikhof", roles: ["culture"] },
-    { name: "Robert Karzijn", roles: ["internalAffairs", "treasurerInterim"] },
+    { name: "Robert Karzijn", roles: ["internalAffairs"] },
   ],
 
   // Sponsors, shown below the hero on home and in the footer of every page.
