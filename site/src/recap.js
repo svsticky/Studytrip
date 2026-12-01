@@ -64,7 +64,6 @@ export const albums = {
       { id: "lanternRestaurant", file: "lantern-restaurant.jpg", width: 1024, height: 771 },
       { id: "dinnerTable", file: "dinner-table.jpg", width: 768, height: 1024 },
       { id: "groupTour", file: "group-tour.jpg", width: 1024, height: 768 },
-      { id: "hucBridge", file: "huc-bridge.jpg", width: 1024, height: 768 },
       { id: "cathedral", file: "cathedral.jpg", width: 768, height: 1024 },
       { id: "trainStreetDay", file: "train-street-day.jpg", width: 768, height: 1024 },
       { id: "templeOfLiterature", file: "temple-of-literature.jpg", width: 1024, height: 768 },
