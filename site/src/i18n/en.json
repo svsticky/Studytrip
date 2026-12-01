@@ -366,71 +366,54 @@
     "nextLink": "On to the 2027 trip",
     "photos": {
       "group": {
-        "caption": "The whole crew!",
         "alt": "The whole crew with the Sticky flag"
       },
       "tower": {
-        "caption": "Tokyo Tower by night",
         "alt": "Tokyo Tower lit up at night"
       },
       "sushi": {
-        "caption": "Sushi time",
         "alt": "Group selfie at a sushi restaurant"
       },
       "asakusa": {
-        "caption": "Exploring Asakusa",
         "alt": "Walking down a street in Asakusa"
       },
       "neon": {
-        "caption": "Neon nights",
         "alt": "Busy street full of neon signs"
       },
       "utokyo": {
-        "caption": "University of Tokyo",
         "alt": "University of Tokyo campus"
       },
       "sake": {
-        "caption": "Sake barrels",
         "alt": "Wall of decorated sake barrels"
       },
       "crossing": {
-        "caption": "Rush hour",
         "alt": "Crowded pedestrian crossing seen from above"
       },
       "nightOut": {
-        "caption": "Evenings out",
         "alt": "The group at a bar in the evening"
       },
       "pagoda": {
-        "caption": "Temples & pagodas",
         "alt": "Red five-storied pagoda among trees"
       },
       "disneyGroup": {
-        "caption": "Tokyo DisneySea",
         "alt": "Group photo at Tokyo DisneySea"
       },
       "alley": {
-        "caption": "Hidden alleys",
         "alt": "Narrow alley with lanterns at night"
       },
       "torii": {
-        "caption": "Torii selfie",
         "alt": "Selfie in front of a torii gate"
       },
       "sunset": {
-        "caption": "Golden hour",
         "alt": "Tokyo street at sunset"
       },
       "disney": {
-        "caption": "Adventures at DisneySea",
         "alt": "Rocky cliff with a waterfall at Tokyo DisneySea"
       },
       "park": {
-        "caption": "Out and about",
         "alt": "The group walking through a park"
       },
       "street": {
-        "caption": "Street life",
         "alt": "Street with a train passing over a bridge"
       }
     }

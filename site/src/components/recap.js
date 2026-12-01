@@ -3,7 +3,8 @@ import { pathFor } from "../routes.js";
 import { recapPhoto } from "../recap.js";
 import { Tape } from "./deco.js";
 
-// Polaroid wall of Tokyo 2026 photos. Same look as the atmosphere gallery.
+// Polaroid wall of Tokyo 2026 photos: no captions, each photo in its own
+// aspect ratio (a column layout instead of the cropped 4:5 grid).
 export function RecapWall(ctx, ids, { label }) {
   return html`<ul class="gallery gallery--recap" aria-label="${label}">${ids.map((id, i) => {
     const p = recapPhoto(id);
@@ -11,7 +12,6 @@ export function RecapWall(ctx, ids, { label }) {
       <figure class="polaroid-photo">
         ${i % 3 === 0 ? Tape("polaroid") : ""}
         <span class="polaroid-photo__img"><img src="/static/recap/${p.file}" alt="${ctx.t(`recap.photos.${id}.alt`)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" /></span>
-        <figcaption class="polaroid-photo__caption">${ctx.t(`recap.photos.${id}.caption`)}</figcaption>
       </figure>
     </li>`;
   })}</ul>`;

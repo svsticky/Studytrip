@@ -2684,21 +2684,54 @@ a.sponsor-mini:hover {
   font-size: 1.125rem;
 }
 
-/* Teaser on home: three polaroids in a row. */
-@media (min-width: 48rem) {
-  .section--recap-teaser .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 48rem;
+/* Recap wall: columns instead of a grid, so every photo keeps its own shape
+   and nothing gets cropped. Fewer, wider columns than the atmosphere gallery. */
+.gallery--recap {
+  display: block;
+  columns: 1;
+  column-gap: 1.75rem;
+}
+
+@media (min-width: 30rem) {
+  .gallery--recap {
+    columns: 2;
   }
 }
 
-.section--recap-teaser .gallery__item:nth-child(n + 3) {
-  display: none;
+@media (min-width: 64rem) {
+  .gallery--recap {
+    columns: 3;
+    column-gap: 2.25rem;
+  }
 }
 
-@media (min-width: 48rem) {
+.gallery--recap .gallery__item {
+  break-inside: avoid;
+  margin-bottom: 1.75rem;
+  /* room for the tilt and the tape, which columns would otherwise clip */
+  padding: 0.75rem 0.25rem 0;
+}
+
+.gallery--recap .polaroid-photo {
+  padding: 0.6rem;
+}
+
+.gallery--recap .polaroid-photo__img img {
+  display: block;
+  aspect-ratio: auto;
+  object-fit: fill;
+}
+
+/* Teaser on home: the three photos side by side; on phones only the first two. */
+@media (min-width: 64rem) {
+  .section--recap-teaser .gallery--recap {
+    columns: 3;
+  }
+}
+
+@media (max-width: 29.99rem) {
   .section--recap-teaser .gallery__item:nth-child(n + 3) {
-    display: list-item;
+    display: none;
   }
 }
 

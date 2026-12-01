@@ -246,3 +246,13 @@ test("recap: own page per language with every Tokyo photo, teaser on home, link 
   }
   assert.ok(existsSync(join(out, "static/recap/tokyo-2026-logo.png")));
 });
+
+test("recap photos have no captions and keep their own aspect ratio", async () => {
+  const { recapPhotos } = await import("../src/recap.js");
+  for (const lang of config.languages) {
+    const page = read(lang, "recap");
+    const wall = page.slice(page.indexOf('class="gallery gallery--recap"'));
+    assert.doesNotMatch(wall.slice(0, wall.indexOf("</ul>")), /figcaption/, lang);
+    for (const p of recapPhotos) assert.ok(page.includes(`width="${p.width}" height="${p.height}"`), p.id);
+  }
+});

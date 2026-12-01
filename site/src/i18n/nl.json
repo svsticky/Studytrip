@@ -366,71 +366,54 @@
     "nextLink": "Naar de reis van 2027",
     "photos": {
       "group": {
-        "caption": "De hele groep!",
         "alt": "De hele groep met de Sticky-vlag"
       },
       "tower": {
-        "caption": "Tokyo Tower bij nacht",
         "alt": "Tokyo Tower verlicht in het donker"
       },
       "sushi": {
-        "caption": "Sushitijd",
         "alt": "Groepsselfie in een sushirestaurant"
       },
       "asakusa": {
-        "caption": "Asakusa verkennen",
         "alt": "Wandelen door een straat in Asakusa"
       },
       "neon": {
-        "caption": "Neonnachten",
         "alt": "Drukke straat vol neonborden"
       },
       "utokyo": {
-        "caption": "Universiteit van Tokyo",
         "alt": "Campus van de Universiteit van Tokyo"
       },
       "sake": {
-        "caption": "Sakevaten",
         "alt": "Muur van versierde sakevaten"
       },
       "crossing": {
-        "caption": "Spitsuur",
         "alt": "Drukke voetgangersoversteek van bovenaf gezien"
       },
       "nightOut": {
-        "caption": "Avondjes uit",
         "alt": "De groep 's avonds in een bar"
       },
       "pagoda": {
-        "caption": "Tempels en pagodes",
         "alt": "Rode pagode met vijf verdiepingen tussen de bomen"
       },
       "disneyGroup": {
-        "caption": "Tokyo DisneySea",
         "alt": "Groepsfoto in Tokyo DisneySea"
       },
       "alley": {
-        "caption": "Verborgen steegjes",
         "alt": "Smal steegje met lampionnen in de avond"
       },
       "torii": {
-        "caption": "Torii-selfie",
         "alt": "Selfie voor een torii-poort"
       },
       "sunset": {
-        "caption": "Gouden uur",
         "alt": "Straat in Tokyo bij zonsondergang"
       },
       "disney": {
-        "caption": "Avontuur in DisneySea",
         "alt": "Rotswand met een waterval in Tokyo DisneySea"
       },
       "park": {
-        "caption": "Erop uit",
         "alt": "De groep wandelt door een park"
       },
       "street": {
-        "caption": "Straatleven",
         "alt": "Straat met een trein die over een brug rijdt"
       }
     }
