@@ -330,3 +330,24 @@ test("contact: committee email and every member with their role, per language", 
     }
   }
 });
+
+test("contact form: posts to Formspree, works without JS, labelled fields and a privacy note", () => {
+  assert.equal(config.contact.formEndpoint, "https://formspree.io/f/xdegrraw");
+  for (const lang of config.languages) {
+    const dict = loadDictionary(lang);
+    const page = read(lang, "contact");
+    const form = page.slice(page.indexOf("<form"), page.indexOf("</form>"));
+    assert.match(form, /action="https:\/\/formspree\.io\/f\/xdegrraw" method="POST"/);
+    assert.match(form, /data-contact-form/);
+    for (const [id, attrs] of [["contact-name", /autocomplete="name"/], ["contact-email", /type="email"[^>]*required|required[^>]*type="email"/], ["contact-message", /required/]]) {
+      assert.ok(form.includes(`<label class="field__label" for="${id}"`), `${lang}: label ${id}`);
+      const field = form.slice(form.indexOf(`id="${id}"`) - 200, form.indexOf(`id="${id}"`) + 300);
+      assert.match(field, attrs, `${lang}: ${id}`);
+    }
+    // Spam trap: hidden from people and screen readers, not tabbable.
+    assert.match(form, /name="_gotcha"[^>]*tabindex="-1"/);
+    assert.match(form, /<button class="btn btn--paper" type="submit">/);
+    assert.ok(page.includes(dict.contact.form.privacy.replaceAll("'", "&#39;")), `${lang}: privacy note`);
+    assert.match(page, /role="status"[^>]*data-contact-status|data-contact-status[^>]*role="status"/);
+  }
+});

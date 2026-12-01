@@ -249,6 +249,28 @@
       "culture": "Cultuur",
       "internalAffairs": "Interne zaken",
       "treasurerInterim": "Penningmeester (tijdelijk)"
+    },
+    "form": {
+      "title": "Stuur een bericht",
+      "name": "Naam",
+      "optional": "(optioneel)",
+      "email": "E-mailadres",
+      "message": "Je vraag of bericht",
+      "submit": "Verstuur bericht",
+      "subject": "Bericht via de studiereissite",
+      "trap": "Laat dit veld leeg",
+      "privacy": "We gebruiken je naam en e-mailadres alleen om je vraag te beantwoorden. Je bericht gaat via Formspree naar de mailbox van de studiereiscommissie.",
+      "sending": "Bezig met versturen…",
+      "success": "Bedankt! Je bericht is verstuurd. We mailen je zo snel mogelijk terug.",
+      "error": "Versturen lukte niet. Probeer het later opnieuw, of mail ons direct op {email}.",
+      "network": "Er is geen verbinding. Controleer je internet en probeer het opnieuw, of mail ons op {email}.",
+      "fieldsError": "Controleer de gemarkeerde velden.",
+      "errors": {
+        "email": "Vul een geldig e-mailadres in.",
+        "message": "Schrijf een bericht.",
+        "name": "Controleer je naam."
+      },
+      "mailTitle": "Liever direct mailen?"
     }
   },
   "footer": {

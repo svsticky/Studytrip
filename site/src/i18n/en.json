@@ -249,6 +249,28 @@
       "culture": "Culture",
       "internalAffairs": "Internal Affairs",
       "treasurerInterim": "Treasurer (interim)"
+    },
+    "form": {
+      "title": "Send a message",
+      "name": "Name",
+      "optional": "(optional)",
+      "email": "Email address",
+      "message": "Your question or message",
+      "submit": "Send message",
+      "subject": "Message via the study trip site",
+      "trap": "Leave this field empty",
+      "privacy": "We only use your name and email address to answer your question. Your message goes through Formspree to the study trip committee's mailbox.",
+      "sending": "Sending…",
+      "success": "Thanks! Your message has been sent. We'll email you back as soon as we can.",
+      "error": "Sending didn't work. Please try again later, or email us directly at {email}.",
+      "network": "There's no connection. Check your internet and try again, or email us at {email}.",
+      "fieldsError": "Please check the marked fields.",
+      "errors": {
+        "email": "Enter a valid email address.",
+        "message": "Write a message.",
+        "name": "Check your name."
+      },
+      "mailTitle": "Rather email us directly?"
     }
   },
   "footer": {

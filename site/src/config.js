@@ -38,7 +38,8 @@ export const config = {
     ],
   },
 
-  contact: { email: "studytrip@stichtingsticky.nl" },
+  // formEndpoint: Formspree form; messages arrive in the committee's mailbox.
+  contact: { email: "studytrip@stichtingsticky.nl", formEndpoint: "https://formspree.io/f/xdegrraw" },
 
   // Study trip committee, shown on the contact page in this order. roles refer
   // to contact.roles.<role> in the translation files; someone can have several.

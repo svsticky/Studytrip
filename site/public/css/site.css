@@ -3049,3 +3049,154 @@ a.sponsor-mini:hover {
   line-height: 1.25;
   color: var(--ink);
 }
+
+/* ---------- Contact form ---------- */
+
+.contact-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 3.5rem;
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.contact-form[hidden] {
+  display: none;
+}
+
+.contact-form__title,
+.contact-mail__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.contact-mail__title {
+  margin-bottom: 1rem;
+}
+
+.contact-mail .facts {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.field__optional {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--maroon-soft);
+}
+
+.field__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+}
+
+.field__input--area {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* Same dashed "perforation" focus line as the buttons. */
+.field__input:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--maroon);
+  border-width: 3px;
+}
+
+.field__error {
+  margin: 0;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.field__error::before {
+  content: "✕ ";
+}
+
+/* Spam trap for bots: off screen, out of the tab order and hidden from screen readers. */
+.field--trap {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form__privacy {
+  margin: 0;
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
+.contact-form .btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  transform: none;
+}
+
+.contact-form__status {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--cream-2);
+  font-weight: 600;
+}
+
+.contact-form__status[data-state="success"] {
+  margin-top: 0;
+  padding: 1.5rem;
+  background: var(--gold);
+  box-shadow: 6px 6px 0 var(--flap-bg);
+  font-size: 1.125rem;
+}
+
+.contact-form__status[data-state="error"] {
+  border-color: var(--maroon);
+  border-style: dashed;
+}
+
+.contact-form__status:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+

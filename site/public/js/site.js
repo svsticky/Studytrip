@@ -1,6 +1,7 @@
 // Study Trip 2027: interactions. Texts come from #site-data (translation files).
 import { remaining, digits, changedPositions, spokenDuration, UNITS } from "./countdown.js";
 import { timelineState, todayIn } from "./timeline.js";
+import { readFormspreeResponse } from "./contact-form.js";
 
 const data = JSON.parse(document.getElementById("site-data").textContent);
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -12,6 +13,7 @@ document.querySelectorAll("[data-countdown]").forEach(initCountdown);
 document.querySelectorAll("[data-carousel]").forEach(initCarousel);
 document.querySelectorAll("[data-timeline]").forEach(initTimeline);
 document.querySelectorAll("[data-next-trip]").forEach(initNextTrip);
+document.querySelectorAll("[data-contact-form]").forEach(initContactForm);
 
 /* ---------- Timeline ---------- */
 
@@ -45,6 +47,85 @@ function initNextTrip(block) {
     { threshold: 0.5 }
   );
   observer.observe(block);
+}
+
+/* ---------- Contact form ---------- */
+
+// Sends the form to Formspree in the page instead of navigating away. The
+// browser's own validation (required, type="email") runs first; without JS
+// the form simply posts to Formspree. Texts come from data-msg-* attributes.
+function initContactForm(form) {
+  const status = form.parentElement.querySelector("[data-contact-status]");
+  const button = form.querySelector('[type="submit"]');
+  const msg = form.dataset;
+
+  const setStatus = (text, state) => {
+    status.textContent = text;
+    status.dataset.state = state;
+    status.hidden = false;
+  };
+  const clearFieldErrors = () => {
+    form.querySelectorAll("[data-field-error]").forEach((el) => {
+      el.hidden = true;
+      el.textContent = "";
+      form.elements[el.dataset.fieldError]?.removeAttribute("aria-invalid");
+    });
+  };
+  const markField = (name) => {
+    const input = form.elements[name];
+    const error = form.querySelector(`[data-field-error="${name}"]`);
+    if (!input || !error) return false;
+    input.setAttribute("aria-invalid", "true");
+    error.textContent = msg[`msgField${name[0].toUpperCase()}${name.slice(1)}`] ?? msg.msgFields;
+    error.hidden = false;
+    return true;
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearFieldErrors();
+    setStatus(msg.msgSending, "busy");
+    button.disabled = true;
+    form.setAttribute("aria-busy", "true");
+
+    let result;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      // A body that isn't JSON is handled by readFormspreeResponse as "no field errors".
+      const body = await response.json().catch((err) => {
+        console.warn("Contact form: Formspree answer was not JSON", response.status, err);
+        return null;
+      });
+      result = readFormspreeResponse(response.status, body);
+      if (!result.ok) console.error("Contact form: Formspree refused the message", response.status, body);
+    } catch (err) {
+      console.error("Contact form: could not reach Formspree", err);
+      result = { ok: false, fields: [], network: true };
+    } finally {
+      button.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
+
+    if (result.ok) {
+      form.reset();
+      form.hidden = true;
+      setStatus(msg.msgSuccess, "success");
+      status.focus();
+      return;
+    }
+    const marked = result.fields.filter(markField);
+    if (marked.length) {
+      setStatus(msg.msgFields, "error");
+      form.elements[marked[0]].focus();
+    } else {
+      setStatus(result.network ? msg.msgNetwork : msg.msgError, "error");
+      status.focus();
+    }
+  });
 }
 
 /* ---------- Mobile menu ---------- */

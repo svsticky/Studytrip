@@ -38,6 +38,7 @@ export function build(outDir = join(here, "dist")) {
   cpSync(join(here, "public"), join(outDir, "static"), { recursive: true });
   cpSync(join(here, "src/lib/countdown.js"), join(outDir, "static/js/countdown.js"));
   cpSync(join(here, "src/lib/timeline.js"), join(outDir, "static/js/timeline.js"));
+  cpSync(join(here, "src/lib/contact-form.js"), join(outDir, "static/js/contact-form.js"));
   for (const file of ["logo-emblem.png", "sticky-head-gold.svg"]) {
     cpSync(join(here, "../assets/brand", file), join(outDir, "static/brand", file));
   }
