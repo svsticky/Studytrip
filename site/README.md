@@ -40,6 +40,7 @@ Anything that is `null` in `src/config.js` shows up on the site as a dashed
 - `costs.price`, `costs.deposit` (numbers in euros), `costs.paymentDeadline`, and `included: true/false` per item.
 - `contact.email`, `contact.instagram` (handle without @).
 - `days[].items`: programme items per day; add the text under `programme.items` in both translation files.
+- Recap Tokyo 2026 (`/nl/terugblik/`, `/en/recap/`): photos are listed in `src/recap.js` and copied at build time from the current site's `../assets/recap/`. Captions and alt texts are under `recap.photos` in both translation files; `RECAP_TEASER` picks the three photos on home.
 
 Texts that still say "volgt / to follow" are in the translation files.
 

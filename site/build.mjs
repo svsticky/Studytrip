@@ -10,6 +10,7 @@ import { pages } from "./src/pages/index.js";
 import { Layout } from "./src/components/layout.js";
 import { tokensCss } from "./src/tokens.js";
 import { rootPage } from "./src/root.js";
+import { recapPhotos, recapSource, RECAP_SOURCE } from "./src/recap.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -45,6 +46,12 @@ export function build(outDir = join(here, "dist")) {
     cpSync(join(here, "assets/sponsors", sponsor.logo), join(outDir, "static/sponsors", sponsor.logo));
   }
   write("static/css/tokens.css", tokensCss());
+
+  // Tokyo 2026 recap photos and logo, straight from the current site's assets.
+  for (const p of recapPhotos) {
+    cpSync(join(here, RECAP_SOURCE, recapSource(p)), join(outDir, "static/recap", p.file));
+  }
+  cpSync(join(here, RECAP_SOURCE, "tokyo-2026-logo.png"), join(outDir, "static/recap/tokyo-2026-logo.png"));
 
   // Atmosphere photos (made by scripts/process-photos.mjs).
   cpSync(join(here, "assets/photos"), join(outDir, "static/photos"), { recursive: true });

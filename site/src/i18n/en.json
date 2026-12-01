@@ -241,14 +241,15 @@
   "footer": {
     "organiser": "Organised by the study trip committee of Stichting Sticky.",
     "contact": "Contact",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "recap": "Looking back: Tokyo 2026"
   },
   "root": {
     "choose": "Choose your language"
   },
   "ticket": {
     "title": "Your ticket",
-    "intro": "Ten days, two cities. Check what the trip costs and what's included first, then sign up.",
+    "intro": "Ten days, two cities, one price. Below is what's included and what you pay for yourself.",
     "label": "Boarding pass for the study trip",
     "class": "Study class",
     "passenger": "Passenger",
@@ -258,7 +259,8 @@
     "seat": "Seat",
     "seatValue": "Window, obviously",
     "boarding": "Boarding",
-    "costs": "See the costs"
+    "costs": "All the details on costs",
+    "priceNote": "May still come down with extra sponsorship."
   },
   "sponsors": {
     "title": "Our sponsors",
@@ -347,6 +349,89 @@
       },
       "return": {
         "title": "Back to the Netherlands"
+      }
+    }
+  },
+  "recap": {
+    "title": "Tokyo 2026",
+    "pageTitle": "Looking back: Tokyo 2026",
+    "eyebrow": "Looking back",
+    "hand": "last year",
+    "teaser": "Last year we travelled more than 9,000 km east to Tokyo. A few snapshots:",
+    "intro": "From 11 to 22 April 2026 we were in Tokyo, for a mix of technology, universities and Japanese culture. A few snapshots from the trip.",
+    "more": "See all photos from Tokyo",
+    "label": "Photos of the 2026 study trip to Tokyo",
+    "logoAlt": "Study trip 2026 — Tokyo, Japan",
+    "nextHand": "and now: Madrid & València",
+    "nextLink": "On to the 2027 trip",
+    "photos": {
+      "group": {
+        "caption": "The whole crew!",
+        "alt": "The whole crew with the Sticky flag"
+      },
+      "tower": {
+        "caption": "Tokyo Tower by night",
+        "alt": "Tokyo Tower lit up at night"
+      },
+      "sushi": {
+        "caption": "Sushi time",
+        "alt": "Group selfie at a sushi restaurant"
+      },
+      "asakusa": {
+        "caption": "Exploring Asakusa",
+        "alt": "Walking down a street in Asakusa"
+      },
+      "neon": {
+        "caption": "Neon nights",
+        "alt": "Busy street full of neon signs"
+      },
+      "utokyo": {
+        "caption": "University of Tokyo",
+        "alt": "University of Tokyo campus"
+      },
+      "sake": {
+        "caption": "Sake barrels",
+        "alt": "Wall of decorated sake barrels"
+      },
+      "crossing": {
+        "caption": "Rush hour",
+        "alt": "Crowded pedestrian crossing seen from above"
+      },
+      "nightOut": {
+        "caption": "Evenings out",
+        "alt": "The group at a bar in the evening"
+      },
+      "pagoda": {
+        "caption": "Temples & pagodas",
+        "alt": "Red five-storied pagoda among trees"
+      },
+      "disneyGroup": {
+        "caption": "Tokyo DisneySea",
+        "alt": "Group photo at Tokyo DisneySea"
+      },
+      "alley": {
+        "caption": "Hidden alleys",
+        "alt": "Narrow alley with lanterns at night"
+      },
+      "torii": {
+        "caption": "Torii selfie",
+        "alt": "Selfie in front of a torii gate"
+      },
+      "sunset": {
+        "caption": "Golden hour",
+        "alt": "Tokyo street at sunset"
+      },
+      "disney": {
+        "caption": "Adventures at DisneySea",
+        "alt": "Rocky cliff with a waterfall at Tokyo DisneySea"
+      },
+      "park": {
+        "caption": "Out and about",
+        "alt": "The group walking through a park"
+      },
+      "street": {
+        "caption": "Street life",
+        "alt": "Street with a train passing over a bridge"
       }
     }
   }

@@ -4,5 +4,6 @@ import { costs } from "./costs.js";
 import { signup } from "./signup.js";
 import { faq } from "./faq.js";
 import { contact } from "./contact.js";
+import { recap } from "./recap.js";
 
-export const pages = { home, programme, costs, signup, faq, contact };
+export const pages = { home, programme, costs, signup, faq, contact, recap };

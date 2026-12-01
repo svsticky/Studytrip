@@ -1,10 +1,10 @@
 // URL per page and language. Switching language keeps you on the same page.
 
-export const PAGES = ["home", "programme", "costs", "signup", "faq", "contact"];
+export const PAGES = ["home", "programme", "costs", "signup", "faq", "contact", "recap"];
 
 export const SLUGS = {
-  nl: { home: "", programme: "programma", costs: "kosten", signup: "aanmelden", faq: "faq", contact: "contact" },
-  en: { home: "", programme: "programme", costs: "costs", signup: "sign-up", faq: "faq", contact: "contact" },
+  nl: { home: "", programme: "programma", costs: "kosten", signup: "aanmelden", faq: "faq", contact: "contact", recap: "terugblik" },
+  en: { home: "", programme: "programme", costs: "costs", signup: "sign-up", faq: "faq", contact: "contact", recap: "recap" },
 };
 
 export function pathFor(lang, page, hash) {

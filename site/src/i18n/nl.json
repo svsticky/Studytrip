@@ -241,14 +241,15 @@
   "footer": {
     "organiser": "Georganiseerd door de studiereiscommissie van Stichting Sticky.",
     "contact": "Contact",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "recap": "Terugblik Tokyo 2026"
   },
   "root": {
     "choose": "Kies je taal"
   },
   "ticket": {
     "title": "Jouw ticket",
-    "intro": "Tien dagen, twee steden. Lees eerst wat de reis kost en wat er inbegrepen is, en meld je dan aan.",
+    "intro": "Tien dagen, twee steden, één prijs. Hieronder zie je wat erin zit en wat je zelf betaalt.",
     "label": "Boardingpass voor de studiereis",
     "class": "Studieklasse",
     "passenger": "Passagier",
@@ -258,7 +259,8 @@
     "seat": "Stoel",
     "seatValue": "Raam, natuurlijk",
     "boarding": "Instappen",
-    "costs": "Bekijk de kosten"
+    "costs": "Alle details over de kosten",
+    "priceNote": "Kan nog lager uitvallen met extra sponsoring."
   },
   "sponsors": {
     "title": "Onze sponsoren",
@@ -347,6 +349,89 @@
       },
       "return": {
         "title": "Terug naar Nederland"
+      }
+    }
+  },
+  "recap": {
+    "title": "Tokyo 2026",
+    "pageTitle": "Terugblik Tokyo 2026",
+    "eyebrow": "Terugblik",
+    "hand": "vorig jaar",
+    "teaser": "Vorig jaar reisden we ruim 9.000 kilometer naar het oosten, naar Tokyo. Een paar kiekjes:",
+    "intro": "Van 11 tot 22 april 2026 waren we in Tokyo, voor een mix van technologie, universiteiten en Japanse cultuur. Een paar kiekjes van onderweg.",
+    "more": "Bekijk alle foto's van Tokyo",
+    "label": "Foto's van de studiereis naar Tokyo in 2026",
+    "logoAlt": "Studiereis 2026 — Tokyo, Japan",
+    "nextHand": "en nu: Madrid & València",
+    "nextLink": "Naar de reis van 2027",
+    "photos": {
+      "group": {
+        "caption": "De hele groep!",
+        "alt": "De hele groep met de Sticky-vlag"
+      },
+      "tower": {
+        "caption": "Tokyo Tower bij nacht",
+        "alt": "Tokyo Tower verlicht in het donker"
+      },
+      "sushi": {
+        "caption": "Sushitijd",
+        "alt": "Groepsselfie in een sushirestaurant"
+      },
+      "asakusa": {
+        "caption": "Asakusa verkennen",
+        "alt": "Wandelen door een straat in Asakusa"
+      },
+      "neon": {
+        "caption": "Neonnachten",
+        "alt": "Drukke straat vol neonborden"
+      },
+      "utokyo": {
+        "caption": "Universiteit van Tokyo",
+        "alt": "Campus van de Universiteit van Tokyo"
+      },
+      "sake": {
+        "caption": "Sakevaten",
+        "alt": "Muur van versierde sakevaten"
+      },
+      "crossing": {
+        "caption": "Spitsuur",
+        "alt": "Drukke voetgangersoversteek van bovenaf gezien"
+      },
+      "nightOut": {
+        "caption": "Avondjes uit",
+        "alt": "De groep 's avonds in een bar"
+      },
+      "pagoda": {
+        "caption": "Tempels en pagodes",
+        "alt": "Rode pagode met vijf verdiepingen tussen de bomen"
+      },
+      "disneyGroup": {
+        "caption": "Tokyo DisneySea",
+        "alt": "Groepsfoto in Tokyo DisneySea"
+      },
+      "alley": {
+        "caption": "Verborgen steegjes",
+        "alt": "Smal steegje met lampionnen in de avond"
+      },
+      "torii": {
+        "caption": "Torii-selfie",
+        "alt": "Selfie voor een torii-poort"
+      },
+      "sunset": {
+        "caption": "Gouden uur",
+        "alt": "Straat in Tokyo bij zonsondergang"
+      },
+      "disney": {
+        "caption": "Avontuur in DisneySea",
+        "alt": "Rotswand met een waterval in Tokyo DisneySea"
+      },
+      "park": {
+        "caption": "Erop uit",
+        "alt": "De groep wandelt door een park"
+      },
+      "street": {
+        "caption": "Straatleven",
+        "alt": "Straat met een trein die over een brug rijdt"
       }
     }
   }

@@ -11,6 +11,7 @@ import { SignupStatus } from "../src/pages/signup.js";
 import { FaqList } from "../src/pages/faq.js";
 import { tokens } from "../src/tokens.js";
 import { photos, cropRect } from "../src/photos.js";
+import { formatMoney } from "../src/lib/format.js";
 
 let out;
 before(() => {
@@ -82,12 +83,14 @@ test("every photo exists in both sizes as WebP and JPG", () => {
 
 test("photos: alt text per language, webp source, lazy below the fold", () => {
   const nlHome = read("nl", "home");
-  const enHome = read("en", "home");
+  // The gallery with every photo is on the programme page.
+  const nlAll = read("nl", "programme");
+  const enAll = read("en", "programme");
   const nl = loadDictionary("nl");
   const en = loadDictionary("en");
   for (const p of photos) {
-    assert.ok(nlHome.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
-    assert.ok(enHome.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
+    assert.ok(nlAll.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
+    assert.ok(enAll.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
   }
   assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-avond-lg\.webp"/);
   // Only the first hero background and the first two cards load eagerly.
@@ -192,4 +195,54 @@ test("timeline on home: all events in order, per language, with placeholders", (
   assert.match(nl, /17:15–19:30/);
   // Badges are only turned on in the browser.
   assert.doesNotMatch(nl, /timeline__badge--next"(?! hidden)/);
+});
+
+test("contact is in the main navigation on every page", () => {
+  for (const lang of config.languages) for (const page of PAGES) {
+    const html = read(lang, page);
+    const nav = html.slice(html.indexOf('<nav class="site-nav"'), html.indexOf("</nav>"));
+    assert.ok(nav.includes(`href="${pathFor(lang, "contact")}"`), `${lang}/${page}`);
+  }
+});
+
+test("home: the boarding pass shows the price and what is and isn't included", () => {
+  const nl = read("nl", "home");
+  const en = read("en", "home");
+  const pass = (html) => html.slice(html.indexOf('<article class="pass"'), html.indexOf("</article>", html.indexOf('<article class="pass"')));
+  assert.ok(pass(nl).includes(formatMoney(config.costs.price, "nl-NL")));
+  assert.ok(pass(en).includes(formatMoney(config.costs.price, "en-GB")));
+  const nlDict = loadDictionary("nl");
+  for (const item of config.costs.items.filter((i) => i.included !== null)) {
+    assert.ok(pass(nl).includes(nlDict.costs.items[item.id]), item.id);
+  }
+  // The pass comes before the city cards, the timeline and the recap teaser.
+  assert.ok(nl.indexOf('class="pass"') < nl.indexOf('id="cities"'));
+  assert.ok(nl.indexOf('id="timeline"') < nl.indexOf('id="recap"'));
+});
+
+test("the atmosphere gallery lives on the programme page, not on home", () => {
+  assert.doesNotMatch(read("nl", "home"), /id="gallery"/);
+  assert.match(read("nl", "programme"), /id="gallery"/);
+});
+
+test("recap: own page per language with every Tokyo photo, teaser on home, link in the footer", async () => {
+  const { recapPhotos, RECAP_TEASER } = await import("../src/recap.js");
+  assert.equal(pathFor("nl", "recap"), "/nl/terugblik/");
+  assert.equal(pathFor("en", "recap"), "/en/recap/");
+  for (const lang of config.languages) {
+    const dict = loadDictionary(lang);
+    const page = read(lang, "recap");
+    for (const p of recapPhotos) {
+      assert.ok(existsSync(join(out, "static/recap", p.file)), p.file);
+      assert.ok(page.includes(`src="/static/recap/${p.file}"`), `${lang}: ${p.id}`);
+      assert.ok(page.includes(`alt="${dict.recap.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `${lang}: alt ${p.id}`);
+    }
+    const home = read(lang, "home");
+    const teaser = home.slice(home.indexOf('id="recap"'));
+    assert.equal((teaser.match(/src="\/static\/recap\//g) ?? []).length, RECAP_TEASER.length);
+    assert.ok(teaser.includes(`href="${pathFor(lang, "recap")}"`));
+    const footer = page.slice(page.indexOf('<footer class="site-footer">'));
+    assert.ok(footer.includes(`href="${pathFor(lang, "recap")}"`));
+  }
+  assert.ok(existsSync(join(out, "static/recap/tokyo-2026-logo.png")));
 });
