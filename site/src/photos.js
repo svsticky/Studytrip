@@ -1,5 +1,7 @@
-// Atmosphere photos (Unsplash License). Alt texts live in the translation
-// files under photos.<id>. `focus` is the point (0–1 of width/height) that
+// Atmosphere photos. Most are Unsplash License (unsplash id + photographer,
+// credited in the footer). Photos without `unsplash` were supplied by the
+// committee; `source` records where each came from (no licence checked).
+// Alt texts live in the translation files under photos.<id>. `focus` is the point (0–1 of width/height) that
 // stays in view when scripts/process-photos.mjs crops to 16:9 (lg) and 4:5 (sm).
 
 export const PHOTO_SIZES = {
@@ -23,9 +25,12 @@ export const photos = [
   { id: "madrid-granvia", unsplash: "WBGjg0DsO_g", city: "madrid", by: "Florian Wehde", user: "florianwehde", focus: { lg: [0.5, 0.55], sm: [0.33, 0.55] } },
   { id: "valencia-mestalla", unsplash: "uSepTc0kFDE", city: "valencia", by: "Guzmán Barquín", user: "guzmanbarquin", focus: { lg: [0.5, 0.5], sm: [0.62, 0.5] } },
   { id: "madrid-tapasbar", unsplash: "-V-ENAd192g", city: "madrid", by: "Maria Voss", user: "themariavoss", focus: { lg: [0.5, 0.5], sm: [0.42, 0.5] } },
+  { id: "valencia-umbracle", city: "valencia", source: "https://hotspotvalencia.nl/wp-content/uploads/2025/01/IMG_6214-2.jpg", focus: { lg: [0.5, 0.4], sm: [0.5, 0.5] } },
+  { id: "madrid-club", city: "madrid", source: "https://nightlifemadrid.com/wp-content/uploads/2020/05/Clubs-Madrid-Fucking-Monday.jpg", focus: { lg: [0.5, 0.5], sm: [0.5, 0.5] } },
   { id: "valencia-opera", unsplash: "K59s88rLzzc", city: "valencia", by: "Ivan Henwood", user: "ivanhenwood12", focus: { lg: [0.5, 0.45], sm: [0.45, 0.5] } },
   { id: "madrid-retiro", unsplash: "0G0k4DxGbI4", city: "madrid", by: "Martti Salmi", user: "marttisalmi", focus: { lg: [0.5, 0.55], sm: [0.51, 0.5] } },
   { id: "valencia-dj", unsplash: "7oKNq4D7fhs", city: "valencia", by: "Ivan Henwood", user: "ivanhenwood12", focus: { lg: [0.5, 0.5], sm: [0.33, 0.5] } },
+  { id: "valencia-marina", city: "valencia", source: "Google Images thumbnail (encrypted-tbn0.gstatic.com), original unknown", focus: { lg: [0.5, 0.4], sm: [0.5, 0.5] } },
   { id: "madrid-avond", unsplash: "-ZpShwjvswk", city: "madrid", by: "Quique Olivar", user: "quique_olivar", focus: { lg: [0.5, 0.45], sm: [0.38, 0.5] } },
   { id: "valencia-tegels", unsplash: "l3Zo3-gj5cc", city: "valencia", by: "Marijn van der Marel", user: "marijnvdmarel", focus: { lg: [0.5, 0.5], sm: [0.5, 0.5] } },
   { id: "madrid-klokkentoren", unsplash: "lIyu0aLbMVI", city: "madrid", by: "Víctor Elvira Ávalos", user: "victor_011", focus: { lg: [0.5, 0.6], sm: [0.5, 0.5] } },

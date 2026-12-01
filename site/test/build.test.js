@@ -103,8 +103,16 @@ test("photos: alt text per language, webp source, lazy below the fold", () => {
 test("footer credits link every photographer once to Unsplash", () => {
   const html = read("nl", "faq");
   const footer = html.slice(html.indexOf('<footer class="site-footer">'));
-  for (const user of new Set(photos.map((p) => p.user))) {
+  for (const user of new Set(photos.filter((p) => p.user).map((p) => p.user))) {
     assert.equal(footer.split(`href="https://unsplash.com/@${user}"`).length - 1, 1, user);
+  }
+  assert.doesNotMatch(footer, /unsplash\.com\/@undefined/);
+});
+
+test("every photo is either an Unsplash photo with a photographer or records its source", () => {
+  for (const p of photos) {
+    if (p.unsplash) assert.ok(p.by && p.user, `${p.id}: Unsplash photo needs by and user`);
+    else assert.ok(p.source && !p.user, `${p.id}: non-Unsplash photo needs a source and no Unsplash user`);
   }
 });
 
