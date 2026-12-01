@@ -28,8 +28,13 @@ export const recapPhotos = [
 // Path of the original, relative to RECAP_SOURCE.
 export const recapSource = (p) => p.source ?? `recap/${p.file}`;
 
-// The three photos on the home page teaser.
-export const RECAP_TEASER = ["group", "sushi", "tower"];
+// Photos on the home page teaser, per column. Each column has one 4:3 and one
+// 3:4 photo, so all three columns end up exactly the same height.
+export const RECAP_TEASER = [
+  ["group", "tower"],
+  ["asakusa", "sushi"],
+  ["nightOut", "pagoda"],
+];
 
 export const recapPhoto = (id) => {
   const found = recapPhotos.find((p) => p.id === id);

@@ -239,12 +239,24 @@ test("recap: own page per language with every Tokyo photo, teaser on home, link 
     }
     const home = read(lang, "home");
     const teaser = home.slice(home.indexOf('id="recap"'));
-    assert.equal((teaser.match(/src="\/static\/recap\//g) ?? []).length, RECAP_TEASER.length);
+    assert.equal((teaser.match(/src="\/static\/recap\//g) ?? []).length, RECAP_TEASER.flat().length);
     assert.ok(teaser.includes(`href="${pathFor(lang, "recap")}"`));
     const footer = page.slice(page.indexOf('<footer class="site-footer">'));
     assert.ok(footer.includes(`href="${pathFor(lang, "recap")}"`));
   }
   assert.ok(existsSync(join(out, "static/recap/tokyo-2026-logo.png")));
+});
+
+test("recap teaser on home: six photos in three columns of equal height", async () => {
+  const { RECAP_TEASER, recapPhoto } = await import("../src/recap.js");
+  assert.equal(RECAP_TEASER.length, 3);
+  // Same width per column, so equal summed height ratios mean equal column heights.
+  const heights = RECAP_TEASER.map((col) => col.reduce((sum, id) => sum + recapPhoto(id).height / recapPhoto(id).width, 0));
+  for (const h of heights) assert.ok(Math.abs(h - heights[0]) < 0.01, heights.join(", "));
+  const home = read("nl", "home");
+  const teaser = home.slice(home.indexOf('id="recap"'));
+  assert.equal((teaser.match(/class="recap-columns__col"/g) ?? []).length, 3);
+  assert.equal(new Set(RECAP_TEASER.flat()).size, 6);
 });
 
 test("recap photos have no captions and keep their own aspect ratio", async () => {

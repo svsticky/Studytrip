@@ -2706,10 +2706,12 @@ a.sponsor-mini:hover {
 }
 
 .gallery--recap .gallery__item {
+  /* inline-block keeps Safari from splitting an item (and its shadow) over
+     two columns; the bottom padding keeps the shadow inside the item. */
+  display: inline-block;
+  width: 100%;
   break-inside: avoid;
-  margin-bottom: 1.75rem;
-  /* room for the tilt and the tape, which columns would otherwise clip */
-  padding: 0.75rem 0.25rem 0;
+  padding: 0.75rem 0.25rem 1.75rem;
 }
 
 .gallery--recap .polaroid-photo {
@@ -2722,16 +2724,58 @@ a.sponsor-mini:hover {
   object-fit: fill;
 }
 
-/* Teaser on home: the three photos side by side; on phones only the first two. */
-@media (min-width: 64rem) {
-  .section--recap-teaser .gallery--recap {
-    columns: 3;
+/* Teaser on home: three fixed columns of two photos each (see RECAP_TEASER).
+   Tablets show the first two columns, phones the first. */
+.recap-columns {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.recap-columns__col {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.recap-columns .polaroid-photo {
+  padding: 0.6rem;
+}
+
+.recap-columns .polaroid-photo__img img {
+  display: block;
+  aspect-ratio: auto;
+  object-fit: fill;
+}
+
+/* Middle column sits a bit lower, like photos pinned up by hand. */
+.recap-columns__col:nth-child(2) {
+  padding-top: 2.5rem;
+}
+
+.recap-columns__col:nth-child(n + 2) {
+  display: none;
+}
+
+@media (min-width: 30rem) {
+  .recap-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recap-columns__col:nth-child(2) {
+    display: grid;
   }
 }
 
-@media (max-width: 29.99rem) {
-  .section--recap-teaser .gallery__item:nth-child(n + 3) {
-    display: none;
+@media (min-width: 64rem) {
+  .recap-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+  .recap-columns__col:nth-child(3) {
+    display: grid;
   }
 }
 
