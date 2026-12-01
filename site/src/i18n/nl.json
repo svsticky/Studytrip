@@ -494,6 +494,23 @@
         "country": "Vietnam",
         "intro": "In 2024 gingen we naar Hanoi, de hoofdstad van Vietnam: van de treinstraat en restaurants vol lampionnen tot tempels en pagodes aan het meer.",
         "albumLabel": "Foto's van de studiereis naar Hanoi in 2024",
+        "facts": {
+          "days": {
+            "label": "dagen in Hanoi"
+          },
+          "distance": {
+            "value": "8.800+ km",
+            "label": "naar het oosten"
+          },
+          "trainStreet": {
+            "value": "Treinstraat",
+            "label": "waar de trein rakelings langs de huizen rijdt"
+          },
+          "lake": {
+            "value": "Hoàn Kiếm",
+            "label": "het meer met de rode brug"
+          }
+        },
         "photos": {
           "trainStreetLanterns": {
             "alt": "Treinstraat in Hanoi vol gele lampionnen"

@@ -3,14 +3,20 @@ import { Section } from "../components/section.js";
 import { NextTrip } from "../components/next-trip.js";
 import { RecapWall, TripCards } from "../components/recap.js";
 import { Waves } from "../components/deco.js";
+import { Tbd } from "../components/tbd.js";
 import { albums } from "../recap.js";
 
 // Extra bits per trip: the Tokyo logo, and short facts under
-// recap.trips.<id>.facts.<fact> in the translation files.
+// recap.trips.<id>.facts.<fact> in the translation files. A fact listed in
+// `unknown` has only a label there; its value shows as "not known yet".
 const EXTRAS = {
   tokyo: {
     logo: { src: "/static/recap/tokyo-2026-logo.png", width: 813, height: 466 },
     facts: ["days", "distance", "uni", "disney"],
+  },
+  hanoi: {
+    facts: ["days", "distance", "trainStreet", "lake"],
+    unknown: ["days"],
   },
 };
 
@@ -43,7 +49,7 @@ export function recap(ctx) {
     ? html`<dl class="recap-facts" aria-label="${ctx.t("recap.factsLabel")}">${extra.facts.map(
         (id) => html`<div class="recap-facts__item">
       <dt>${ctx.t(`${key}.facts.${id}.label`)}</dt>
-      <dd>${ctx.t(`${key}.facts.${id}.value`)}</dd>
+      <dd>${extra.unknown?.includes(id) ? Tbd(ctx) : ctx.t(`${key}.facts.${id}.value`)}</dd>
     </div>`
       )}</dl>`
     : ""}

@@ -2638,15 +2638,23 @@ a.sponsor-mini:hover {
   }
 }
 
+/* Same paper card as the trip cards above (solid edge, soft shadow, a slight
+   tilt). No dashed border: on this site dashed means "not known yet". */
 .recap-facts__item {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 0.35rem;
-  padding: 1.25rem 1rem;
-  background: var(--cream);
-  border: 2px dashed var(--line);
+  padding: 1.25rem 1.1rem 1.35rem;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--maroon);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.section--light .recap-facts__item {
+  background: var(--cream);
 }
 
 .recap-facts__item:nth-child(odd) {
@@ -2669,7 +2677,12 @@ a.sponsor-mini:hover {
 
 .recap-facts dt {
   font-size: 0.9375rem;
+  line-height: 1.4;
   color: var(--maroon-soft);
+}
+
+.recap-facts dd .tbd {
+  font-size: 1rem;
 }
 
 /* Recap wall: columns instead of a grid, so every photo keeps its own shape

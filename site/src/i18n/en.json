@@ -494,6 +494,23 @@
         "country": "Vietnam",
         "intro": "In 2024 we went to Hanoi, the capital of Vietnam: from the train street and lantern-filled restaurants to temples and pagodas by the lake.",
         "albumLabel": "Photos of the 2024 study trip to Hanoi",
+        "facts": {
+          "days": {
+            "label": "days in Hanoi"
+          },
+          "distance": {
+            "value": "8,800+ km",
+            "label": "to the east"
+          },
+          "trainStreet": {
+            "value": "Train Street",
+            "label": "where the train passes inches from the houses"
+          },
+          "lake": {
+            "value": "Hoàn Kiếm",
+            "label": "the lake with the red bridge"
+          }
+        },
         "photos": {
           "trainStreetLanterns": {
             "alt": "Hanoi's train street lined with yellow lanterns"

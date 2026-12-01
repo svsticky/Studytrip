@@ -366,7 +366,7 @@ test("FAQ on home: every question, the price from the config", () => {
   }
 });
 
-test("previous trips: a card per trip, newest first, and the Tokyo story with four facts", () => {
+test("previous trips: a card per trip, newest first, and the Tokyo and Hanoi stories with four facts each", () => {
   const years = config.pastTrips.map((t) => t.year);
   assert.deepEqual(years, [...years].sort((a, b) => b - a));
   for (const lang of config.languages) {
@@ -381,7 +381,15 @@ test("previous trips: a card per trip, newest first, and the Tokyo story with fo
       if (trip.album) assert.ok(grid.includes(`href="#${trip.id}"`) && page.includes(`id="${trip.id}"`), `${lang}: ${trip.id} album`);
     }
     assert.ok(page.includes('class="recap-story__logo" src="/static/recap/tokyo-2026-logo.png"'), lang);
-    assert.equal((page.match(/class="recap-facts__item"/g) ?? []).length, 4, lang);
+    for (const trip of ["tokyo", "hanoi"]) {
+      const start = page.indexOf(`id="${trip}-title"`);
+      const section = page.slice(start, page.indexOf("</section>", start));
+      assert.equal((section.match(/class="recap-facts__item"/g) ?? []).length, 4, `${lang}: ${trip}`);
+    }
+    // Hanoi's number of days isn't known yet: a placeholder, not a made-up number.
+    const hanoi = page.slice(page.indexOf('id="hanoi-title"'));
+    const days = hanoi.slice(hanoi.indexOf("<dt>"), hanoi.indexOf("</dd>"));
+    assert.ok(days.includes(dict.recap.trips.hanoi.facts.days.label) && days.includes('class="tbd"'), lang);
   }
 });
 
