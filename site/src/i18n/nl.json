@@ -239,7 +239,7 @@
     "instagram": "Instagram",
     "crewTitle": "De commissie",
     "crewHand": "jouw crew voor deze reis",
-    "crewIntro": "Deze acht mensen organiseren de reis. Mail de commissie, dan komt je vraag bij de juiste persoon.",
+    "crewIntro": "Deze mensen organiseren de reis. Mail de commissie, dan komt je vraag bij de juiste persoon.",
     "crewLabel": "Leden van de studiereiscommissie",
     "roles": {
       "chairman": "Voorzitter",
@@ -248,8 +248,8 @@
       "accommodation": "Verblijf",
       "transport": "Vervoer",
       "culture": "Cultuur",
-      "treasurer": "Penningmeester",
-      "internalAffairs": "Interne zaken"
+      "internalAffairs": "Interne zaken",
+      "treasurerInterim": "Penningmeester (tijdelijk)"
     }
   },
   "footer": {

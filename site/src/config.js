@@ -40,17 +40,16 @@ export const config = {
 
   contact: { email: "studytrip@stichtingsticky.nl", instagram: null },
 
-  // Study trip committee, shown on the contact page in this order. role refers
-  // to contact.roles.<role> in the translation files.
+  // Study trip committee, shown on the contact page in this order. roles refer
+  // to contact.roles.<role> in the translation files; someone can have several.
   committee: [
-    { name: "Furkan Kaçmaz", role: "chairman" },
-    { name: "Bram de Haas", role: "acquisition" },
-    { name: "Jari van Polen", role: "partnerships" },
-    { name: "Leontina van Kampen", role: "accommodation" },
-    { name: "David Burg", role: "transport" },
-    { name: "Bodhi Ridderikhof", role: "culture" },
-    { name: "Julian Splinter", role: "treasurer" },
-    { name: "Robert Karzijn", role: "internalAffairs" },
+    { name: "Furkan Kaçmaz", roles: ["chairman"] },
+    { name: "Bram de Haas", roles: ["acquisition"] },
+    { name: "Jari van Polen", roles: ["partnerships"] },
+    { name: "Leontina van Kampen", roles: ["accommodation"] },
+    { name: "David Burg", roles: ["transport"] },
+    { name: "Bodhi Ridderikhof", roles: ["culture"] },
+    { name: "Robert Karzijn", roles: ["internalAffairs", "treasurerInterim"] },
   ],
 
   // Sponsors, shown below the hero on home and in the footer of every page.

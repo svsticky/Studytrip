@@ -13,7 +13,7 @@ export function contact(ctx) {
   const crew = html`<p class="hand section__hand">${ctx.t("contact.crewHand")}</p>
   <ul class="crew" aria-label="${ctx.t("contact.crewLabel")}">${ctx.config.committee.map(
     (m) => html`<li class="crew__member paper-card">
-      <span class="crew__role">${ctx.t(`contact.roles.${m.role}`)}</span>
+      <span class="crew__roles">${m.roles.map((role) => html`<span class="crew__role">${ctx.t(`contact.roles.${role}`)}</span>`)}</span>
       <span class="crew__name">${m.name}</span>
     </li>`
   )}</ul>`;

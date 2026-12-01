@@ -314,6 +314,7 @@ test("buttons follow the button system: ticket for sign-up, gold on the dark rec
 });
 
 test("contact: committee email and every member with their role, per language", () => {
+  assert.ok(!config.committee.some((m) => m.name === "Julian Splinter"));
   assert.equal(config.contact.email, "studytrip@stichtingsticky.nl");
   for (const lang of config.languages) {
     const dict = loadDictionary(lang);
@@ -323,7 +324,7 @@ test("contact: committee email and every member with their role, per language", 
     assert.equal((crew.match(/class="crew__member/g) ?? []).length, config.committee.length);
     for (const m of config.committee) {
       assert.ok(crew.includes(m.name), `${lang}: ${m.name}`);
-      assert.ok(crew.includes(dict.contact.roles[m.role]), `${lang}: ${m.role}`);
+      for (const role of m.roles) assert.ok(crew.includes(dict.contact.roles[role]), `${lang}: ${role}`);
     }
   }
 });

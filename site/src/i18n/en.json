@@ -239,7 +239,7 @@
     "instagram": "Instagram",
     "crewTitle": "The committee",
     "crewHand": "your crew for this trip",
-    "crewIntro": "These eight people organise the trip. Email the committee and your question reaches the right person.",
+    "crewIntro": "These are the people organising the trip. Email the committee and your question reaches the right person.",
     "crewLabel": "Members of the study trip committee",
     "roles": {
       "chairman": "Chair",
@@ -248,8 +248,8 @@
       "accommodation": "Accommodation",
       "transport": "Transport",
       "culture": "Culture",
-      "treasurer": "Treasurer",
-      "internalAffairs": "Internal Affairs"
+      "internalAffairs": "Internal Affairs",
+      "treasurerInterim": "Treasurer (interim)"
     }
   },
   "footer": {
