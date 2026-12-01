@@ -81,8 +81,8 @@ export const config = {
 
   // card: photo on the home city card; banner: wide photo on the programme page.
   cities: [
-    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-metropolis", banner: "madrid-granvia" },
-    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-opera", banner: "valencia-centrum" },
+    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-plazamayor", banner: "madrid-granvia" },
+    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-palau", banner: "valencia-centrum" },
   ],
 
   // Carousel in the hero. Labels live in hero.slides.* per language; the photo

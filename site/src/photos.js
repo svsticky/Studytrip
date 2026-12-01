@@ -17,6 +17,8 @@ export const photos = [
   { id: "madrid-cibeles", unsplash: "SPTSWaDGDuU", city: "madrid", by: "Jimmy Hu", user: "woomantsing", focus: { lg: [0.5, 0.42], sm: [0.5, 0.5] } },
   { id: "valencia-strand", unsplash: "3Ufn5gW0siE", city: "valencia", by: "travelnow.or.crylater", user: "travelnow_or_crylater", focus: { lg: [0.5, 0.62], sm: [0.5, 0.6] } },
   { id: "madrid-straatje", unsplash: "zHx9sjHpAGw", city: "madrid", by: "Thomas Lefebvre", user: "magellol", focus: { lg: [0.5, 0.55], sm: [0.5, 0.55] } },
+  { id: "valencia-palau", unsplash: "jKywkUgB4X4", city: "valencia", by: "Diego Olguin", user: "dieshock", focus: { lg: [0.5, 0.35], sm: [0.5, 0.42] } },
+  { id: "madrid-plazamayor", unsplash: "vP8GtqpgjjU", city: "madrid", by: "Matt Dany", user: "mattdany", focus: { lg: [0.5, 0.4], sm: [0.5, 0.45] } },
   { id: "valencia-neon", unsplash: "5SCU2J5Noe0", city: "valencia", by: "Claudio Schwarz", user: "purzlbaum", focus: { lg: [0.5, 0.45], sm: [0.48, 0.45] } },
   { id: "madrid-granvia", unsplash: "WBGjg0DsO_g", city: "madrid", by: "Florian Wehde", user: "florianwehde", focus: { lg: [0.5, 0.55], sm: [0.33, 0.55] } },
   { id: "valencia-mestalla", unsplash: "uSepTc0kFDE", city: "valencia", by: "Guzmán Barquín", user: "guzmanbarquin", focus: { lg: [0.5, 0.5], sm: [0.62, 0.5] } },
