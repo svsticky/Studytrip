@@ -167,7 +167,6 @@
     "closedText": "Zodra je je kunt aanmelden, staat hier de knop naar het formulier.",
     "opens": "Aanmelding opent",
     "deadline": "Deadline",
-    "openTitle": "De aanmelding is open",
     "button": "Naar het aanmeldformulier",
     "stepsTitle": "Zo werkt het",
     "steps": {
@@ -176,7 +175,10 @@
       "next": "Daarna hoor je van ons wat de volgende stap is."
     },
     "privacy": "Het aanmeldformulier staat op Google Forms. Je gegevens gaan dus via Google naar de studiereiscommissie.",
-    "faqHint": "Nog vragen? Kijk bij de veelgestelde vragen."
+    "faqHint": "Nog vragen? Kijk bij de veelgestelde vragen.",
+    "formTitle": "Het aanmeldformulier",
+    "formText": "Je meldt je aan via een Google Form. Vul het in en verstuur het; daarna nemen wij contact met je op.",
+    "datesTitle": "Belangrijke data"
   },
   "faq": {
     "title": "Veelgestelde vragen",

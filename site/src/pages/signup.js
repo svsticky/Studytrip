@@ -23,12 +23,19 @@ export function SignupStatus(ctx, signup) {
       ${facts}
     </div>`;
   }
-  return html`<div class="status-card status-card--open paper-card" data-signup-state="open">
-    ${Tape("card")}
-    <h2 class="status-card__title" id="signup-status">${ctx.t("signup.openTitle")}</h2>
-    ${facts}
-    ${ButtonLink(ctx, { href: signup.url, label: ctx.t("signup.button"), variant: "ticket", external: true })}
-    <p class="note">${ctx.t("signup.privacy")}</p>
+  // Open: the form gets its own box, the dates sit next to it.
+  return html`<div class="signup-grid">
+    <div class="status-card status-card--open paper-card" data-signup-state="open">
+      ${Tape("card")}
+      <h2 class="status-card__title" id="signup-status">${ctx.t("signup.formTitle")}</h2>
+      <p>${ctx.t("signup.formText")}</p>
+      ${ButtonLink(ctx, { href: signup.url, label: ctx.t("signup.button"), variant: "ticket", external: true })}
+      <p class="note">${ctx.t("signup.privacy")}</p>
+    </div>
+    <div class="status-card signup-dates paper-card">
+      <h3 class="status-card__title">${ctx.t("signup.datesTitle")}</h3>
+      ${facts}
+    </div>
   </div>`;
 }
 

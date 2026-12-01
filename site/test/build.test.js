@@ -136,6 +136,11 @@ test("sign-up: empty state without a URL, external link with one", () => {
   assert.match(open, /href="https:\/\/example\.org\/form"/);
   assert.match(open, /15 januari 2027/);
   assert.match(open, /opent een externe website/);
+  // The form and the dates are separate boxes: the button sits in the form box only.
+  const [formBox, datesBox] = open.split('class="status-card signup-dates');
+  assert.match(formBox, /Het aanmeldformulier[^]*href="https:\/\/example\.org\/form"/);
+  assert.match(datesBox, /Belangrijke data[^]*15 januari 2027/);
+  assert.doesNotMatch(datesBox, /<a /);
 });
 
 test("FAQ shows an empty state without questions", () => {

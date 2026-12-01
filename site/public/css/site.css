@@ -153,6 +153,14 @@ main:focus {
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
+/* The label wraps only when the button is wider than its container (narrow
+   phones); otherwise it stays on one line. */
+.btn > span:first-child {
+  min-width: 0;
+  padding-block: 0.5rem;
+  white-space: normal;
+}
+
 .btn svg {
   flex: none;
 }
@@ -1397,6 +1405,32 @@ main:focus {
 .status-card__title {
   font-size: 1.5rem;
   margin-bottom: 0.75rem;
+}
+
+/* Open sign-up: the form box and the dates box side by side on wide screens. */
+.signup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .signup-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.signup-grid .status-card {
+  max-width: none;
+}
+
+.status-card--open .btn {
+  margin-block: 0.5rem 1rem;
+}
+
+.signup-dates .facts {
+  margin-bottom: 0;
 }
 
 .facts {

@@ -167,7 +167,6 @@
     "closedText": "As soon as you can sign up, you'll find the button to the form right here.",
     "opens": "Sign-up opens",
     "deadline": "Deadline",
-    "openTitle": "Sign-up is open",
     "button": "Go to the sign-up form",
     "stepsTitle": "How it works",
     "steps": {
@@ -176,7 +175,10 @@
       "next": "We'll then let you know what happens next."
     },
     "privacy": "The sign-up form is on Google Forms, so your details reach the study trip committee through Google.",
-    "faqHint": "Still have questions? Have a look at the FAQ."
+    "faqHint": "Still have questions? Have a look at the FAQ.",
+    "formTitle": "The sign-up form",
+    "formText": "You sign up through a Google Form. Fill it in and send it; after that we will get in touch.",
+    "datesTitle": "Key dates"
   },
   "faq": {
     "title": "Frequently asked questions",
