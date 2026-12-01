@@ -280,22 +280,35 @@ test("recap ends with the next flight: Tokyo logo, route, 2027 emblem and a link
     assert.match(block, /class="next-trip__route" aria-hidden="true"/);
     assert.ok(block.includes(`href="${pathFor(lang, "home")}"`));
     assert.match(block, /<h2[^>]*id="next-trip-title"/);
-    assert.match(block, /<a class="btn"/);
+    assert.match(block, /<a class="btn btn--gold"/);
   }
 });
 
-test("every button on every page is the one pill style, text only", () => {
-  let count = 0;
-  for (const lang of config.languages) for (const page of PAGES) {
-    for (const [button] of read(lang, page).matchAll(/<a class="btn[^"]*"[\s\S]*?<\/a>/g)) {
-      count++;
-      assert.match(button, /^<a class="btn"/, `${lang}/${page}: ${button}`);
-      assert.doesNotMatch(button, /<svg/, `${lang}/${page}: no arrow`);
-    }
+test("buttons follow the button system: ticket for sign-up, gold on the dark recap block", () => {
+  const button = (html, scope) => {
+    const at = html.indexOf(scope);
+    const start = html.indexOf('<a class="btn', at);
+    return html.slice(start, html.indexOf("</a>", start));
+  };
+  for (const lang of config.languages) {
+    const home = read(lang, "home");
+    const signupHref = `href="${pathFor(lang, "signup")}"`;
+    // Hero: cream ticket on the dark photo; ticket stub on home: bordeaux ticket.
+    const hero = button(home, 'class="hero__cta"');
+    assert.match(hero, /class="btn btn--ticket btn--cream"/);
+    assert.ok(hero.includes(signupHref));
+    assert.match(hero, /class="btn__stub"><svg/);
+    const pass = button(home, 'class="pass__stub"');
+    assert.match(pass, /class="btn btn--ticket btn--wine"/);
+    assert.ok(pass.includes(signupHref));
+    // Recap: gold, plain text.
+    const next = button(read(lang, "recap"), "data-next-trip");
+    assert.match(next, /class="btn btn--gold"/);
+    assert.doesNotMatch(next, /<svg/);
   }
-  assert.ok(count > 0);
-  // External links keep their icon, so people know they leave the site.
+  // Sign-up page: bordeaux ticket whose stub shows the external-link icon.
   const ctx = { lang: "nl", locale: "nl-NL", t: createTranslator(loadDictionary("nl"), "nl"), page: "signup", config };
   const open = String(SignupStatus(ctx, { url: "https://example.org/form", opens: null, deadline: null }));
-  assert.match(open, /<a class="btn"[^>]*rel="noopener"><span>[^<]+<\/span><svg/);
+  assert.match(open, /class="btn btn--ticket btn--wine"[^>]*rel="noopener"/);
+  assert.match(open, /class="btn__stub"><svg[^]*?opent een externe website/);
 });

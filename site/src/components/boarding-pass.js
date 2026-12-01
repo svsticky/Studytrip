@@ -52,7 +52,7 @@ export function BoardingPass(ctx) {
       <span class="pass__price-amount">${orTbd(ctx, costs.price, (v) => formatMoney(v, ctx.locale), "amount")}</span>
       ${costs.price === null ? "" : html`<span class="pass__price-note">${ctx.t("ticket.priceNote")}</span>`}
     </p>
-    ${ButtonLink(ctx, { href: pathFor(ctx.lang, "signup"), label: ctx.t("hero.cta") })}
+    ${ButtonLink(ctx, { href: pathFor(ctx.lang, "signup"), label: ctx.t("hero.cta"), variant: "ticket" })}
     <a class="text-link" href="${pathFor(ctx.lang, "costs")}">${ctx.t("ticket.costs")}</a>
     <span class="pass__barcode" aria-hidden="true"></span>
   </div>

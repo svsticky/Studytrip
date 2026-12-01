@@ -2,6 +2,7 @@
 // static/css/tokens.css as custom properties, and the placeholder images use them too.
 export const tokens = {
   maroon: "#50121a", // primary brand colour, headings and accents
+  "maroon-hover": "#621822", // bordeaux buttons on hover
   "maroon-deep": "#2a0b10", // darker maroon
   "maroon-soft": "#7a3b43", // secondary text
   gold: "#e2ba3e", // primary accent

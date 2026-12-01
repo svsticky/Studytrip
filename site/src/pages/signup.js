@@ -27,7 +27,7 @@ export function SignupStatus(ctx, signup) {
     ${Tape("card")}
     <h2 class="status-card__title" id="signup-status">${ctx.t("signup.openTitle")}</h2>
     ${facts}
-    ${ButtonLink(ctx, { href: signup.url, label: ctx.t("signup.button"), external: true })}
+    ${ButtonLink(ctx, { href: signup.url, label: ctx.t("signup.button"), variant: "ticket", external: true })}
     <p class="note">${ctx.t("signup.privacy")}</p>
   </div>`;
 }
