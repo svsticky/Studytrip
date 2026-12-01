@@ -16,7 +16,6 @@ export function recap(ctx) {
   </div>
   ${RecapWall(ctx, recapPhotos.map((p) => p.id), { label: ctx.t("recap.label") })}
   <div class="recap-next">
-    <p class="hand section__hand">${ctx.t("recap.nextHand")}</p>
     ${ButtonLink(ctx, { href: pathFor(ctx.lang, "home"), label: ctx.t("recap.nextLink") })}
   </div>`;
   return {
