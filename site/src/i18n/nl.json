@@ -236,7 +236,21 @@
     "eyebrow": "Vragen?",
     "intro": "Heb je een vraag over de reis? Stuur de studiereiscommissie een bericht.",
     "email": "E-mail",
-    "instagram": "Instagram"
+    "instagram": "Instagram",
+    "crewTitle": "De commissie",
+    "crewHand": "jouw crew voor deze reis",
+    "crewIntro": "Deze acht mensen organiseren de reis. Mail de commissie, dan komt je vraag bij de juiste persoon.",
+    "crewLabel": "Leden van de studiereiscommissie",
+    "roles": {
+      "chairman": "Voorzitter",
+      "acquisition": "Acquisitie",
+      "partnerships": "Partnerships",
+      "accommodation": "Verblijf",
+      "transport": "Vervoer",
+      "culture": "Cultuur",
+      "treasurer": "Penningmeester",
+      "internalAffairs": "Interne zaken"
+    }
   },
   "footer": {
     "organiser": "Georganiseerd door de studiereiscommissie van Stichting Sticky.",
