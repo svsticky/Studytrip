@@ -3,7 +3,7 @@ import { pathFor } from "../routes.js";
 import { icons } from "./icons.js";
 import { LangSwitch } from "./lang-switch.js";
 
-const NAV = ["home", "programme", "costs", "signup", "faq"];
+const NAV = ["home", "programme", "costs", "signup", "faq", "contact"];
 
 export function Header(ctx, { overlay = false } = {}) {
   const items = NAV.map(
