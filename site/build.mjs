@@ -62,4 +62,7 @@ export function build(outDir = join(here, "dist")) {
 if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   const out = build(process.argv[2] ? resolve(process.argv[2]) : undefined);
   console.log(`Built site into ${out}`);
+  if (config.signup.placeholder) {
+    console.warn(`WARNING: the sign-up button links to a placeholder (${config.signup.url}). Put the real Google Form link in src/config.js and remove placeholder: true.`);
+  }
 }

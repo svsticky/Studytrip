@@ -321,6 +321,16 @@ test("buttons follow the button system: ticket for sign-up, gold on the dark rec
   assert.match(open, /class="btn__stub"><svg[^]*?opent een externe website/);
 });
 
+test("sign-up page links to the Google Form in both languages", () => {
+  assert.match(config.signup.url, /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//);
+  for (const lang of config.languages) {
+    const page = read(lang, "signup");
+    assert.match(page, /data-signup-state="open"/, lang);
+    assert.ok(page.includes(`href="${config.signup.url}"`), lang);
+    assert.match(page, /Google Forms/, lang);
+  }
+});
+
 test("contact: committee email and every member with their role, per language", () => {
   assert.ok(!config.committee.some((m) => m.name === "Julian Splinter"));
   assert.equal(config.contact.email, "studytrip@stichtingsticky.nl");

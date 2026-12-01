@@ -15,9 +15,10 @@ export const config = {
     route: { from: "AMS", to: "MAD" },
   },
 
-  // Sign-up happens in an external form. While url is null the sign-up page
-  // shows "not open yet" instead of a button.
-  signup: { url: null, opens: null, deadline: null },
+  // Sign-up happens in a Google Form. While url is null the sign-up page
+  // shows "not open yet" instead of a button. placeholder: true means url is
+  // not the real form yet; the build warns until it is replaced.
+  signup: { url: "https://forms.gle/PLACEHOLDER", placeholder: true, opens: null, deadline: null },
 
   // Amounts in euros (numbers), dates as YYYY-MM-DD.
   costs: {
