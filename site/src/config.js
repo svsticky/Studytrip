@@ -20,12 +20,10 @@ export const config = {
   // not the real form yet; the build warns until it is replaced.
   signup: { url: "https://forms.gle/PLACEHOLDER", placeholder: true, opens: null, deadline: null },
 
-  // Amounts in euros (numbers), dates as YYYY-MM-DD.
+  // Shown on the boarding pass on home. Amounts in euros (numbers).
   costs: {
-    price: 649, // may still drop with extra sponsorship (costs.priceNote)
-    deposit: null,
-    paymentDeadline: null,
-    // included: true / false / null (not confirmed yet; shown as a third list)
+    price: 649, // may still drop with extra sponsorship (ticket.priceNote)
+    // included: true / false, or null while not confirmed (then left off the pass)
     items: [
       { id: "flights", included: true },
       { id: "train", included: true },
@@ -65,8 +63,9 @@ export const config = {
     { name: "Avisi", logo: "avisi.png", width: 1929, height: 501, tone: "light", url: null },
   ],
 
-  // Days of the trip. `items` refer to programme.items.* in the translation files;
-  // days without items show "programme to follow".
+  // Days of the trip, shown per city in the programme section on home. `items`
+  // refer to programme.items.* in the translation files; days without items
+  // show "programme to follow".
   days: [
     { date: "2027-04-17", city: "madrid", items: ["flightOut"] },
     { date: "2027-04-18", city: "madrid", items: [] },
@@ -80,21 +79,22 @@ export const config = {
     { date: "2027-04-26", city: "valencia", items: ["flightBack"] },
   ],
 
-  // card: photo on the home city card; banner: wide photo on the programme page.
+  // card: photo on the city card in the programme section on home.
   cities: [
-    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-plazamayor", banner: "madrid-granvia" },
-    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-palau", banner: "valencia-centrum" },
+    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-plazamayor" },
+    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-palau" },
   ],
 
   // Carousel in the hero. Labels live in hero.slides.* per language; the photo
   // (src/photos.js) is used for the card and, large, as the hero background.
+  // link: where the card goes; hash is the id of a city card on home.
   slides: [
-    { id: "madrid", photo: "madrid-zonsondergang", link: { page: "programme", hash: "madrid" } },
-    { id: "valencia", photo: "valencia-ayuntamiento", link: { page: "programme", hash: "valencia" } },
-    { id: "cac", photo: "valencia-zonsondergang", link: { page: "programme", hash: "valencia" } },
-    { id: "cibeles", photo: "madrid-cibeles", link: { page: "programme", hash: "madrid" } },
-    { id: "beach", photo: "valencia-malvarrosa", link: { page: "programme", hash: "valencia" } },
-    { id: "retiro", photo: "madrid-retiro", link: { page: "programme", hash: "madrid" } },
+    { id: "madrid", photo: "madrid-zonsondergang", link: { page: "home", hash: "madrid" } },
+    { id: "valencia", photo: "valencia-ayuntamiento", link: { page: "home", hash: "valencia" } },
+    { id: "cac", photo: "valencia-zonsondergang", link: { page: "home", hash: "valencia" } },
+    { id: "cibeles", photo: "madrid-cibeles", link: { page: "home", hash: "madrid" } },
+    { id: "beach", photo: "valencia-malvarrosa", link: { page: "home", hash: "valencia" } },
+    { id: "retiro", photo: "madrid-retiro", link: { page: "home", hash: "madrid" } },
   ],
 
   // Timeline on home. Texts live in timeline.events.<id> per language.
@@ -103,8 +103,8 @@ export const config = {
   timeline: [
     { id: "hypeborrel", type: "borrel", date: "2026-12-03", time: "17:15–19:30" },
     { id: "deelnemersborrel1", type: "borrel", date: "2026-12-15", time: null },
-    { id: "lunch1", type: "lunch", date: null, time: null, company: null },
-    { id: "lunch2", type: "lunch", date: null, time: null, company: null },
+    { id: "lunch1", type: "lunch", date: "2027-02-25", time: "11:00–12:30", company: "ChipSoft" },
+    { id: "lunch2", type: "lunch", date: null, time: null, company: "iTrainee" },
     { id: "deelnemersborrel2", type: "borrel", date: "2027-03-10", time: null },
     { id: "departure", type: "trip", date: "2027-04-17", time: null },
     { id: "train", type: "trip", date: "2027-04-21", time: null },

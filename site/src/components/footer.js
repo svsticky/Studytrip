@@ -2,7 +2,6 @@ import { html } from "../lib/html.js";
 import { pathFor } from "../routes.js";
 import { LangSwitch } from "./lang-switch.js";
 import { SponsorStrip } from "./sponsors.js";
-import { PhotoCredits } from "./gallery.js";
 
 export function Footer(ctx) {
   return html`<footer class="site-footer">
@@ -14,11 +13,10 @@ export function Footer(ctx) {
     </div>
     <ul class="site-footer__links">
       <li><a href="${pathFor(ctx.lang, "contact")}">${ctx.t("footer.contact")}</a></li>
-      <li><a href="${pathFor(ctx.lang, "faq")}">${ctx.t("footer.faq")}</a></li>
+      <li><a href="${pathFor(ctx.lang, "home", "faq")}">${ctx.t("footer.faq")}</a></li>
       <li><a href="${pathFor(ctx.lang, "recap")}">${ctx.t("footer.recap")}</a></li>
     </ul>
     ${LangSwitch(ctx)}
   </div>
-  <div class="site-footer__credits">${PhotoCredits(ctx)}</div>
 </footer>`;
 }

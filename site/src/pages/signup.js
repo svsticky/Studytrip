@@ -41,11 +41,11 @@ export function SignupStatus(ctx, signup) {
 
 export function signup(ctx) {
   const steps = html`<ol class="steps">
-    <li><a class="text-link" href="${pathFor(ctx.lang, "costs")}">${ctx.t("signup.steps.read")}</a></li>
+    <li><a class="text-link" href="${pathFor(ctx.lang, "home", "ticket")}">${ctx.t("signup.steps.read")}</a></li>
     <li>${ctx.t("signup.steps.form")}</li>
     <li>${ctx.t("signup.steps.next")}</li>
   </ol>
-  <p class="note"><a class="text-link" href="${pathFor(ctx.lang, "faq")}">${ctx.t("signup.faqHint")}</a></p>`;
+  <p class="note"><a class="text-link" href="${pathFor(ctx.lang, "home", "faq")}">${ctx.t("signup.faqHint")}</a></p>`;
 
   return {
     title: ctx.t("signup.title"),

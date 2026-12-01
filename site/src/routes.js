@@ -1,10 +1,12 @@
 // URL per page and language. Switching language keeps you on the same page.
+// Programme, timeline and FAQ are sections on home; the nav links to them with
+// a hash (see components/header.js).
 
-export const PAGES = ["home", "programme", "costs", "signup", "faq", "contact", "recap"];
+export const PAGES = ["home", "signup", "contact", "recap"];
 
 export const SLUGS = {
-  nl: { home: "", programme: "programma", costs: "kosten", signup: "aanmelden", faq: "faq", contact: "contact", recap: "terugblik" },
-  en: { home: "", programme: "programme", costs: "costs", signup: "sign-up", faq: "faq", contact: "contact", recap: "recap" },
+  nl: { home: "", signup: "aanmelden", contact: "contact", recap: "terugblik" },
+  en: { home: "", signup: "sign-up", contact: "contact", recap: "recap" },
 };
 
 export function pathFor(lang, page, hash) {
@@ -13,7 +15,7 @@ export function pathFor(lang, page, hash) {
   return `/${lang}/${slug ? `${slug}/` : ""}${hash ? `#${hash}` : ""}`;
 }
 
-// File in dist/ for a page, e.g. nl/kosten/index.html.
+// File in dist/ for a page, e.g. nl/aanmelden/index.html.
 export function fileFor(lang, page) {
   return `${pathFor(lang, page).slice(1)}index.html`;
 }

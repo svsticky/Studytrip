@@ -1144,243 +1144,59 @@ main:focus {
   margin-bottom: 0.75rem;
 }
 
-/* ---------- Programme ---------- */
+/* Programme per city, inside the city card: one row per day. */
+.city-card .day-list {
+  grid-column: 1 / -1;
+}
 
-.days {
+.day-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 2px dashed var(--line);
+}
+
+.day-row {
   display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 48rem) {
-  .days {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.day {
-  display: flex;
-  gap: 1rem;
-  padding: 1rem;
-  background: var(--cream-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.section--light .day {
-  background: var(--cream);
-}
-
-/* Small flap tile with the date: board theme in a quiet dose. */
-.day__date {
-  flex: none;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  width: 3.75rem;
-  height: 4.25rem;
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--flap-ink) 10%, var(--flap-bg)) 0 50%, color-mix(in srgb, var(--flap-ink) 6%, var(--flap-bg)) 50% 100%);
-  font-family: var(--mono);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.day__num {
-  color: var(--flap-ink);
-  font-size: 1.5rem;
-}
-
-.day__month {
-  color: var(--gold);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.day__body {
-  min-width: 0;
-}
-
-.day__title {
-  font-size: 1.125rem;
-  margin-bottom: 0.4rem;
-}
-
-.day__n {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--maroon-soft);
-}
-
-.day__full {
-  display: block;
-}
-
-.day__full::first-letter {
-  text-transform: uppercase;
-}
-
-.day__items {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.day__body p {
-  margin: 0;
-}
-
-/* ---------- Costs ---------- */
-
-.price-card {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 1.5rem;
-  background: var(--cream-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  max-width: 40rem;
-}
-
-.price-card div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  padding-bottom: 1rem;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
   border-bottom: 1px solid var(--line);
 }
 
-.price-card div:last-child {
+.day-row:last-child {
   border-bottom: 0;
-  padding-bottom: 0;
 }
 
-.price-card dt {
-  font-weight: 600;
+.day-row__date {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
 }
 
-.price-card dd {
-  margin: 0;
+.day-row__n {
   font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--maroon);
-}
-
-.price-card__main {
-  align-items: baseline;
-}
-
-.price-card__amount {
-  font-size: 1.75rem;
-}
-
-.price-card__note {
-  flex-basis: 100%;
-  font-family: var(--font);
-  font-weight: 400;
-  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--maroon-soft);
 }
 
-.price-card__amount .tbd {
-  font-size: 1rem;
-}
-
-/* Included / not included: two paper lists side by side. */
-.packing {
-  display: grid;
-  gap: 2rem 1.75rem;
-  max-width: 56rem;
-}
-
-@media (min-width: 48rem) {
-  .packing {
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    align-items: start;
-  }
-}
-
-.packing__list {
-  padding: 2rem 1.5rem 1.5rem;
-  transform: rotate(-0.8deg);
-}
-
-.packing__list--excluded {
-  transform: rotate(0.8deg);
-}
-
-.packing__title {
-  margin-bottom: 1rem;
-  font-family: var(--hand);
-  font-weight: 400;
-  font-size: 1.875rem;
+.day-row__full {
+  font-weight: 600;
   color: var(--maroon);
 }
 
-.packing__note {
-  margin: -0.5rem 0 1rem;
-  font-size: 0.9375rem;
-  color: var(--maroon-soft);
+.day-row__full::first-letter {
+  text-transform: uppercase;
 }
 
-.packing__items {
-  list-style: none;
+.day-row__items {
   margin: 0;
   padding: 0;
-}
-
-.packing__item {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px dashed var(--line);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.packing__item:last-child {
-  border-bottom: 0;
-}
-
-.packing__mark {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  font-family: var(--font);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.packing__list--included .packing__mark {
-  background: var(--gold);
-  color: var(--ink);
-}
-
-.packing__list--excluded .packing__mark {
-  border: 2px solid var(--maroon-soft);
-  color: var(--maroon-soft);
-}
-
-.packing__list--excluded .packing__item {
-  font-weight: 500;
-  color: var(--maroon-soft);
-}
-
-.packing__list--pending .packing__mark {
-  border: 2px dashed var(--maroon-soft);
-  color: var(--maroon-soft);
+  list-style: none;
 }
 
 /* ---------- Sign-up ---------- */
@@ -1617,7 +1433,7 @@ main:focus {
 
 /* ============================================================
    Collage layer, after svsticky/Studytrip: paper grain, tape,
-   pins, handwriting, scalloped note, boarding pass, receipt.
+   pins, handwriting, scalloped note, boarding pass.
    ============================================================ */
 
 /* Paper grain over everything. The noise is greyscale; multiply keeps the
@@ -1839,13 +1655,11 @@ body::before {
   background: var(--cream);
 }
 
-.city-card:nth-child(odd),
-.days .day:nth-child(4n + 1) {
+.city-card:nth-child(odd) {
   transform: rotate(-0.6deg);
 }
 
-.city-card:nth-child(even),
-.days .day:nth-child(4n + 3) {
+.city-card:nth-child(even) {
   transform: rotate(0.5deg);
 }
 
@@ -1882,16 +1696,6 @@ body::before {
 
 .page-header__title {
   text-shadow: 3px 3px 0 var(--line);
-}
-
-/* Date tiles in the programme: tilted like stuck-on notes. */
-.day__date {
-  transform: rotate(-3deg);
-  box-shadow: 2px 3px 0 var(--gold);
-}
-
-.days .day:nth-child(even) .day__date {
-  transform: rotate(2.5deg);
 }
 
 /* ---------- Key dates: pinned scalloped note ---------- */
@@ -2402,31 +2206,6 @@ body::before {
   line-height: 1.3;
 }
 
-/* ---------- Receipt (costs) ---------- */
-
-.receipt {
-  position: relative;
-  border: 0;
-  border-radius: 0;
-  font-family: var(--mono);
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--maroon-deep) 55%, transparent);
-  transform: rotate(-0.6deg);
-  /* zigzag torn edge at the bottom */
-  -webkit-mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) bottom / 16px 51% repeat-x,
-    linear-gradient(black 0 0) top / 100% calc(100% - 8px) no-repeat;
-  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) bottom / 16px 51% repeat-x,
-    linear-gradient(black 0 0) top / 100% calc(100% - 8px) no-repeat;
-  padding-bottom: 2.25rem;
-}
-
-.receipt div {
-  border-bottom-style: dashed;
-}
-
-.receipt dt {
-  font-family: var(--font);
-}
-
 /* ---------- FAQ and steps ---------- */
 
 .faq.paper-card {
@@ -2619,25 +2398,7 @@ a.sponsor-mini:hover {
   grid-template-columns: minmax(6rem, 38%) 1fr;
 }
 
-/* Programme: wide photo above each city's days. */
-.city-banner {
-  display: block;
-  margin: 0 0 2rem;
-  padding: 0.5rem;
-  background: var(--cream-2);
-  box-shadow: var(--shadow);
-  transform: rotate(-0.5deg);
-}
-
-.city-banner img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  max-height: 26rem;
-  object-fit: cover;
-}
-
-/* Home gallery: loose wall of polaroids. */
+/* Polaroid wall (recap photos). */
 .gallery {
   list-style: none;
   margin: 2rem 0 0;
@@ -2698,31 +2459,6 @@ a.sponsor-mini:hover {
   color: var(--ink);
 }
 
-/* Photo credits in the footer. */
-.site-footer__credits {
-  width: min(100% - 2 * var(--gutter), var(--max));
-  margin: 1.75rem auto 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid color-mix(in srgb, var(--cream) 20%, transparent);
-}
-
-.photo-credits {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--cream);
-}
-
-.photo-credits a {
-  color: var(--cream);
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 0.2em;
-}
-
-.photo-credits a:hover {
-  color: var(--gold);
-}
-
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2736,28 +2472,143 @@ a.sponsor-mini:hover {
 
 /* ---------- Recap Tokyo 2026 ---------- */
 
-.recap-intro {
+/* Photo header: the group photo under a maroon wash, the trip logo stuck on
+   like a sticker. The overlay header sits on top, as on home. */
+.recap-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--maroon-deep);
+  color: var(--cream);
+  padding: calc(var(--header-h) + 3rem) 0 3.5rem;
+}
+
+.recap-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.recap-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--maroon-deep) 92%, transparent) 0%, color-mix(in srgb, var(--maroon-deep) 78%, transparent) 55%, color-mix(in srgb, var(--maroon-deep) 55%, transparent) 100%);
+}
+
+.recap-hero__inner {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
   align-items: center;
-  max-width: 48rem;
+}
+
+.recap-hero__hand {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  color: var(--gold);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.recap-hero__title {
+  color: var(--cream);
+  font-size: clamp(3rem, 13vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.recap-hero__dates {
+  margin: 1rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.recap-hero__logo {
+  justify-self: start;
+  width: min(16rem, 70%);
+  height: auto;
+  padding: 0.75rem;
+  background: var(--cream);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  transform: rotate(-4deg);
 }
 
 @media (min-width: 48rem) {
-  .recap-intro {
-    grid-template-columns: 14rem 1fr;
+  .recap-hero {
+    padding: calc(var(--header-h) + 5rem) 0 5.5rem;
+  }
+  .recap-hero__inner {
+    grid-template-columns: 1fr auto;
+  }
+  .recap-hero__logo {
+    justify-self: end;
+    width: 18rem;
   }
 }
 
-.recap-intro__logo {
-  width: min(14rem, 70%);
-  height: auto;
-  transform: rotate(-3deg);
+/* Lead text and the trip in four facts, as stamped ticket stubs. */
+.recap-lead {
+  max-width: 44rem;
+  margin: 0;
+  font-size: 1.1875rem;
 }
 
-.recap-intro p {
+.recap-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+@media (min-width: 48rem) {
+  .recap-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.recap-facts__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.25rem 1rem;
+  background: var(--cream);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-card);
+}
+
+.recap-facts__item:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.recap-facts__item:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.recap-facts dd {
   margin: 0;
-  font-size: 1.125rem;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 5vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--maroon);
+  overflow-wrap: anywhere;
+}
+
+.recap-facts dt {
+  font-size: 0.9375rem;
+  color: var(--maroon-soft);
 }
 
 /* Recap wall: columns instead of a grid, so every photo keeps its own shape

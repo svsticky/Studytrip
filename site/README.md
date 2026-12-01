@@ -22,7 +22,8 @@ when you click NL / EN), otherwise Dutch.
 ```
 src/config.js          Trip facts: dates, countdown target, prices, sign-up link, programme per day
 src/i18n/nl.json, en.json   All texts. Both files must have the same keys (a test checks this)
-src/routes.js          URL per page per language (programma ↔ programme, …)
+src/routes.js          URL per page per language (aanmelden ↔ sign-up, …); programme, timeline
+                       and FAQ are sections on home
 src/tokens.js          House colours; generates static/css/tokens.css
 src/components/        Reusable parts: header, language switch, hero, carousel, split-flap board, …
 src/pages/             One file per page
@@ -37,9 +38,10 @@ Anything that is `null` in `src/config.js` shows up on the site as a dashed
 
 - `trip.departure`: countdown target. Now 17 April 2027 00:00 Europe/Amsterdam.
 - `signup.url`, `signup.opens`, `signup.deadline`: with a URL, the sign-up page shows the button to the external form.
-- `costs.price`, `costs.deposit` (numbers in euros), `costs.paymentDeadline`, and `included: true/false` per item.
+- `costs.price` (number in euros) and `included: true/false` per item: shown on the ticket on home and in the FAQ.
 - `contact.email`, and `contact.formEndpoint`: the Formspree form behind the form on the contact page (messages go to the committee mailbox set in Formspree).
-- `days[].items`: programme items per day; add the text under `programme.items` in both translation files.
+- `timeline`: events leading up to the trip; lunch lectures get a `company`.
+- `days[].items`: programme items per day, shown under each city on home; add the text under `programme.items` in both translation files.
 - Recap Tokyo 2026 (`/nl/terugblik/`, `/en/recap/`): photos are listed in `src/recap.js` and copied at build time from the current site's `../assets/recap/`. Captions and alt texts are under `recap.photos` in both translation files; `RECAP_TEASER` picks the three photos on home.
 
 Texts that still say "volgt / to follow" are in the translation files.

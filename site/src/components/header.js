@@ -3,14 +3,22 @@ import { pathFor } from "../routes.js";
 import { icons } from "./icons.js";
 import { LangSwitch } from "./lang-switch.js";
 
-const NAV = ["home", "programme", "costs", "signup", "faq", "contact"];
+// Menu items: sections on home (with a hash) and the separate pages.
+const NAV = [
+  { key: "programme", page: "home", hash: "programme" },
+  { key: "timeline", page: "home", hash: "timeline" },
+  { key: "faq", page: "home", hash: "faq" },
+  { key: "recap", page: "recap" },
+  { key: "signup", page: "signup" },
+  { key: "contact", page: "contact" },
+];
 
 export function Header(ctx, { overlay = false } = {}) {
   const items = NAV.map(
-    (page) => html`<li><a class="nav-link" ${attrs({
-      href: pathFor(ctx.lang, page),
-      "aria-current": page === ctx.page ? "page" : null,
-    })}>${ctx.t(`nav.${page}`)}</a></li>`
+    (item) => html`<li><a class="nav-link" ${attrs({
+      href: pathFor(ctx.lang, item.page, item.hash),
+      "aria-current": !item.hash && item.page === ctx.page ? "page" : null,
+    })}>${ctx.t(`nav.${item.key}`)}</a></li>`
   );
   return html`<header class="site-header${overlay ? " site-header--overlay" : ""}">
   <div class="site-header__inner">

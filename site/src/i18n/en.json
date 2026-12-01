@@ -17,11 +17,11 @@
     "en": "English"
   },
   "nav": {
-    "home": "Home",
     "programme": "Programme",
-    "costs": "Costs",
-    "signup": "Sign up",
+    "timeline": "Timeline",
     "faq": "FAQ",
+    "recap": "Tokyo 2026",
+    "signup": "Sign up",
     "contact": "Contact"
   },
   "tbd": {
@@ -99,8 +99,7 @@
   },
   "home": {
     "citiesTitle": "Two cities, ten days",
-    "citiesIntro": "We start in Madrid and take the train to València halfway through. The programme page has the full plan, day by day.",
-    "cityLink": "See the programme",
+    "citiesIntro": "We start in Madrid and take the train to València halfway through. Below each city you'll find what we do each day; we'll fill it in as visits and activities are confirmed.",
     "cities": {
       "madrid": {
         "title": "Madrid",
@@ -114,15 +113,8 @@
     "citiesHand": "Madrid first, then València"
   },
   "programme": {
-    "title": "Programme",
-    "eyebrow": "Day by day",
-    "intro": "Here's where we'll be each day. We'll fill in the programme as visits and activities are confirmed.",
+    "label": "Day-by-day programme in {city}",
     "dayLabel": "Day {n}",
-    "cityDates": "{range}",
-    "cities": {
-      "madrid": "Madrid",
-      "valencia": "València"
-    },
     "items": {
       "flightOut": "Flight Amsterdam – Madrid",
       "train": "Train from Madrid to València",
@@ -130,14 +122,9 @@
     }
   },
   "costs": {
-    "title": "Costs",
-    "eyebrow": "What you pay",
-    "intro": "What the trip costs and what you get for it. We'll add any amounts that aren't fixed yet as soon as we can.",
-    "summaryTitle": "Overview",
     "price": "Trip price",
-    "deposit": "Deposit",
-    "paymentDeadline": "Pay by",
-    "includedTitle": "What's included?",
+    "includedList": "Included",
+    "excludedList": "Not included",
     "items": {
       "flights": "Flights",
       "train": "Train from Madrid to València",
@@ -148,16 +135,7 @@
       "insurance": "Insurance",
       "universityVisit": "A university visit",
       "companyVisit": "A company visit"
-    },
-    "questions": "Questions about paying?",
-    "questionsLink": "Get in touch",
-    "receipt": "Receipt",
-    "priceNote": "This may still come down if we find extra sponsorship.",
-    "hand": "the packing list",
-    "includedList": "Included",
-    "excludedList": "Not included",
-    "excludedNote": "You pay for these yourself.",
-    "pendingList": "Not confirmed yet"
+    }
   },
   "signup": {
     "title": "Sign up",
@@ -182,9 +160,7 @@
   },
   "faq": {
     "title": "Frequently asked questions",
-    "eyebrow": "FAQ",
     "intro": "Can't find your question? Just get in touch.",
-    "questionsTitle": "Questions",
     "empty": "No questions here yet. Get in touch if you'd like to know something.",
     "items": {
       "when": {
@@ -197,11 +173,11 @@
       },
       "cost": {
         "q": "How much does the trip cost?",
-        "a": "See the costs page. We'll add any amounts that aren't fixed yet there."
+        "a": "{price}, and it may still drop with extra sponsorship. The ticket at the top of this page shows what's included and what you pay for yourself."
       },
       "signup": {
         "q": "How do I sign up?",
-        "a": "Through the sign-up form. The sign-up page shows when sign-up opens."
+        "a": "Through the sign-up form. The sign-up page has the link and explains what happens next."
       },
       "documents": {
         "q": "Which travel documents do I need?",
@@ -277,7 +253,6 @@
     "seat": "Seat",
     "seatValue": "Window, obviously",
     "boarding": "Boarding",
-    "costs": "All the details on costs",
     "priceNote": "May still come down with extra sponsorship."
   },
   "sponsors": {
@@ -379,16 +354,6 @@
       "alt": "A busy beach party among palm trees at Marina Beach Club in València"
     }
   },
-  "gallery": {
-    "title": "A little preview",
-    "hand": "here's a taste",
-    "intro": "A few snapshots of the two cities we're heading to.",
-    "label": "Snapshots of Madrid and València"
-  },
-  "credits": {
-    "label": "Photos via Unsplash:",
-    "by": "Photo by {name} on Unsplash"
-  },
   "timeline": {
     "title": "On the way to Madrid",
     "hand": "from hype drinks to take-off",
@@ -433,7 +398,6 @@
   "recap": {
     "title": "Tokyo 2026",
     "pageTitle": "Looking back: Tokyo 2026",
-    "eyebrow": "Looking back",
     "hand": "last year",
     "teaser": "Last year we travelled more than 9,000 km east to Tokyo. A few snapshots:",
     "intro": "From 11 to 22 April 2026 we were in Tokyo, for a mix of technology, universities and Japanese culture. A few snapshots from the trip.",
@@ -497,6 +461,27 @@
     "next": {
       "label": "Next flight",
       "title": "Next trip: Madrid & València 2027"
-    }
+    },
+    "factsLabel": "The trip at a glance",
+    "facts": {
+      "days": {
+        "value": "12",
+        "label": "days in Tokyo"
+      },
+      "distance": {
+        "value": "9,000+ km",
+        "label": "to the east"
+      },
+      "uni": {
+        "value": "UTokyo",
+        "label": "visit to the University of Tokyo"
+      },
+      "disney": {
+        "value": "DisneySea",
+        "label": "a day at the theme park"
+      }
+    },
+    "albumHand": "the photo album",
+    "albumTitle": "Snapshots from the trip"
   }
 }

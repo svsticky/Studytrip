@@ -140,6 +140,8 @@ function initMenu() {
     toggle.setAttribute("aria-expanded", String(open));
   };
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  // Links to a section on the same page don't load a new page, so close the menu ourselves.
+  header.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", () => setOpen(false)));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && header.classList.contains("is-open")) {
       setOpen(false);

@@ -6,7 +6,7 @@ import { ButtonLink } from "./button.js";
 import { Tape } from "./deco.js";
 
 // Boarding pass with the route, dates, what's in and out of the price, and
-// on the stub the price and the sign-up button. Full details stay on the costs page.
+// on the stub the price and the sign-up button.
 export function BoardingPass(ctx) {
   const { trip, costs } = ctx.config;
   // Both lists, so nobody finds out later what they still have to pay for.
@@ -53,7 +53,6 @@ export function BoardingPass(ctx) {
       ${costs.price === null ? "" : html`<span class="pass__price-note">${ctx.t("ticket.priceNote")}</span>`}
     </p>
     ${ButtonLink(ctx, { href: pathFor(ctx.lang, "signup"), label: ctx.t("hero.cta"), variant: "ticket" })}
-    <a class="text-link" href="${pathFor(ctx.lang, "costs")}">${ctx.t("ticket.costs")}</a>
     <span class="pass__barcode" aria-hidden="true"></span>
   </div>
 </article>`;

@@ -8,7 +8,7 @@ import { PAGES, pathFor, fileFor } from "../src/routes.js";
 import { config } from "../src/config.js";
 import { loadDictionary, createTranslator } from "../src/lib/i18n.js";
 import { SignupStatus } from "../src/pages/signup.js";
-import { FaqList } from "../src/pages/faq.js";
+import { FaqList } from "../src/components/faq.js";
 import { tokens } from "../src/tokens.js";
 import { photos, cropRect } from "../src/photos.js";
 import { formatMoney } from "../src/lib/format.js";
@@ -34,13 +34,31 @@ test("the language switch links to the same page in the other language", () => {
 });
 
 test("NL / EN are shown as text, the current one marked", () => {
-  const html = read("en", "costs");
+  const html = read("en", "signup");
   assert.match(html, /<span aria-hidden="true">NL<\/span>/);
   assert.match(html, /data-lang="en" aria-current="true"/);
 });
 
 test("the active nav item is marked", () => {
-  assert.match(read("nl", "costs"), /href="\/nl\/kosten\/" aria-current="page"/);
+  assert.match(read("nl", "signup"), /href="\/nl\/aanmelden\/" aria-current="page"/);
+});
+
+test("the nav links to the programme, timeline and FAQ on home, and the other pages", () => {
+  for (const lang of config.languages) for (const page of PAGES) {
+    const html = read(lang, page);
+    const nav = html.slice(html.indexOf('<nav class="site-nav"'), html.indexOf("</nav>"));
+    for (const hash of ["programme", "timeline", "faq"]) assert.ok(nav.includes(`href="${pathFor(lang, "home", hash)}"`), `${lang}/${page}: ${hash}`);
+    for (const p of ["recap", "signup", "contact"]) assert.ok(nav.includes(`href="${pathFor(lang, p)}"`), `${lang}/${page}: ${p}`);
+  }
+  // Every hash the nav links to exists on home.
+  for (const id of ["programme", "timeline", "faq"]) assert.match(read("nl", "home"), new RegExp(`id="${id}"`));
+});
+
+test("costs, programme and FAQ are no longer separate pages", () => {
+  assert.deepEqual(PAGES, ["home", "signup", "contact", "recap"]);
+  for (const lang of config.languages) for (const page of PAGES) {
+    assert.doesNotMatch(read(lang, page), /href="\/(nl|en)\/(kosten|costs|programma|programme|faq)\//, `${lang}/${page}`);
+  }
 });
 
 test("the countdown board has units and end text in the page language", () => {
@@ -83,30 +101,25 @@ test("every photo exists in both sizes as WebP and JPG", () => {
 
 test("photos: alt text per language, webp source, lazy below the fold", () => {
   const nlHome = read("nl", "home");
-  // The gallery with every photo is on the programme page.
-  const nlAll = read("nl", "programme");
-  const enAll = read("en", "programme");
+  const enHome = read("en", "home");
   const nl = loadDictionary("nl");
   const en = loadDictionary("en");
-  for (const p of photos) {
-    assert.ok(nlAll.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
-    assert.ok(enAll.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
+  const used = [...config.slides.map((s) => s.photo), ...config.cities.map((c) => c.card)];
+  for (const id of used) {
+    assert.ok(nlHome.includes(`alt="${nl.photos[id].alt}"`), `nl alt ${id}`);
+    assert.ok(enHome.includes(`alt="${en.photos[id].alt.replaceAll("'", "&#39;")}"`), `en alt ${id}`);
   }
   assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-zonsondergang-lg\.webp"/);
   // Only the first hero background and the first two cards load eagerly.
   const eager = nlHome.match(/<img(?![^>]*loading="lazy")[^>]*src="\/static\/photos\/[^"]+"/g) ?? [];
   assert.equal(eager.length, 3, eager.join("\n"));
-  // The gallery and programme banners are lazy.
-  assert.match(read("nl", "programme"), /madrid-granvia-lg\.jpg"[^>]*loading="lazy"/);
 });
 
-test("footer credits link every photographer once to Unsplash", () => {
-  const html = read("nl", "faq");
-  const footer = html.slice(html.indexOf('<footer class="site-footer">'));
-  for (const user of new Set(photos.filter((p) => p.user).map((p) => p.user))) {
-    assert.equal(footer.split(`href="https://unsplash.com/@${user}"`).length - 1, 1, user);
+test("the footer has no photo credits", () => {
+  for (const lang of config.languages) for (const page of PAGES) {
+    const html = read(lang, page);
+    assert.doesNotMatch(html.slice(html.indexOf('<footer class="site-footer">')), /unsplash/i, `${lang}/${page}`);
   }
-  assert.doesNotMatch(footer, /unsplash\.com\/@undefined/);
 });
 
 test("every photo is either an Unsplash photo with a photographer or records its source", () => {
@@ -172,26 +185,6 @@ test("sponsors: nothing is rendered without sponsors", async () => {
   assert.equal(SponsorStrip(ctx), "");
 });
 
-test("costs: price per language with the sponsorship note, included items marked", () => {
-  const nl = read("nl", "costs");
-  const en = read("en", "costs");
-  assert.ok(nl.includes("€ 649,00"));
-  assert.ok(en.includes("€649.00"));
-  assert.match(nl, /extra sponsoring/);
-  assert.match(en, /extra sponsorship/);
-  const listItems = (html, key) => {
-    const start = html.indexOf(`packing__list--${key}`);
-    if (start === -1) return 0;
-    const end = html.indexOf("</section>", start);
-    return (html.slice(start, end).match(/class="packing__item"/g) ?? []).length;
-  };
-  assert.equal(listItems(nl, "included"), config.costs.items.filter((i) => i.included === true).length);
-  assert.equal(listItems(nl, "excluded"), config.costs.items.filter((i) => i.included === false).length);
-  // No "not confirmed" list while every item is decided.
-  assert.equal(nl.includes("packing__list--pending"), config.costs.items.some((i) => i.included === null));
-  assert.doesNotMatch(nl, /<table/);
-});
-
 test("sponsors: iTrainee is in the middle", () => {
   assert.deepEqual(config.sponsors.map((s) => s.name), ["ChipSoft", "iTrainee", "Avisi"]);
 });
@@ -203,8 +196,10 @@ test("timeline on home: all events in order, per language, with placeholders", (
   const ids = [...nl.matchAll(/class="timeline__item[^"]*" data-date="([^"]+)"|class="timeline__item[^"]*">/g)].length;
   assert.equal(ids, config.timeline.length);
   assert.ok(nl.indexOf("Hypeborrel") < nl.indexOf("Vertrek naar Madrid"));
-  assert.match(nl, /bedrijf volgt/);
-  assert.match(en, /company to follow/);
+  assert.match(nl, /Lunchlezing <span class="timeline__host">bij ChipSoft<\/span>/);
+  assert.match(en, /Lunch lecture <span class="timeline__host">at ChipSoft<\/span>/);
+  assert.match(nl, /25 februari 2027<span class="timeline__time">, 11:00–12:30/);
+  assert.match(nl, /bij iTrainee/);
   assert.match(nl, /17:15–19:30/);
   // Badges are only turned on in the browser.
   assert.doesNotMatch(nl, /timeline__badge--next"(?! hidden)/);
@@ -229,13 +224,25 @@ test("home: the boarding pass shows the price and what is and isn't included", (
     assert.ok(pass(nl).includes(nlDict.costs.items[item.id]), item.id);
   }
   // The pass comes before the city cards, the timeline and the recap teaser.
-  assert.ok(nl.indexOf('class="pass"') < nl.indexOf('id="cities"'));
+  assert.ok(nl.indexOf('class="pass"') < nl.indexOf('id="programme"'));
+  assert.ok(nl.indexOf('id="programme"') < nl.indexOf('id="timeline"'));
   assert.ok(nl.indexOf('id="timeline"') < nl.indexOf('id="recap"'));
+  // The FAQ comes last, after the Tokyo teaser.
+  assert.ok(nl.indexOf('id="recap"') < nl.indexOf('id="faq"'));
 });
 
-test("the atmosphere gallery lives on the programme page, not on home", () => {
-  assert.doesNotMatch(read("nl", "home"), /id="gallery"/);
-  assert.match(read("nl", "programme"), /id="gallery"/);
+test("programme: every day under its city on home, the carousel links to the cities", () => {
+  for (const lang of config.languages) {
+    const home = read(lang, "home");
+    for (const city of config.cities) {
+      const start = home.indexOf(`<article class="city-card paper-card" id="${city.id}"`);
+      assert.ok(start !== -1, `${lang}: ${city.id}`);
+      const card = home.slice(start, home.indexOf("</article>", start));
+      assert.equal((card.match(/class="day-row"/g) ?? []).length, config.days.filter((d) => d.city === city.id).length, `${lang}: ${city.id}`);
+    }
+    for (const slide of config.slides) assert.ok(home.includes(`href="${pathFor(lang, slide.link.page, slide.link.hash)}"`), slide.id);
+  }
+  assert.match(read("nl", "home"), /Vlucht Amsterdam – Madrid/);
 });
 
 test("recap: own page per language with every Tokyo photo, teaser on home, link in the footer", async () => {
@@ -326,11 +333,21 @@ test("buttons follow the button system: ticket for sign-up, gold on the dark rec
   assert.match(open, /class="btn__stub"><svg[^]*?opent een externe website/);
 });
 
-test("FAQ page has the questions and no separate practical section", () => {
+test("FAQ on home: every question, the price from the config", () => {
   for (const lang of config.languages) {
-    const page = read(lang, "faq");
-    assert.match(page, /id="questions"/, lang);
-    assert.doesNotMatch(page, /id="practical"|info-card/, lang);
+    const home = read(lang, "home");
+    const faq = home.slice(home.indexOf('id="faq"'), home.indexOf("</section>", home.indexOf('id="faq"')));
+    assert.equal((faq.match(/class="faq__item"/g) ?? []).length, 6, lang);
+    assert.ok(faq.includes(formatMoney(config.costs.price, config.locales[lang])), lang);
+  }
+});
+
+test("recap page: photo header with the logo and the trip in four facts", () => {
+  for (const lang of config.languages) {
+    const page = read(lang, "recap");
+    assert.match(page, /<h1 class="recap-hero__title" id="page-title">Tokyo 2026<\/h1>/, lang);
+    assert.ok(page.includes('class="recap-hero__logo" src="/static/recap/tokyo-2026-logo.png"'), lang);
+    assert.equal((page.match(/class="recap-facts__item"/g) ?? []).length, 4, lang);
   }
 });
 

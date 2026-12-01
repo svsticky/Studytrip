@@ -17,11 +17,11 @@
     "en": "English"
   },
   "nav": {
-    "home": "Home",
     "programme": "Programma",
-    "costs": "Kosten",
-    "signup": "Aanmelden",
+    "timeline": "Tijdlijn",
     "faq": "FAQ",
+    "recap": "Tokyo 2026",
+    "signup": "Aanmelden",
     "contact": "Contact"
   },
   "tbd": {
@@ -99,8 +99,7 @@
   },
   "home": {
     "citiesTitle": "Twee steden, tien dagen",
-    "citiesIntro": "We beginnen in Madrid en reizen halverwege met de trein naar València. Het volledige programma staat per dag op de programmapagina.",
-    "cityLink": "Bekijk het programma",
+    "citiesIntro": "We beginnen in Madrid en reizen halverwege met de trein naar València. Per stad zie je hieronder wat we per dag doen; we vullen het aan zodra bezoeken en activiteiten vaststaan.",
     "cities": {
       "madrid": {
         "title": "Madrid",
@@ -114,15 +113,8 @@
     "citiesHand": "eerst Madrid, dan València"
   },
   "programme": {
-    "title": "Programma",
-    "eyebrow": "Per dag",
-    "intro": "Hier zie je per dag waar we zijn. We vullen het programma aan zodra bezoeken en activiteiten vaststaan.",
+    "label": "Programma per dag in {city}",
     "dayLabel": "Dag {n}",
-    "cityDates": "{range}",
-    "cities": {
-      "madrid": "Madrid",
-      "valencia": "València"
-    },
     "items": {
       "flightOut": "Vlucht Amsterdam – Madrid",
       "train": "Trein van Madrid naar València",
@@ -130,14 +122,9 @@
     }
   },
   "costs": {
-    "title": "Kosten",
-    "eyebrow": "Wat je betaalt",
-    "intro": "Hier staat wat de reis kost en wat je daarvoor krijgt. Bedragen die nog niet vaststaan vullen we zo snel mogelijk in.",
-    "summaryTitle": "Overzicht",
     "price": "Deelnameprijs",
-    "deposit": "Aanbetaling",
-    "paymentDeadline": "Uiterlijk betalen op",
-    "includedTitle": "Wat is inbegrepen?",
+    "includedList": "Zit erin",
+    "excludedList": "Zit er niet in",
     "items": {
       "flights": "Vliegreis",
       "train": "Treinreis van Madrid naar València",
@@ -148,16 +135,7 @@
       "insurance": "Verzekering",
       "universityVisit": "Een universiteitsbezoek",
       "companyVisit": "Een bedrijfsbezoek"
-    },
-    "questions": "Vragen over betalen?",
-    "questionsLink": "Neem contact op",
-    "receipt": "Bonnetje",
-    "priceNote": "Dit bedrag kan nog lager uitvallen als er extra sponsoring bijkomt.",
-    "hand": "het inpaklijstje",
-    "includedList": "Zit erin",
-    "excludedList": "Zit er niet in",
-    "excludedNote": "Hiervoor betaal je zelf.",
-    "pendingList": "Nog niet bevestigd"
+    }
   },
   "signup": {
     "title": "Aanmelden",
@@ -182,9 +160,7 @@
   },
   "faq": {
     "title": "Veelgestelde vragen",
-    "eyebrow": "FAQ",
     "intro": "Staat je vraag er niet tussen? Neem dan contact met ons op.",
-    "questionsTitle": "Vragen",
     "empty": "Er staan nog geen vragen. Neem contact op als je iets wilt weten.",
     "items": {
       "when": {
@@ -197,11 +173,11 @@
       },
       "cost": {
         "q": "Wat kost de reis?",
-        "a": "Dat lees je op de kostenpagina. Bedragen die nog niet vaststaan, vullen we daar aan."
+        "a": "{price}, en dat kan nog lager worden met extra sponsoring. Op het ticket bovenaan deze pagina zie je wat erin zit en wat je zelf betaalt."
       },
       "signup": {
         "q": "Hoe meld ik me aan?",
-        "a": "Via het aanmeldformulier. Op de aanmeldpagina zie je wanneer de aanmelding opent."
+        "a": "Via het aanmeldformulier. Op de aanmeldpagina staat de link en zie je hoe het verder gaat."
       },
       "documents": {
         "q": "Welke reisdocumenten heb ik nodig?",
@@ -277,7 +253,6 @@
     "seat": "Stoel",
     "seatValue": "Raam, natuurlijk",
     "boarding": "Instappen",
-    "costs": "Alle details over de kosten",
     "priceNote": "Kan nog lager uitvallen met extra sponsoring."
   },
   "sponsors": {
@@ -379,16 +354,6 @@
       "alt": "Een druk strandfeest tussen palmbomen bij Marina Beach Club in València"
     }
   },
-  "gallery": {
-    "title": "Een voorproefje",
-    "hand": "zo ziet het eruit",
-    "intro": "Een paar sfeerbeelden van de twee steden waar we heen gaan.",
-    "label": "Sfeerbeelden van Madrid en València"
-  },
-  "credits": {
-    "label": "Foto's via Unsplash:",
-    "by": "Foto van {name} op Unsplash"
-  },
   "timeline": {
     "title": "Op weg naar Madrid",
     "hand": "van hypeborrel tot vertrek",
@@ -433,10 +398,9 @@
   "recap": {
     "title": "Tokyo 2026",
     "pageTitle": "Terugblik Tokyo 2026",
-    "eyebrow": "Terugblik",
     "hand": "vorig jaar",
     "teaser": "Vorig jaar reisden we ruim 9.000 kilometer naar het oosten, naar Tokyo. Een paar kiekjes:",
-    "intro": "Van 11 tot 22 april 2026 waren we in Tokyo, voor een mix van technologie, universiteiten en Japanse cultuur. Een paar kiekjes van onderweg.",
+    "intro": "Van 11 tot en met 22 april 2026 waren we in Tokyo, voor een mix van technologie, universiteiten en Japanse cultuur. Een paar kiekjes van onderweg.",
     "more": "Bekijk alle foto's van Tokyo",
     "label": "Foto's van de studiereis naar Tokyo in 2026",
     "logoAlt": "Studiereis 2026 — Tokyo, Japan",
@@ -497,6 +461,27 @@
     "next": {
       "label": "Volgende vlucht",
       "title": "Volgende reis: Madrid & València 2027"
-    }
+    },
+    "factsLabel": "De reis in het kort",
+    "facts": {
+      "days": {
+        "value": "12",
+        "label": "dagen in Tokyo"
+      },
+      "distance": {
+        "value": "9.000+ km",
+        "label": "naar het oosten"
+      },
+      "uni": {
+        "value": "UTokyo",
+        "label": "bezoek aan de Universiteit van Tokyo"
+      },
+      "disney": {
+        "value": "DisneySea",
+        "label": "een dag in het pretpark"
+      }
+    },
+    "albumHand": "het fotoalbum",
+    "albumTitle": "Kiekjes van onderweg"
   }
 }
