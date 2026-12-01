@@ -74,6 +74,8 @@ export const albums = {
       { id: "tranQuocLake", file: "tran-quoc-lake.jpg", width: 1024, height: 768 },
       { id: "onePillarPagoda", file: "one-pillar-pagoda.jpg", width: 768, height: 1024 },
       { id: "tranQuocPagoda", file: "tran-quoc-pagoda.jpg", width: 768, height: 1024 },
+      { id: "sushiGroup", file: "sushi-group.jpg", width: 768, height: 1024 },
+      { id: "poodle", file: "poodle.jpg", width: 768, height: 1024 },
     ],
   },
 };
