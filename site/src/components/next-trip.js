@@ -24,7 +24,7 @@ export function NextTrip(ctx) {
       </span>
       <img class="next-trip__to" src="/static/brand/logo-emblem.png" alt="" width="900" height="801" />
     </div>
-    ${ButtonLink(ctx, { href: pathFor(ctx.lang, "home"), label: ctx.t("recap.nextLink") })}
+    ${ButtonLink(ctx, { href: pathFor(ctx.lang, "home"), label: ctx.t("recap.nextLink"), variant: "pill", arrow: false })}
   </div>
 </section>`;
 }

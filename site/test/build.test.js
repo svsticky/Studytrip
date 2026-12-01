@@ -280,5 +280,9 @@ test("recap ends with the next flight: Tokyo logo, route, 2027 emblem and a link
     assert.match(block, /class="next-trip__route" aria-hidden="true"/);
     assert.ok(block.includes(`href="${pathFor(lang, "home")}"`));
     assert.match(block, /<h2[^>]*id="next-trip-title"/);
+    // Retro pill button, text only.
+    const button = block.slice(block.indexOf('<a class="btn'), block.indexOf("</a>", block.indexOf('<a class="btn')));
+    assert.match(button, /class="btn btn--pill/);
+    assert.doesNotMatch(button, /<svg/);
   }
 });

@@ -169,6 +169,32 @@ main:focus {
   transform: translateY(1px);
 }
 
+/* Retro pill: outlined, monospace, with a hard shadow it presses into. */
+.btn--pill {
+  --pill-shadow: 0.4rem;
+  --pill-ink: var(--flap-bg);
+  min-height: 3.25rem;
+  padding: 0.8rem 2.25rem;
+  border: 2px solid var(--pill-ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 700 1.125rem/1.2 var(--mono);
+  letter-spacing: 0.02em;
+  box-shadow: var(--pill-shadow) var(--pill-shadow) 0 var(--pill-ink);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.btn--pill:hover {
+  transform: translate(0.15rem, 0.15rem);
+  box-shadow: 0.25rem 0.25rem 0 var(--pill-ink);
+}
+
+.btn--pill:active {
+  transform: translate(var(--pill-shadow), var(--pill-shadow));
+  box-shadow: 0 0 0 var(--pill-ink);
+}
+
 .text-link {
   color: var(--maroon);
   font-weight: 600;
