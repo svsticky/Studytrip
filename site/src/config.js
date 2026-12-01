@@ -100,7 +100,7 @@ export const config = {
   pastTrips: [
     { id: "tokyo", year: 2026, code: "TYO", photo: "group" },
     { id: "istanbul", year: 2025, code: "IST", photo: "insiderGroup" },
-    { id: "hanoi", year: 2024, code: "HAN", photo: "trainStreetLanterns" },
+    { id: "hanoi", year: 2024, code: "HAN", photo: "streetFoodSelfie" },
   ],
 
   // Timeline on home. Texts live in timeline.events.<id> per language.
