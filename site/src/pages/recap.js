@@ -14,9 +14,11 @@ const EXTRAS = {
     logo: { src: "/static/recap/tokyo-2026-logo.png", width: 813, height: 466 },
     facts: ["days", "distance", "uni", "disney"],
   },
+  istanbul: {
+    facts: ["days", "distance", "bosphorus", "blueMosque"],
+  },
   hanoi: {
     facts: ["days", "distance", "trainStreet", "lake"],
-    unknown: ["days"],
   },
 };
 

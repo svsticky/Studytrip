@@ -28,6 +28,30 @@ export const albums = {
       { id: "street", file: "street.jpg", source: "recap/street.jpg", width: 768, height: 1024 },
     ],
   },
+  // Istanbul 2025: a selection of the committee's photos, resized to at most
+  // 1024 px and without metadata, in site/assets/past/istanbul/.
+  istanbul: {
+    from: "assets/past/istanbul",
+    dir: "past/istanbul",
+    photos: [
+      { id: "insiderGroup", file: "insider-group.jpg", width: 900, height: 675 },
+      { id: "balat", file: "balat.jpg", width: 768, height: 1024 },
+      { id: "hagiaSophia", file: "hagia-sophia.jpg", width: 768, height: 1024 },
+      { id: "suleymaniyeFerry", file: "suleymaniye-ferry.jpg", width: 768, height: 1024 },
+      { id: "galataTower", file: "galata-tower.jpg", width: 768, height: 1024 },
+      { id: "blueMosqueNight", file: "blue-mosque-night.jpg", width: 1024, height: 574 },
+      { id: "blueMosqueInside", file: "blue-mosque-inside.jpg", width: 768, height: 1024 },
+      { id: "kumpirCat", file: "kumpir-cat.jpg", width: 768, height: 1024 },
+      { id: "bosphorusBridgeNight", file: "bosphorus-bridge-night.jpg", width: 768, height: 1024 },
+      { id: "ortakoy", file: "ortakoy.jpg", width: 588, height: 1024 },
+      { id: "modernMosque", file: "modern-mosque.jpg", width: 768, height: 1024 },
+      { id: "suleymaniyeDusk", file: "suleymaniye-dusk.jpg", width: 768, height: 1024 },
+      { id: "modernMosqueArch", file: "modern-mosque-arch.jpg", width: 768, height: 1024 },
+      { id: "galataBridgeNight", file: "galata-bridge-night.jpg", width: 580, height: 1024 },
+      { id: "bosphorusBlossom", file: "bosphorus-blossom.jpg", width: 768, height: 1024 },
+      { id: "coast", file: "coast.jpg", width: 1024, height: 768 },
+    ],
+  },
   // Hanoi 2024: a selection from the trip's shared Google Photos album,
   // resized to 1024 px and without metadata, in site/assets/past/hanoi/.
   hanoi: {

@@ -99,7 +99,7 @@ export const config = {
   // the album photo on its card (null: the airport code is shown instead).
   pastTrips: [
     { id: "tokyo", year: 2026, code: "TYO", photo: "group" },
-    { id: "istanbul", year: 2025, code: "IST", photo: null },
+    { id: "istanbul", year: 2025, code: "IST", photo: "insiderGroup" },
     { id: "hanoi", year: 2024, code: "HAN", photo: "trainStreetLanterns" },
   ],
 

@@ -487,7 +487,77 @@
       },
       "istanbul": {
         "city": "Istanboel",
-        "country": "Turkije"
+        "country": "Turkije",
+        "intro": "In 2025 gingen we naar Istanbul, de stad op twee continenten: van moskeeën en de Hagia Sophia tot de steile straatjes van Balat en een boottocht onder de Bosporusbrug.",
+        "albumLabel": "Foto's van de studiereis naar Istanbul in 2025",
+        "facts": {
+          "days": {
+            "value": "11",
+            "label": "dagen in Istanbul"
+          },
+          "distance": {
+            "value": "2.200+ km",
+            "label": "naar het zuidoosten"
+          },
+          "bosphorus": {
+            "value": "Bosporus",
+            "label": "de zeestraat tussen Europa en Azië"
+          },
+          "blueMosque": {
+            "value": "20.000+",
+            "label": "handbeschilderde tegels in de Blauwe Moskee"
+          }
+        },
+        "photos": {
+          "insiderGroup": {
+            "alt": "De groep voor het kantoor van Insider"
+          },
+          "balat": {
+            "alt": "Een steile, drukke straat in Balat"
+          },
+          "hagiaSophia": {
+            "alt": "De Hagia Sophia aan het eind van een plein"
+          },
+          "suleymaniyeFerry": {
+            "alt": "De Süleymaniye-moskee boven het water, met veerboten ervoor"
+          },
+          "galataTower": {
+            "alt": "De Galatatoren"
+          },
+          "blueMosqueNight": {
+            "alt": "De Blauwe Moskee verlicht in de avond"
+          },
+          "blueMosqueInside": {
+            "alt": "Binnen in de Blauwe Moskee, onder de koepels en hangende lampen"
+          },
+          "kumpirCat": {
+            "alt": "Een kat voor kraampjes met kumpir"
+          },
+          "bosphorusBridgeNight": {
+            "alt": "De verlichte Bosporusbrug in de avond, gezien vanaf een boot"
+          },
+          "ortakoy": {
+            "alt": "De Ortaköy-moskee aan het water bij schemering, met de Bosporusbrug erachter"
+          },
+          "modernMosque": {
+            "alt": "Binnen in een grote moderne moskee met een ronde kroonluchter"
+          },
+          "suleymaniyeDusk": {
+            "alt": "De Süleymaniye-moskee boven de stad bij schemering, met meeuwen"
+          },
+          "modernMosqueArch": {
+            "alt": "Doorkijk door een boog in de gebedsruimte van een grote moderne moskee"
+          },
+          "galataBridgeNight": {
+            "alt": "Een verlichte moskee in de avond, gezien vanaf de Galatabrug"
+          },
+          "bosphorusBlossom": {
+            "alt": "Uitzicht over de Bosporus met bloeiende bomen"
+          },
+          "coast": {
+            "alt": "Uitzicht over zee en een heuvelachtige kust"
+          }
+        }
       },
       "hanoi": {
         "city": "Hanoi",
@@ -496,6 +566,7 @@
         "albumLabel": "Foto's van de studiereis naar Hanoi in 2024",
         "facts": {
           "days": {
+            "value": "10",
             "label": "dagen in Hanoi"
           },
           "distance": {
