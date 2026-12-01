@@ -63,6 +63,18 @@
       },
       "retiro": {
         "label": "Retiropark"
+      },
+      "bernabeu": {
+        "label": "Santiago Bernabéu"
+      },
+      "mestalla": {
+        "label": "Mestalla"
+      },
+      "tapas": {
+        "label": "Tapas & borrelen"
+      },
+      "paella": {
+        "label": "Echte paella"
       }
     },
     "hand": "Zet 'm in je agenda!",
@@ -358,6 +370,18 @@
     },
     "valencia-malvarrosa": {
       "alt": "Een pad tussen rijen palmbomen bij het strand van Malvarrosa in València"
+    },
+    "madrid-bernabeu": {
+      "alt": "Een volle tribune in het Santiago Bernabéu-stadion van Real Madrid tijdens een avondwedstrijd"
+    },
+    "madrid-tapasbar": {
+      "alt": "Een sfeervolle bar in Madrid met hoge krukken, glazen en flessen aan het plafond"
+    },
+    "valencia-mestalla": {
+      "alt": "Het Mestalla-stadion van Valencia CF met oranje stoeltjes en vlaggen op het dak"
+    },
+    "valencia-paella": {
+      "alt": "Een grote pan paella met garnalen en mosselen"
     }
   },
   "gallery": {

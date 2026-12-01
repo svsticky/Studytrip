@@ -26,6 +26,10 @@ export const photos = [
   { id: "valencia-zonsondergang", unsplash: "o9pBPw_AmY4", city: "valencia", by: "Sergei Gussev", user: "sergei_gussev", focus: { lg: [0.5, 0.55], sm: [0.55, 0.55] } },
   { id: "valencia-ayuntamiento", unsplash: "eZ-94TCTJx8", city: "valencia", by: "elisa facciolo", user: "faccioloelisa", focus: { lg: [0.5, 0.45], sm: [0.55, 0.45] } },
   { id: "valencia-malvarrosa", unsplash: "b1g0qdw_Eek", city: "valencia", by: "Lynn Van den Broeck", user: "lynnvdbr", focus: { lg: [0.5, 0.6], sm: [0.5, 0.5] } },
+  { id: "madrid-bernabeu", unsplash: "qCrKTET_09o", city: "madrid", by: "Vienna Reyes", user: "viennachanges", focus: { lg: [0.5, 0.5], sm: [0.5, 0.5] } },
+  { id: "madrid-tapasbar", unsplash: "-V-ENAd192g", city: "madrid", by: "Maria Voss", user: "themariavoss", focus: { lg: [0.5, 0.5], sm: [0.42, 0.5] } },
+  { id: "valencia-mestalla", unsplash: "uSepTc0kFDE", city: "valencia", by: "Guzmán Barquín", user: "guzmanbarquin", focus: { lg: [0.5, 0.5], sm: [0.62, 0.5] } },
+  { id: "valencia-paella", unsplash: "pgMKhgvf1O4", city: "valencia", by: "Sandra Wei", user: "17_wei", focus: { lg: [0.5, 0.5], sm: [0.45, 0.5] } },
 ];
 
 export const photo = (id) => {

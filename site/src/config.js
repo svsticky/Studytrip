@@ -94,6 +94,10 @@ export const config = {
     { id: "cibeles", photo: "madrid-cibeles", link: { page: "programme", hash: "madrid" } },
     { id: "beach", photo: "valencia-malvarrosa", link: { page: "programme", hash: "valencia" } },
     { id: "retiro", photo: "madrid-retiro", link: { page: "programme", hash: "madrid" } },
+    { id: "bernabeu", photo: "madrid-bernabeu", link: { page: "programme", hash: "madrid" } },
+    { id: "paella", photo: "valencia-paella", link: { page: "programme", hash: "valencia" } },
+    { id: "tapas", photo: "madrid-tapasbar", link: { page: "programme", hash: "madrid" } },
+    { id: "mestalla", photo: "valencia-mestalla", link: { page: "programme", hash: "valencia" } },
   ],
 
   // Timeline on home. Texts live in timeline.events.<id> per language.

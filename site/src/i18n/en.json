@@ -63,6 +63,18 @@
       },
       "retiro": {
         "label": "Retiro Park"
+      },
+      "bernabeu": {
+        "label": "Santiago Bernabéu"
+      },
+      "mestalla": {
+        "label": "Mestalla"
+      },
+      "tapas": {
+        "label": "Tapas & drinks"
+      },
+      "paella": {
+        "label": "Real paella"
       }
     },
     "hand": "Save the date!",
@@ -358,6 +370,18 @@
     },
     "valencia-malvarrosa": {
       "alt": "A path between rows of palm trees by Malvarrosa beach in València"
+    },
+    "madrid-bernabeu": {
+      "alt": "A packed Santiago Bernabéu, Real Madrid’s stadium, during an evening match"
+    },
+    "madrid-tapasbar": {
+      "alt": "A cosy bar in Madrid with high stools, glasses and bottles hanging from the ceiling"
+    },
+    "valencia-mestalla": {
+      "alt": "Valencia CF’s Mestalla stadium with orange seats and flags on the roof"
+    },
+    "valencia-paella": {
+      "alt": "A large pan of paella with prawns and mussels"
     }
   },
   "gallery": {
