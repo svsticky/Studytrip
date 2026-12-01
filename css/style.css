@@ -142,61 +142,6 @@ h3 {
   transform: scaleY(-1);
 }
 
-.tape {
-  position: absolute;
-  z-index: 3;
-  width: 170px;
-  height: 38px;
-  background-color: rgba(226, 186, 62, 0.88);
-  background-image: linear-gradient(rgba(80, 18, 26, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80, 18, 26, 0.1) 1px, transparent 1px);
-  background-size: 8px 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  /* torn ends */
-  clip-path: polygon(
-    0 8%, 3% 0, 97% 4%, 100% 0, 98% 30%, 100% 55%, 97% 100%, 4% 96%, 0 100%, 2% 60%
-  );
-}
-
-.tape--board-left {
-  top: -16px;
-  left: -26px;
-  transform: rotate(-30deg);
-  width: 120px;
-  height: 30px;
-}
-
-.tape--board-right {
-  top: -16px;
-  right: -26px;
-  transform: rotate(30deg);
-  width: 120px;
-  height: 30px;
-}
-
-.tape--pass {
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 150px;
-}
-
-.tape--photo-left {
-  top: -14px;
-  left: 6%;
-  transform: rotate(-6deg);
-  width: 140px;
-  height: 32px;
-}
-
-.tape--photo-right {
-  top: -14px;
-  right: 6%;
-  transform: rotate(5deg);
-  width: 140px;
-  height: 32px;
-}
-
 .pin {
   position: absolute;
   z-index: 3;
@@ -321,24 +266,6 @@ h3 {
 
 .hero__title span {
   display: block;
-}
-
-.plane {
-  width: clamp(120px, 15vw, 190px);
-  margin: 0.5rem 0 -0.5rem auto;
-  margin-right: clamp(0rem, 8vw, 10rem);
-  filter: drop-shadow(4px 8px 0 rgba(42, 11, 16, 0.4));
-  animation: float 5s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-6deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(-2deg);
-  }
 }
 
 /* ---------- Split-flap board ---------- */
@@ -499,7 +426,7 @@ h3 {
 
 .countdown__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 5.5rem));
+  grid-template-columns: repeat(3, minmax(0, 5.5rem));
   gap: 0.75rem;
   justify-content: center;
 }
@@ -677,152 +604,248 @@ h3 {
 
 /* ---------- Timeline ---------- */
 
+/* A winding maroon line through round "medallions", alternating left and right. */
+
 .timeline {
+  --art: clamp(96px, 22vw, 150px);
   position: relative;
-  max-width: 720px;
-  list-style: none;
-  padding: 0;
+  max-width: 820px;
 }
 
-/* The line through all the dots */
-.timeline::before {
-  content: "";
+.timeline__line {
   position: absolute;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  left: 11px;
-  width: 3px;
-  background: var(--gold);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.timeline__item {
-  position: relative;
-  padding-left: 2.75rem;
+.timeline__path {
+  fill: none;
+  stroke: var(--maroon);
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 
-.timeline__item + .timeline__item {
-  margin-top: 1.25rem;
+/* Still ahead: dotted, so the solid part reads as "travelled so far" */
+.timeline__path--ahead {
+  stroke-dasharray: 0.5 10;
+  stroke-width: 4;
 }
 
-.timeline__item::before {
-  content: "";
-  position: absolute;
-  top: 1.25rem;
-  left: 3px;
-  width: 19px;
-  height: 19px;
-  background: var(--cream-2);
-  border: 3px solid var(--maroon);
-  border-radius: 50%;
+.timeline__reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 40;
 }
 
-.timeline__item.is-next::before {
-  background: var(--gold-bright);
-  box-shadow: 0 0 0 5px rgba(233, 184, 0, 0.3);
+.timeline__today {
+  fill: var(--gold-bright);
+  stroke: var(--maroon);
+  stroke-width: 3;
 }
 
-.timeline__item.is-past {
-  opacity: 0.55;
-}
-
-.timeline__next {
-  margin: 0.3rem 0 0;
+.timeline__today-label {
   font-family: var(--display);
   font-style: italic;
+  font-size: 15px;
+  fill: var(--maroon);
+}
+
+.timeline__list {
+  position: relative;
+  margin: 0;
+  padding: 3.5rem 0 3rem;
+  list-style: none;
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: var(--art) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.75rem);
+  padding-left: clamp(0rem, 6vw, 4rem);
+}
+
+.stop + .stop {
+  margin-top: clamp(2.5rem, 7vw, 4rem);
+}
+
+/* Every other stop mirrors: text left, medallion right */
+.stop:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) var(--art);
+  padding: 0 clamp(0rem, 6vw, 4rem) 0 0;
+  text-align: right;
+}
+
+.stop:nth-child(even) .stop__art {
+  order: 2;
+}
+
+/* ----- Medallion ----- */
+
+.stop__art {
+  position: relative;
+  width: var(--art);
+  aspect-ratio: 1;
+}
+
+.stop__ring {
+  position: absolute;
+  overflow: visible;
+}
+
+.stop__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--maroon);
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--maroon);
+  transform: scale(0.9);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stop__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+}
+
+/* Line art is cut off at its edges, so it sits on the bottom of the circle
+   and the circle's edge hides the cuts, like a view through a porthole. */
+.stop__img--illustration {
+  align-self: end;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: none;
+}
+
+.stop__icon {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The type label curves along the outside, on the side facing the text */
+.stop__ring {
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  transform: rotate(40deg);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: var(--maroon-soft);
+}
+
+.stop:nth-child(even) .stop__ring {
+  transform: rotate(-40deg);
+}
+
+/* ----- Text ----- */
+
+.stop__text {
+  position: relative;
+}
+
+.stop__when {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+  line-height: 1;
   color: var(--maroon);
 }
 
-.timeline__item--trip .card {
-  background: var(--maroon);
-  color: var(--cream);
+.stop__year {
+  font-size: 0.4em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  vertical-align: 0.9em;
+  color: var(--maroon-soft);
 }
 
-.timeline__item--trip .card__title {
-  color: var(--gold);
+.stop__title {
+  margin: 0.45rem 0 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 3vw, 1.3rem);
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: break-word;
 }
 
-.timeline__item--trip .card__meta {
-  color: #e7cdb0;
+.stop__meta,
+.stop__desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
 }
 
-.timeline__item--trip .timeline__next {
-  color: var(--gold);
+.stop__meta {
+  font-weight: 600;
+  color: var(--maroon-soft);
+}
+
+.stop__next {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--maroon);
+  background: var(--gold-bright);
+  border-radius: 999px;
+}
+
+.stop.is-next .stop__disc {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 2px var(--maroon), 0 0 0 6px var(--gold-bright);
+}
+
+.stop--trip .stop__disc {
+  border-color: var(--gold);
+}
+
+.stop.is-reached .stop__disc {
+  transform: none;
+}
+
+.stop.is-past .stop__text,
+.stop.is-past .stop__disc {
+  opacity: 0.55;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Travel ---------- */
 
-.rail {
-  margin-top: 3.5rem;
-  margin-bottom: 2.5rem;
-  max-width: 860px;
-}
-
-.rail__caption {
-  margin: 0 0 0.5rem;
-  text-align: center;
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 1.5rem;
-  color: var(--gold);
-}
-
-.rail__scene {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(0.5rem, 2vw, 1.25rem);
-}
-
-.rail__city {
-  flex: none;
-  width: clamp(64px, 13vw, 120px);
-  text-align: center;
-  font-family: var(--display);
-  font-size: clamp(0.75rem, 2vw, 0.95rem);
-  color: var(--gold);
-}
-
-.rail__city img {
-  width: 100%;
-  margin-bottom: 0.25rem;
-}
-
 /* Rail with sleepers; the train runs on top of it */
-.rail__track {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: clamp(44px, 8vw, 70px);
-  margin-bottom: 1.5rem;
-  background: linear-gradient(var(--gold), var(--gold)) bottom 5px left / 100% 3px no-repeat,
-    repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 14px) bottom left / 100% 9px no-repeat;
-}
-
-.rail__train {
-  position: absolute;
-  bottom: 6px;
-  left: 30%;
-  width: clamp(110px, 24vw, 230px);
-  animation: ride 7s ease-in-out infinite;
-}
-
-@keyframes ride {
-  0% {
-    left: 0;
-    opacity: 0;
-    transform: translateX(-12%);
-  }
-  12%,
-  78% {
-    opacity: 1;
-  }
-  90%,
-  100% {
-    left: 100%;
-    opacity: 0;
-    transform: translateX(-88%);
-  }
-}
-
 .flight__route {
   display: flex;
   align-items: center;
@@ -939,40 +962,45 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 2rem;
 }
 
+/* Same look as the 2026 sponsor in the recap: a logo on a small white card,
+   slightly tilted, alternating left and right. */
 .partner {
   display: grid;
   place-items: center;
-  width: min(100%, 220px);
-  min-height: 110px;
-  padding: 1rem 1.25rem;
+  min-height: 90px;
+  padding: 8px;
   font-family: var(--display);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
   color: var(--maroon);
   background: #fff;
-  border: 2px solid var(--gold);
-  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  transform: rotate(-3deg);
   transition: transform 0.2s;
 }
 
-a.partner:hover {
-  transform: translateY(-3px);
+.partner:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+/* A partner without a logo shows its name, which needs more room */
+.partner:not(:has(img)) {
+  padding: 1rem 1.5rem;
+}
+
+a.partner:hover,
+a.partner:focus-visible {
+  transform: rotate(0) translateY(-3px);
 }
 
 .partner img {
-  max-height: 70px;
+  display: block;
+  height: 90px;
   width: auto;
-  object-fit: contain;
-}
-
-.partners__placeholder {
-  width: min(100%, 520px);
-  margin: 0;
-  color: var(--cream);
 }
 
 /* ---------- Boarding pass ---------- */
@@ -1260,14 +1288,6 @@ a.partner:hover {
   margin-left: -15px;
 }
 
-.tape--polaroid {
-  top: -14px;
-  left: 50%;
-  width: 110px;
-  height: 28px;
-  transform: translateX(-50%) rotate(-4deg);
-}
-
 .polaroid img {
   width: 100%;
   height: auto;
@@ -1372,6 +1392,16 @@ a.partner:hover {
 
 /* ---------- Responsive ---------- */
 
+@media (max-width: 520px) {
+  .timeline {
+    --art: 88px;
+  }
+
+  .stop__ring {
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 760px) {
   .nav__links {
     font-size: 0.875rem;
@@ -1384,25 +1414,6 @@ a.partner:hover {
 
   .hero__dates {
     justify-content: center;
-  }
-
-  .plane {
-    margin: 1.5rem auto -0.5rem;
-  }
-
-  .tape--board-left,
-  .tape--board-right {
-    width: 70px;
-    height: 22px;
-    top: -12px;
-  }
-
-  .tape--board-left {
-    left: -14px;
-  }
-
-  .tape--board-right {
-    right: -14px;
   }
 
   .pass {

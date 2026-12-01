@@ -24,6 +24,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/timeline-path.js" defer></script>
+    <script src="js/sections.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
 
@@ -62,35 +64,7 @@
           </div>
         </div>
 
-        <svg class="plane" viewBox="0 0 240 130" aria-hidden="true">
-          <!-- tail -->
-          <path d="M196 54 L222 14 Q230 8 232 18 L226 62 Z" fill="#e2ba3e" />
-          <!-- back wing -->
-          <path d="M150 50 L196 20 Q206 16 204 26 L178 58 Z" fill="#e2ba3e" />
-          <!-- body -->
-          <path
-            d="M20 82 Q14 66 40 58 L196 50 Q236 52 236 70 Q236 88 196 92 L52 98 Q26 98 20 82 Z"
-            fill="#f7f0e2"
-          />
-          <!-- cockpit -->
-          <path d="M28 70 Q38 58 62 60 L58 74 Q40 76 28 70 Z" fill="#50121a" />
-          <!-- windows -->
-          <g fill="#50121a">
-            <circle cx="86" cy="68" r="5" />
-            <circle cx="108" cy="67" r="5" />
-            <circle cx="130" cy="66" r="5" />
-            <circle cx="152" cy="65" r="5" />
-            <circle cx="174" cy="64" r="5" />
-          </g>
-          <!-- front wing -->
-          <path d="M96 80 L178 80 L220 120 Q222 128 210 126 Z" fill="#e2ba3e" />
-          <path d="M96 80 L210 126" stroke="#a8842a" stroke-width="1.5" fill="none" />
-          <path d="M20 82 Q60 92 196 88" stroke="#e2ba3e" stroke-width="2" fill="none" />
-        </svg>
-
         <div class="board-wrap">
-          <span class="tape tape--board-left" aria-hidden="true"></span>
-          <span class="tape tape--board-right" aria-hidden="true"></span>
           <div class="board" id="board" role="img" aria-label="Destinations: Madrid and València">
             <div class="board__head">
               <span>Departures</span>
@@ -125,7 +99,6 @@
             <div><span id="cd-days">–</span><small>days</small></div>
             <div><span id="cd-hours">–</span><small>hours</small></div>
             <div><span id="cd-min">–</span><small>min</small></div>
-            <div><span id="cd-sec">–</span><small>sec</small></div>
           </div>
         </div>
       </section>
@@ -138,7 +111,9 @@
           <h2 class="display section__title">Timeline</h2>
           <p>All the moments leading up to the trip. More will be added along the way, so keep an eye on this page!</p>
         </div>
-        <ol class="timeline" id="timeline-list"></ol>
+        <div class="timeline">
+          <ol class="timeline__list" id="timeline-list"></ol>
+        </div>
       </section>
 
       <div class="wave-divider" aria-hidden="true"></div>
@@ -151,7 +126,6 @@
         </div>
 
         <div class="pass-wrap">
-          <span class="tape tape--pass" aria-hidden="true"></span>
           <article class="pass">
             <div class="pass__main">
               <div class="pass__top">
@@ -222,42 +196,6 @@ VLC</span>
           </article>
         </div>
 
-        <div class="rail" aria-hidden="true">
-          <p class="rail__caption">All aboard!</p>
-          <div class="rail__scene">
-            <div class="rail__city">
-              <img src="assets/brand/madrid.png" alt="" />
-              <span>Madrid</span>
-            </div>
-            <div class="rail__track">
-              <svg class="rail__train" viewBox="0 0 220 56">
-                <path d="M6 10 H170 Q205 12 216 40 Q217 46 210 46 H6 Q2 46 2 42 V14 Q2 10 6 10 Z" fill="#f7f0e2" />
-                <path d="M2 34 H213 L215 39 H2 Z" fill="#e2ba3e" />
-                <path d="M162 17 H176 Q189 18 197 29 H162 Z" fill="#50121a" />
-                <g fill="#50121a">
-                  <rect x="14" y="17" width="16" height="11" rx="2" />
-                  <rect x="38" y="17" width="16" height="11" rx="2" />
-                  <rect x="62" y="17" width="16" height="11" rx="2" />
-                  <rect x="86" y="17" width="16" height="11" rx="2" />
-                  <rect x="110" y="17" width="16" height="11" rx="2" />
-                  <rect x="134" y="17" width="16" height="11" rx="2" />
-                </g>
-                <g fill="#e2ba3e" stroke="#50121a" stroke-width="2">
-                  <circle cx="24" cy="48" r="6" />
-                  <circle cx="50" cy="48" r="6" />
-                  <circle cx="130" cy="48" r="6" />
-                  <circle cx="156" cy="48" r="6" />
-                  <circle cx="190" cy="48" r="6" />
-                </g>
-              </svg>
-            </div>
-            <div class="rail__city">
-              <img src="assets/brand/valencia.png" alt="" />
-              <span>València</span>
-            </div>
-          </div>
-        </div>
-
         <div class="cards cards--three" id="journey-list"></div>
       </section>
 
@@ -309,8 +247,6 @@ VLC</span>
         </div>
 
         <div class="recap__hero">
-          <span class="tape tape--photo-left" aria-hidden="true"></span>
-          <span class="tape tape--photo-right" aria-hidden="true"></span>
           <img src="assets/header.jpg" alt="Tokyo skyline" class="recap__photo" />
           <img
             src="assets/tokyo-2026-logo.png"
@@ -332,7 +268,6 @@ VLC</span>
             <figcaption>The whole crew!</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/recap/tokyo-tower.jpg" alt="Tokyo Tower lit up at night" loading="lazy" />
             <figcaption>Tokyo Tower by night</figcaption>
           </figure>
@@ -342,7 +277,6 @@ VLC</span>
             <figcaption>Sushi time</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/recap/asakusa.jpg" alt="Walking down a street in Asakusa" loading="lazy" />
             <figcaption>Exploring Asakusa</figcaption>
           </figure>
@@ -352,7 +286,6 @@ VLC</span>
             <figcaption>Neon nights</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/uTokyo.jpg" alt="University of Tokyo campus" loading="lazy" />
             <figcaption>University of Tokyo</figcaption>
           </figure>
@@ -362,7 +295,6 @@ VLC</span>
             <figcaption>Sake barrels</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/recap/crossing.jpg" alt="Crowded pedestrian crossing seen from above" loading="lazy" />
             <figcaption>Rush hour</figcaption>
           </figure>
@@ -372,7 +304,6 @@ VLC</span>
             <figcaption>Evenings out</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/recap/pagoda.jpg" alt="Red five-storied pagoda among trees" loading="lazy" />
             <figcaption>Temples &amp; pagodas</figcaption>
           </figure>
@@ -382,7 +313,6 @@ VLC</span>
             <figcaption>Tokyo DisneySea</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/recap/alley.jpg" alt="Narrow alley with lanterns at night" loading="lazy" />
             <figcaption>Hidden alleys</figcaption>
           </figure>
@@ -392,7 +322,6 @@ VLC</span>
             <figcaption>Torii selfie</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/recap/sunset-street.jpg" alt="Tokyo street at sunset" loading="lazy" />
             <figcaption>Golden hour</figcaption>
           </figure>
@@ -402,7 +331,6 @@ VLC</span>
             <figcaption>Adventures at DisneySea</figcaption>
           </figure>
           <figure class="polaroid">
-            <span class="tape tape--polaroid" aria-hidden="true"></span>
             <img src="assets/recap/park.jpg" alt="The group walking through a park" loading="lazy" />
             <figcaption>Out and about</figcaption>
           </figure>

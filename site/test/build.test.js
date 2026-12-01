@@ -1,0 +1,195 @@
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { build } from "../build.mjs";
+import { PAGES, pathFor, fileFor } from "../src/routes.js";
+import { config } from "../src/config.js";
+import { loadDictionary, createTranslator } from "../src/lib/i18n.js";
+import { SignupStatus } from "../src/pages/signup.js";
+import { FaqList } from "../src/pages/faq.js";
+import { tokens } from "../src/tokens.js";
+import { photos, cropRect } from "../src/photos.js";
+
+let out;
+before(() => {
+  out = build(mkdtempSync(join(tmpdir(), "studytrip-site-")));
+});
+const read = (lang, page) => readFileSync(join(out, fileFor(lang, page)), "utf8");
+
+test("every page exists in both languages with the right lang attribute", () => {
+  for (const lang of config.languages) {
+    for (const page of PAGES) assert.match(read(lang, page), new RegExp(`<html lang="${lang}">`), `${lang}/${page}`);
+  }
+});
+
+test("the language switch links to the same page in the other language", () => {
+  for (const page of PAGES) {
+    const html = read("nl", page);
+    assert.ok(html.includes(`href="${pathFor("en", page)}" hreflang="en"`), page);
+    assert.ok(html.includes(`<link rel="alternate" hreflang="en" href="${pathFor("en", page)}"`), page);
+  }
+});
+
+test("NL / EN are shown as text, the current one marked", () => {
+  const html = read("en", "costs");
+  assert.match(html, /<span aria-hidden="true">NL<\/span>/);
+  assert.match(html, /data-lang="en" aria-current="true"/);
+});
+
+test("the active nav item is marked", () => {
+  assert.match(read("nl", "costs"), /href="\/nl\/kosten\/" aria-current="page"/);
+});
+
+test("the countdown board has units and end text in the page language", () => {
+  const nlHome = read("nl", "home");
+  const enHome = read("en", "home");
+  assert.match(nlHome, /data-done="WE ZIJN ONDERWEG"/);
+  assert.match(enHome, /data-done="WE&#39;RE ON OUR WAY"/);
+  assert.match(nlHome, /flap-group__label">dagen</);
+  assert.match(enHome, /flap-group__label">days</);
+  assert.match(nlHome, /data-target="2027-04-17T00:00:00\+02:00"/);
+});
+
+test("dates are formatted per language", () => {
+  assert.ok(read("nl", "home").includes("17–26 april 2027"));
+  assert.ok(read("en", "home").includes("17\u2009–\u200926 April 2027"));
+});
+
+test("no unreplaced {variables} end up on a page", () => {
+  for (const lang of config.languages) for (const page of PAGES) assert.doesNotMatch(read(lang, page).replace(/<script[\s\S]*?<\/script>/g, ""), /\{\w+\}/, `${lang}/${page}`);
+});
+
+test("CSS uses no colour literals outside the tokens", () => {
+  const css = readFileSync(join(out, "static/css/site.css"), "utf8");
+  assert.deepEqual(css.match(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/gi) ?? [], []);
+  const generated = readFileSync(join(out, "static/css/tokens.css"), "utf8");
+  for (const [name, value] of Object.entries(tokens)) assert.ok(generated.includes(`--${name}: ${value};`));
+});
+
+test("root page redirects to the saved or default language", () => {
+  const html = readFileSync(join(out, "index.html"), "utf8");
+  assert.match(html, /localStorage\.getItem\("lang"\)/);
+  assert.match(html, /url=\/nl\//);
+});
+
+test("every photo exists in both sizes as WebP and JPG", () => {
+  for (const p of photos) for (const size of ["lg", "sm"]) for (const ext of ["webp", "jpg"]) {
+    assert.ok(existsSync(join(out, `static/photos/${p.id}-${size}.${ext}`)), `${p.id}-${size}.${ext}`);
+  }
+});
+
+test("photos: alt text per language, webp source, lazy below the fold", () => {
+  const nlHome = read("nl", "home");
+  const enHome = read("en", "home");
+  const nl = loadDictionary("nl");
+  const en = loadDictionary("en");
+  for (const p of photos) {
+    assert.ok(nlHome.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
+    assert.ok(enHome.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
+  }
+  assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-avond-lg\.webp"/);
+  // Only the first hero background and the first two cards load eagerly.
+  const eager = nlHome.match(/<img(?![^>]*loading="lazy")[^>]*src="\/static\/photos\/[^"]+"/g) ?? [];
+  assert.equal(eager.length, 3, eager.join("\n"));
+  // The gallery and programme banners are lazy.
+  assert.match(read("nl", "programme"), /madrid-plein-lg\.jpg"[^>]*loading="lazy"/);
+});
+
+test("footer credits link every photographer once to Unsplash", () => {
+  const html = read("nl", "faq");
+  const footer = html.slice(html.indexOf('<footer class="site-footer">'));
+  for (const user of new Set(photos.map((p) => p.user))) {
+    assert.equal(footer.split(`href="https://unsplash.com/@${user}"`).length - 1, 1, user);
+  }
+});
+
+test("cropRect keeps the aspect ratio, stays inside the image and follows the focus", () => {
+  const r = cropRect(6000, 4000, 1920, 1080, [0.5, 0.5]);
+  assert.deepEqual(r, { x: 0, y: 313, w: 6000, h: 3375 });
+  const top = cropRect(6000, 4000, 1920, 1080, [0.5, 0]);
+  assert.equal(top.y, 0);
+  const right = cropRect(6000, 4000, 720, 900, [1, 0.5]);
+  assert.equal(right.x + right.w, 6000);
+  assert.equal(right.h, 4000);
+});
+
+test("sign-up: empty state without a URL, external link with one", () => {
+  const ctx = { lang: "nl", locale: "nl-NL", t: createTranslator(loadDictionary("nl"), "nl"), page: "signup", config };
+  const closed = String(SignupStatus(ctx, { url: null, opens: null, deadline: null }));
+  assert.match(closed, /data-signup-state="closed"/);
+  assert.match(closed, /class="tbd"/);
+  assert.doesNotMatch(closed, /<a /);
+  const open = String(SignupStatus(ctx, { url: "https://example.org/form", opens: "2026-12-01", deadline: "2027-01-15" }));
+  assert.match(open, /href="https:\/\/example\.org\/form"/);
+  assert.match(open, /15 januari 2027/);
+  assert.match(open, /opent een externe website/);
+});
+
+test("FAQ shows an empty state without questions", () => {
+  const ctx = { lang: "en", locale: "en-GB", t: createTranslator(loadDictionary("en"), "en"), page: "faq", config };
+  assert.match(String(FaqList(ctx, [])), /No questions here yet/);
+});
+
+test("sponsors: wall on both home pages, logo row in the footer of every page", () => {
+  for (const lang of config.languages) {
+    assert.match(read(lang, "home"), /id="sponsors"/);
+    for (const page of PAGES) {
+      const html = read(lang, page);
+      const footer = html.slice(html.indexOf('<footer class="site-footer">'));
+      for (const s of config.sponsors) {
+        assert.ok(footer.includes(`src="/static/sponsors/${s.logo}"`), `${lang}/${page}: ${s.name} logo`);
+        // The name lives in the logo; the alt text names the sponsor for screen readers.
+        assert.ok(footer.includes(`alt="${createTranslator(loadDictionary(lang), lang)("sponsors.logo", { name: s.name })}"`), `${lang}/${page}: ${s.name} alt`);
+      }
+    }
+  }
+  for (const s of config.sponsors) assert.ok(existsSync(join(out, "static/sponsors", s.logo)), s.logo);
+  assert.doesNotMatch(read("nl", "home"), /sponsor(-mini)?__name/);
+});
+
+test("sponsors: nothing is rendered without sponsors", async () => {
+  const { SponsorWall, SponsorStrip } = await import("../src/components/sponsors.js");
+  const ctx = { lang: "nl", locale: "nl-NL", t: createTranslator(loadDictionary("nl"), "nl"), page: "home", config: { ...config, sponsors: [] } };
+  assert.equal(SponsorWall(ctx), "");
+  assert.equal(SponsorStrip(ctx), "");
+});
+
+test("costs: price per language with the sponsorship note, included items marked", () => {
+  const nl = read("nl", "costs");
+  const en = read("en", "costs");
+  assert.ok(nl.includes("€ 649,00"));
+  assert.ok(en.includes("€649.00"));
+  assert.match(nl, /extra sponsoring/);
+  assert.match(en, /extra sponsorship/);
+  const listItems = (html, key) => {
+    const start = html.indexOf(`packing__list--${key}`);
+    if (start === -1) return 0;
+    const end = html.indexOf("</section>", start);
+    return (html.slice(start, end).match(/class="packing__item"/g) ?? []).length;
+  };
+  assert.equal(listItems(nl, "included"), config.costs.items.filter((i) => i.included === true).length);
+  assert.equal(listItems(nl, "excluded"), config.costs.items.filter((i) => i.included === false).length);
+  // No "not confirmed" list while every item is decided.
+  assert.equal(nl.includes("packing__list--pending"), config.costs.items.some((i) => i.included === null));
+  assert.doesNotMatch(nl, /<table/);
+});
+
+test("sponsors: iTrainee is in the middle", () => {
+  assert.deepEqual(config.sponsors.map((s) => s.name), ["ChipSoft", "iTrainee", "Avisi"]);
+});
+
+test("timeline on home: all events in order, per language, with placeholders", () => {
+  const nl = read("nl", "home");
+  const en = read("en", "home");
+  assert.match(nl, /id="timeline"/);
+  const ids = [...nl.matchAll(/class="timeline__item[^"]*" data-date="([^"]+)"|class="timeline__item[^"]*">/g)].length;
+  assert.equal(ids, config.timeline.length);
+  assert.ok(nl.indexOf("Hypeborrel") < nl.indexOf("Vertrek naar Madrid"));
+  assert.match(nl, /bedrijf volgt/);
+  assert.match(en, /company to follow/);
+  assert.match(nl, /17:15–19:30/);
+  // Badges are only turned on in the browser.
+  assert.doesNotMatch(nl, /timeline__badge--next"(?! hidden)/);
+});

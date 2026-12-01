@@ -40,14 +40,18 @@
       "type": "trip",
       "title": "Departure",
       "time": null,
-      "description": "Off to Spain!"
+      "description": "Off to Spain!",
+      "image": "assets/brand/madrid.png",
+      "imageStyle": "illustration"
     },
     {
       "date": "2027-04-21",
       "type": "trip",
       "title": "Train to València",
       "time": null,
-      "description": "From Madrid to València"
+      "description": "From Madrid to València",
+      "image": "assets/brand/valencia.png",
+      "imageStyle": "illustration"
     },
     {
       "date": "2027-04-26",
@@ -116,6 +120,10 @@
     { "title": null, "description": null, "date": null, "photo": null },
     { "title": null, "description": null, "date": null, "photo": null }
   ],
-  "partners": [],
+  "partners": [
+    { "name": "ChipSoft", "logo": "assets/partners/chipsoft.png", "url": null },
+    { "name": "Avisi", "logo": "assets/partners/avisi.png", "url": null },
+    { "name": "iTrainee", "logo": "assets/partners/itrainee.png", "url": null }
+  ],
   "goodToKnow": []
 }
