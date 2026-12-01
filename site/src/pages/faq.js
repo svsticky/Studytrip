@@ -6,7 +6,6 @@ import { Section } from "../components/section.js";
 import { Tape } from "../components/deco.js";
 
 const QUESTIONS = ["when", "who", "cost", "signup", "documents", "luggage"];
-const PRACTICAL = ["time", "money", "language", "power"];
 
 export function FaqList(ctx, ids) {
   if (ids.length === 0) return html`<p class="empty">${ctx.t("faq.empty")}</p>`;
@@ -20,16 +19,12 @@ export function FaqList(ctx, ids) {
 }
 
 export function faq(ctx) {
-  const practical = html`<ul class="info-grid">${PRACTICAL.map(
-    (id) => html`<li class="info-card"><h3 class="info-card__title">${ctx.t(`faq.practical.${id}.title`)}</h3><p>${ctx.t(`faq.practical.${id}.text`)}</p></li>`
-  )}</ul>`;
   const questions = html`${FaqList(ctx, QUESTIONS)}
   <p class="note"><a class="text-link" href="${pathFor(ctx.lang, "contact")}">${ctx.t("faq.contactLink")}</a></p>`;
 
   return {
     title: ctx.t("faq.title"),
     main: html`${PageHeader(ctx, { eyebrow: ctx.t("faq.eyebrow"), title: ctx.t("faq.title"), intro: ctx.t("faq.intro") })}
-${Section(ctx, { id: "questions", title: ctx.t("faq.questionsTitle"), body: questions })}
-${Section(ctx, { id: "practical", title: ctx.t("faq.practicalTitle"), tone: "light", body: practical })}`,
+${Section(ctx, { id: "questions", title: ctx.t("faq.questionsTitle"), body: questions })}`,
   };
 }

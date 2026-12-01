@@ -326,6 +326,14 @@ test("buttons follow the button system: ticket for sign-up, gold on the dark rec
   assert.match(open, /class="btn__stub"><svg[^]*?opent een externe website/);
 });
 
+test("FAQ page has the questions and no separate practical section", () => {
+  for (const lang of config.languages) {
+    const page = read(lang, "faq");
+    assert.match(page, /id="questions"/, lang);
+    assert.doesNotMatch(page, /id="practical"|info-card/, lang);
+  }
+});
+
 test("sign-up page links to the Google Form in both languages", () => {
   assert.match(config.signup.url, /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//);
   for (const lang of config.languages) {

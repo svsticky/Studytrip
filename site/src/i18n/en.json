@@ -182,27 +182,8 @@
   },
   "faq": {
     "title": "Frequently asked questions",
-    "eyebrow": "FAQ & practical info",
+    "eyebrow": "FAQ",
     "intro": "Can't find your question? Just get in touch.",
-    "practicalTitle": "Practical",
-    "practical": {
-      "time": {
-        "title": "Time zone",
-        "text": "Spain is in the same time zone as the Netherlands."
-      },
-      "money": {
-        "title": "Money",
-        "text": "Spain uses the euro."
-      },
-      "language": {
-        "title": "Language",
-        "text": "You'll mostly hear Spanish. In València people also speak Valencian."
-      },
-      "power": {
-        "title": "Plugs",
-        "text": "Same plugs as in the Netherlands, so no adapter needed."
-      }
-    },
     "questionsTitle": "Questions",
     "empty": "No questions here yet. Get in touch if you'd like to know something.",
     "items": {

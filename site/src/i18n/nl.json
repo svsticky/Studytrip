@@ -182,27 +182,8 @@
   },
   "faq": {
     "title": "Veelgestelde vragen",
-    "eyebrow": "FAQ & praktische info",
+    "eyebrow": "FAQ",
     "intro": "Staat je vraag er niet tussen? Neem dan contact met ons op.",
-    "practicalTitle": "Praktisch",
-    "practical": {
-      "time": {
-        "title": "Tijdzone",
-        "text": "Spanje zit in dezelfde tijdzone als Nederland."
-      },
-      "money": {
-        "title": "Geld",
-        "text": "In Spanje betaal je met de euro."
-      },
-      "language": {
-        "title": "Taal",
-        "text": "Je hoort vooral Spaans. In València spreken mensen ook Valenciaans."
-      },
-      "power": {
-        "title": "Stopcontacten",
-        "text": "Dezelfde stekkers als in Nederland, dus je hebt geen verloopstekker nodig."
-      }
-    },
     "questionsTitle": "Vragen",
     "empty": "Er staan nog geen vragen. Neem contact op als je iets wilt weten.",
     "items": {
