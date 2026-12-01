@@ -63,18 +63,6 @@
       },
       "retiro": {
         "label": "Retiro Park"
-      },
-      "bernabeu": {
-        "label": "Santiago Bernabéu"
-      },
-      "mestalla": {
-        "label": "Mestalla"
-      },
-      "tapas": {
-        "label": "Tapas & drinks"
-      },
-      "paella": {
-        "label": "Real paella"
       }
     },
     "hand": "Save the date!",
