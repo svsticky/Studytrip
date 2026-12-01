@@ -441,6 +441,14 @@ main:focus {
     flex-wrap: wrap;
   }
 
+  /* The top row gets the header height itself. Otherwise min-height centres
+     it only while it is the sole flex line: opening the menu adds a second
+     line and the row (with the menu button) jumped up by about 10px. */
+  .brand,
+  .site-header__tools {
+    min-height: var(--header-h);
+  }
+
   .brand__name {
     display: none;
   }
