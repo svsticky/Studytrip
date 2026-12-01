@@ -280,9 +280,22 @@ test("recap ends with the next flight: Tokyo logo, route, 2027 emblem and a link
     assert.match(block, /class="next-trip__route" aria-hidden="true"/);
     assert.ok(block.includes(`href="${pathFor(lang, "home")}"`));
     assert.match(block, /<h2[^>]*id="next-trip-title"/);
-    // Retro pill button, text only.
-    const button = block.slice(block.indexOf('<a class="btn'), block.indexOf("</a>", block.indexOf('<a class="btn')));
-    assert.match(button, /class="btn btn--pill/);
-    assert.doesNotMatch(button, /<svg/);
+    assert.match(block, /<a class="btn"/);
   }
+});
+
+test("every button on every page is the one pill style, text only", () => {
+  let count = 0;
+  for (const lang of config.languages) for (const page of PAGES) {
+    for (const [button] of read(lang, page).matchAll(/<a class="btn[^"]*"[\s\S]*?<\/a>/g)) {
+      count++;
+      assert.match(button, /^<a class="btn"/, `${lang}/${page}: ${button}`);
+      assert.doesNotMatch(button, /<svg/, `${lang}/${page}: no arrow`);
+    }
+  }
+  assert.ok(count > 0);
+  // External links keep their icon, so people know they leave the site.
+  const ctx = { lang: "nl", locale: "nl-NL", t: createTranslator(loadDictionary("nl"), "nl"), page: "signup", config };
+  const open = String(SignupStatus(ctx, { url: "https://example.org/form", opens: null, deadline: null }));
+  assert.match(open, /<a class="btn"[^>]*rel="noopener"><span>[^<]+<\/span><svg/);
 });
