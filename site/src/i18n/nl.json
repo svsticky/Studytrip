@@ -415,6 +415,10 @@
       "street": {
         "alt": "Straat met een trein die over een brug rijdt"
       }
+    },
+    "next": {
+      "label": "Volgende vlucht",
+      "title": "Volgende reis: Madrid & València 2027"
     }
   }
 }

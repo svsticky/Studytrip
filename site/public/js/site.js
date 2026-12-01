@@ -11,6 +11,7 @@ initLanguageMemory();
 document.querySelectorAll("[data-countdown]").forEach(initCountdown);
 document.querySelectorAll("[data-carousel]").forEach(initCarousel);
 document.querySelectorAll("[data-timeline]").forEach(initTimeline);
+document.querySelectorAll("[data-next-trip]").forEach(initNextTrip);
 
 /* ---------- Timeline ---------- */
 
@@ -24,6 +25,26 @@ function initTimeline(list) {
     li.querySelector(".timeline__badge--past").hidden = !past[i];
     li.querySelector(".timeline__badge--next").hidden = i !== next;
   });
+}
+
+/* ---------- Next trip (recap) ---------- */
+
+// Plays the flight once, when the block is mostly in view. The CSS only hides
+// the parts while .js is set and .is-visible isn't, and only animates when
+// reduced motion is off.
+function initNextTrip(block) {
+  const show = () => block.classList.add("is-visible");
+  if (reducedMotion() || !("IntersectionObserver" in window)) return show();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        show();
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.5 }
+  );
+  observer.observe(block);
 }
 
 /* ---------- Mobile menu ---------- */

@@ -268,3 +268,17 @@ test("recap photos have no captions and keep their own aspect ratio", async () =
     for (const p of recapPhotos) assert.ok(page.includes(`width="${p.width}" height="${p.height}"`), p.id);
   }
 });
+
+test("recap ends with the next flight: Tokyo logo, route, 2027 emblem and a link to home", () => {
+  for (const lang of config.languages) {
+    const page = read(lang, "recap");
+    const start = page.indexOf("data-next-trip");
+    assert.ok(start > page.indexOf('class="gallery gallery--recap"'), lang);
+    const block = page.slice(start, page.indexOf("</section>", start));
+    assert.ok(block.includes('src="/static/recap/tokyo-2026-logo.png"'));
+    assert.ok(block.includes('src="/static/brand/logo-emblem.png"'));
+    assert.match(block, /class="next-trip__route" aria-hidden="true"/);
+    assert.ok(block.includes(`href="${pathFor(lang, "home")}"`));
+    assert.match(block, /<h2[^>]*id="next-trip-title"/);
+  }
+});

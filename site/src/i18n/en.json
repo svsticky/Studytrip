@@ -415,6 +415,10 @@
       "street": {
         "alt": "Street with a train passing over a bridge"
       }
+    },
+    "next": {
+      "label": "Next flight",
+      "title": "Next trip: Madrid & València 2027"
     }
   }
 }
