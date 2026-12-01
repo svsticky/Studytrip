@@ -14,10 +14,18 @@ export const photos = [
   { id: "madrid-klokkentoren", unsplash: "lIyu0aLbMVI", city: "madrid", by: "Víctor Elvira Ávalos", user: "victor_011", focus: { lg: [0.5, 0.6], sm: [0.5, 0.5] } },
   { id: "madrid-straatje", unsplash: "zHx9sjHpAGw", city: "madrid", by: "Thomas Lefebvre", user: "magellol", focus: { lg: [0.5, 0.55], sm: [0.5, 0.55] } },
   { id: "madrid-plein", unsplash: "7RF6uOv_oo0", city: "madrid", by: "KreatePix - Yuni Martin", user: "yunistyle", focus: { lg: [0.5, 0.55], sm: [0.62, 0.5] } },
+  { id: "madrid-granvia", unsplash: "WBGjg0DsO_g", city: "madrid", by: "Florian Wehde", user: "florianwehde", focus: { lg: [0.5, 0.55], sm: [0.33, 0.55] } },
+  { id: "madrid-zonsondergang", unsplash: "g6ODyQLriDw", city: "madrid", by: "Alex Azabache", user: "alexazabache", focus: { lg: [0.5, 0.45], sm: [0.45, 0.6] } },
+  { id: "madrid-cibeles", unsplash: "SPTSWaDGDuU", city: "madrid", by: "Jimmy Hu", user: "woomantsing", focus: { lg: [0.5, 0.42], sm: [0.5, 0.5] } },
+  { id: "madrid-retiro", unsplash: "0G0k4DxGbI4", city: "madrid", by: "Martti Salmi", user: "marttisalmi", focus: { lg: [0.5, 0.55], sm: [0.51, 0.5] } },
   { id: "valencia-opera", unsplash: "K59s88rLzzc", city: "valencia", by: "Ivan Henwood", user: "ivanhenwood12", focus: { lg: [0.5, 0.45], sm: [0.45, 0.5] } },
   { id: "valencia-palmen", unsplash: "H2EuNl5b5jc", city: "valencia", by: "Quique Olivar", user: "quique_olivar", focus: { lg: [0.5, 0.3], sm: [0.5, 0.5] } },
   { id: "valencia-strand", unsplash: "3Ufn5gW0siE", city: "valencia", by: "travelnow.or.crylater", user: "travelnow_or_crylater", focus: { lg: [0.5, 0.62], sm: [0.5, 0.6] } },
   { id: "valencia-tegels", unsplash: "l3Zo3-gj5cc", city: "valencia", by: "Marijn van der Marel", user: "marijnvdmarel", focus: { lg: [0.5, 0.5], sm: [0.5, 0.5] } },
+  { id: "valencia-centrum", unsplash: "J9FTErE57S0", city: "valencia", by: "Northleg Official", user: "northleg_official", focus: { lg: [0.5, 0.5], sm: [0.47, 0.5] } },
+  { id: "valencia-zonsondergang", unsplash: "o9pBPw_AmY4", city: "valencia", by: "Sergei Gussev", user: "sergei_gussev", focus: { lg: [0.5, 0.55], sm: [0.55, 0.55] } },
+  { id: "valencia-ayuntamiento", unsplash: "eZ-94TCTJx8", city: "valencia", by: "elisa facciolo", user: "faccioloelisa", focus: { lg: [0.5, 0.45], sm: [0.55, 0.45] } },
+  { id: "valencia-malvarrosa", unsplash: "b1g0qdw_Eek", city: "valencia", by: "Lynn Van den Broeck", user: "lynnvdbr", focus: { lg: [0.5, 0.6], sm: [0.5, 0.5] } },
 ];
 
 export const photo = (id) => {

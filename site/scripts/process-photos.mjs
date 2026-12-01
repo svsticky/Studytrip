@@ -4,7 +4,8 @@
 // sips writes an intermediate PNG (no EXIF), from which the JPG and WebP are made.
 // Note: sips maps formatOptions non-linearly (78 ≈ maximum); 40 gives ~300 kB at 1920px.
 //
-// Usage: node scripts/process-photos.mjs <folder with <unsplash-id>.jpg files>
+// Usage: node scripts/process-photos.mjs <folder with <unsplash-id>.jpg files> [photo id ...]
+// With photo ids, only those are (re)made; the others stay as they are.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,6 +16,8 @@ import { photos, PHOTO_SIZES, cropRect } from "../src/photos.js";
 const here = dirname(fileURLToPath(import.meta.url));
 const rawDir = process.argv[2] ? resolve(process.argv[2]) : null;
 if (!rawDir) throw new Error("Usage: node scripts/process-photos.mjs <folder with originals>");
+const only = process.argv.slice(3);
+for (const id of only) if (!photos.some((p) => p.id === id)) throw new Error(`Unknown photo id: ${id}`);
 const outDir = join(here, "../assets/photos");
 mkdirSync(outDir, { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), "photos-"));
@@ -26,7 +29,7 @@ const size = (file) => {
 };
 
 try {
-  for (const p of photos) {
+  for (const p of only.length ? photos.filter((p) => only.includes(p.id)) : photos) {
     const src = join(rawDir, `${p.unsplash}.jpg`);
     if (!existsSync(src)) {
       console.error(`Missing original for ${p.id}: ${src}`);

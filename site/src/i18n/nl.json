@@ -58,11 +58,11 @@
       "beach": {
         "label": "Strand"
       },
-      "skyline": {
-        "label": "Historisch Madrid"
+      "cibeles": {
+        "label": "Plaza de Cibeles"
       },
-      "mercado": {
-        "label": "Mercado Central"
+      "retiro": {
+        "label": "Retiropark"
       }
     },
     "hand": "Zet 'm in je agenda!",
@@ -334,6 +334,30 @@
     },
     "valencia-tegels": {
       "alt": "Gele en blauwe sierlijke tegels bij de Mercado Central in València"
+    },
+    "madrid-granvia": {
+      "alt": "Uitzicht over de Gran Vía in Madrid bij zonsondergang, met de koepel van het Metropolis-gebouw"
+    },
+    "madrid-zonsondergang": {
+      "alt": "De verlichte koepel van het Metropolis-gebouw in Madrid onder een roze avondlucht"
+    },
+    "madrid-cibeles": {
+      "alt": "Het Palacio de Cibeles in Madrid in laag avondlicht"
+    },
+    "madrid-retiro": {
+      "alt": "Het monument voor Alfonso XII aan de vijver van het Retiropark in Madrid, met roeibootjes"
+    },
+    "valencia-centrum": {
+      "alt": "Een brede straat met statige gebouwen en plantenbakken in het centrum van València"
+    },
+    "valencia-zonsondergang": {
+      "alt": "Zonsondergang bij de Ciutat de les Arts i les Ciències in València, weerspiegeld in het water"
+    },
+    "valencia-ayuntamiento": {
+      "alt": "Het stadhuis van València met fonteinen op het Plaça de l’Ajuntament"
+    },
+    "valencia-malvarrosa": {
+      "alt": "Een pad tussen rijen palmbomen bij het strand van Malvarrosa in València"
     }
   },
   "gallery": {

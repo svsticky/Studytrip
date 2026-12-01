@@ -58,11 +58,11 @@
       "beach": {
         "label": "Beach"
       },
-      "skyline": {
-        "label": "Historic Madrid"
+      "cibeles": {
+        "label": "Plaza de Cibeles"
       },
-      "mercado": {
-        "label": "Mercado Central"
+      "retiro": {
+        "label": "Retiro Park"
       }
     },
     "hand": "Save the date!",
@@ -334,6 +334,30 @@
     },
     "valencia-tegels": {
       "alt": "Ornate yellow and blue tiles at the Mercado Central in València"
+    },
+    "madrid-granvia": {
+      "alt": "View over Gran Vía in Madrid at sunset, with the dome of the Metropolis building"
+    },
+    "madrid-zonsondergang": {
+      "alt": "The lit dome of the Metropolis building in Madrid under a pink evening sky"
+    },
+    "madrid-cibeles": {
+      "alt": "Palacio de Cibeles in Madrid in low evening light"
+    },
+    "madrid-retiro": {
+      "alt": "The monument to Alfonso XII by the lake in Retiro Park, Madrid, with rowing boats"
+    },
+    "valencia-centrum": {
+      "alt": "A wide street with grand buildings and planters in the centre of València"
+    },
+    "valencia-zonsondergang": {
+      "alt": "Sunset at the City of Arts and Sciences in València, reflected in the water"
+    },
+    "valencia-ayuntamiento": {
+      "alt": "València city hall with fountains on Plaça de l’Ajuntament"
+    },
+    "valencia-malvarrosa": {
+      "alt": "A path between rows of palm trees by Malvarrosa beach in València"
     }
   },
   "gallery": {

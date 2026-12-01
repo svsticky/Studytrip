@@ -92,12 +92,12 @@ test("photos: alt text per language, webp source, lazy below the fold", () => {
     assert.ok(nlAll.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
     assert.ok(enAll.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
   }
-  assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-avond-lg\.webp"/);
+  assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-zonsondergang-lg\.webp"/);
   // Only the first hero background and the first two cards load eagerly.
   const eager = nlHome.match(/<img(?![^>]*loading="lazy")[^>]*src="\/static\/photos\/[^"]+"/g) ?? [];
   assert.equal(eager.length, 3, eager.join("\n"));
   // The gallery and programme banners are lazy.
-  assert.match(read("nl", "programme"), /madrid-plein-lg\.jpg"[^>]*loading="lazy"/);
+  assert.match(read("nl", "programme"), /madrid-granvia-lg\.jpg"[^>]*loading="lazy"/);
 });
 
 test("footer credits link every photographer once to Unsplash", () => {
