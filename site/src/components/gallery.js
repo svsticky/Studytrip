@@ -24,10 +24,11 @@ export function Gallery(ctx) {
 </section>`;
 }
 
-// Credits line for the footer: every photographer once, linked to their Unsplash page.
+// Credits line for the footer: every Unsplash photographer once, linked to
+// their Unsplash page. Committee-supplied photos (no `user`) are not listed.
 export function PhotoCredits(ctx) {
   const seen = new Map();
-  for (const p of photos) if (!seen.has(p.user)) seen.set(p.user, p.by);
+  for (const p of photos) if (p.user && !seen.has(p.user)) seen.set(p.user, p.by);
   const links = [...seen].map(
     ([user, name], i) => html`${i ? ", " : ""}<a href="https://unsplash.com/@${user}" rel="noopener" title="${ctx.t("credits.by", { name })}">${name}</a>`
   );

@@ -58,11 +58,11 @@
       "beach": {
         "label": "Beach"
       },
-      "skyline": {
-        "label": "Historic Madrid"
+      "cibeles": {
+        "label": "Plaza de Cibeles"
       },
-      "mercado": {
-        "label": "Mercado Central"
+      "retiro": {
+        "label": "Retiro Park"
       }
     },
     "hand": "Save the date!",
@@ -167,7 +167,6 @@
     "closedText": "As soon as you can sign up, you'll find the button to the form right here.",
     "opens": "Sign-up opens",
     "deadline": "Deadline",
-    "openTitle": "Sign-up is open",
     "button": "Go to the sign-up form",
     "stepsTitle": "How it works",
     "steps": {
@@ -175,32 +174,16 @@
       "form": "Fill in the sign-up form.",
       "next": "We'll then let you know what happens next."
     },
-    "privacy": "The form is on an external website. Check there how your details are used.",
-    "faqHint": "Still have questions? Have a look at the FAQ."
+    "privacy": "The sign-up form is on Google Forms, so your details reach the study trip committee through Google.",
+    "faqHint": "Still have questions? Have a look at the FAQ.",
+    "formTitle": "The sign-up form",
+    "formText": "You sign up through a Google Form. Fill it in and send it; after that we will get in touch.",
+    "datesTitle": "Key dates"
   },
   "faq": {
     "title": "Frequently asked questions",
-    "eyebrow": "FAQ & practical info",
+    "eyebrow": "FAQ",
     "intro": "Can't find your question? Just get in touch.",
-    "practicalTitle": "Practical",
-    "practical": {
-      "time": {
-        "title": "Time zone",
-        "text": "Spain is in the same time zone as the Netherlands."
-      },
-      "money": {
-        "title": "Money",
-        "text": "Spain uses the euro."
-      },
-      "language": {
-        "title": "Language",
-        "text": "You'll mostly hear Spanish. In València people also speak Valencian."
-      },
-      "power": {
-        "title": "Plugs",
-        "text": "Same plugs as in the Netherlands, so no adapter needed."
-      }
-    },
     "questionsTitle": "Questions",
     "empty": "No questions here yet. Get in touch if you'd like to know something.",
     "items": {
@@ -236,19 +219,55 @@
     "eyebrow": "Questions?",
     "intro": "Got a question about the trip? Send the study trip committee a message.",
     "email": "Email",
-    "instagram": "Instagram"
+    "crewTitle": "The committee",
+    "crewHand": "your crew for this trip",
+    "crewIntro": "These are the people organising the trip. Email the committee and your question reaches the right person.",
+    "crewLabel": "Members of the study trip committee",
+    "roles": {
+      "chairman": "Chair",
+      "acquisition": "Acquisition",
+      "partnerships": "Partnerships",
+      "accommodation": "Accommodation",
+      "transport": "Transport",
+      "culture": "Culture",
+      "internalAffairs": "Internal Affairs",
+      "treasurerInterim": "Treasurer (interim)"
+    },
+    "form": {
+      "title": "Send a message",
+      "name": "Name",
+      "optional": "(optional)",
+      "email": "Email address",
+      "message": "Your question or message",
+      "submit": "Send message",
+      "subject": "Message via the study trip site",
+      "trap": "Leave this field empty",
+      "privacy": "We only use your name and email address to answer your question. Your message goes through Formspree to the study trip committee's mailbox.",
+      "sending": "Sending…",
+      "success": "Thanks! Your message has been sent. We'll email you back as soon as we can.",
+      "error": "Sending didn't work. Please try again later, or email us directly at {email}.",
+      "network": "There's no connection. Check your internet and try again, or email us at {email}.",
+      "fieldsError": "Please check the marked fields.",
+      "errors": {
+        "email": "Enter a valid email address.",
+        "message": "Write a message.",
+        "name": "Check your name."
+      },
+      "mailTitle": "Rather email us directly?"
+    }
   },
   "footer": {
     "organiser": "Organised by the study trip committee of Stichting Sticky.",
     "contact": "Contact",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "recap": "Looking back: Tokyo 2026"
   },
   "root": {
     "choose": "Choose your language"
   },
   "ticket": {
     "title": "Your ticket",
-    "intro": "Ten days, two cities. Check what the trip costs and what's included first, then sign up.",
+    "intro": "Ten days, two cities, one price. Below is what's included and what you pay for yourself.",
     "label": "Boarding pass for the study trip",
     "class": "Study class",
     "passenger": "Passenger",
@@ -258,7 +277,8 @@
     "seat": "Seat",
     "seatValue": "Window, obviously",
     "boarding": "Boarding",
-    "costs": "See the costs"
+    "costs": "All the details on costs",
+    "priceNote": "May still come down with extra sponsorship."
   },
   "sponsors": {
     "title": "Our sponsors",
@@ -297,6 +317,66 @@
     },
     "valencia-tegels": {
       "alt": "Ornate yellow and blue tiles at the Mercado Central in València"
+    },
+    "madrid-granvia": {
+      "alt": "View over Gran Vía in Madrid at sunset, with the dome of the Metropolis building"
+    },
+    "madrid-zonsondergang": {
+      "alt": "The lit dome of the Metropolis building in Madrid under a pink evening sky"
+    },
+    "madrid-cibeles": {
+      "alt": "Palacio de Cibeles in Madrid in low evening light"
+    },
+    "madrid-retiro": {
+      "alt": "The monument to Alfonso XII by the lake in Retiro Park, Madrid, with rowing boats"
+    },
+    "valencia-centrum": {
+      "alt": "A wide street with grand buildings and planters in the centre of València"
+    },
+    "valencia-zonsondergang": {
+      "alt": "Sunset at the City of Arts and Sciences in València, reflected in the water"
+    },
+    "valencia-ayuntamiento": {
+      "alt": "València city hall with fountains on Plaça de l’Ajuntament"
+    },
+    "valencia-malvarrosa": {
+      "alt": "A path between rows of palm trees by Malvarrosa beach in València"
+    },
+    "madrid-bernabeu": {
+      "alt": "A packed Santiago Bernabéu, Real Madrid’s stadium, during an evening match"
+    },
+    "madrid-tapasbar": {
+      "alt": "A cosy bar in Madrid with high stools, glasses and bottles hanging from the ceiling"
+    },
+    "valencia-mestalla": {
+      "alt": "Valencia CF’s Mestalla stadium with orange seats and flags on the roof"
+    },
+    "valencia-paella": {
+      "alt": "A large pan of paella with prawns and mussels"
+    },
+    "madrid-uitgaan": {
+      "alt": "Confetti and lights above a dancing crowd in a club"
+    },
+    "valencia-neon": {
+      "alt": "Red neon sign reading “Valencia mi amor” on a red wall"
+    },
+    "valencia-dj": {
+      "alt": "A DJ playing for a group of young people on the grass in a park in València"
+    },
+    "madrid-plazamayor": {
+      "alt": "Plaza Mayor in Madrid with its equestrian statue, reflected in a puddle"
+    },
+    "valencia-palau": {
+      "alt": "The white Palau de les Arts in València behind flowering plants, under a blue sky"
+    },
+    "madrid-club": {
+      "alt": "Confetti and blue light beams above a packed, dancing crowd in a club in Madrid"
+    },
+    "valencia-umbracle": {
+      "alt": "Palm trees under the lit arches of L’Umbracle in València during an evening party"
+    },
+    "valencia-marina": {
+      "alt": "A busy beach party among palm trees at Marina Beach Club in València"
     }
   },
   "gallery": {
@@ -348,6 +428,75 @@
       "return": {
         "title": "Back to the Netherlands"
       }
+    }
+  },
+  "recap": {
+    "title": "Tokyo 2026",
+    "pageTitle": "Looking back: Tokyo 2026",
+    "eyebrow": "Looking back",
+    "hand": "last year",
+    "teaser": "Last year we travelled more than 9,000 km east to Tokyo. A few snapshots:",
+    "intro": "From 11 to 22 April 2026 we were in Tokyo, for a mix of technology, universities and Japanese culture. A few snapshots from the trip.",
+    "more": "See all photos from Tokyo",
+    "label": "Photos of the 2026 study trip to Tokyo",
+    "logoAlt": "Study trip 2026 — Tokyo, Japan",
+    "nextLink": "On to the 2027 trip",
+    "photos": {
+      "group": {
+        "alt": "The whole crew with the Sticky flag"
+      },
+      "tower": {
+        "alt": "Tokyo Tower lit up at night"
+      },
+      "sushi": {
+        "alt": "Group selfie at a sushi restaurant"
+      },
+      "asakusa": {
+        "alt": "Walking down a street in Asakusa"
+      },
+      "neon": {
+        "alt": "Busy street full of neon signs"
+      },
+      "utokyo": {
+        "alt": "University of Tokyo campus"
+      },
+      "sake": {
+        "alt": "Wall of decorated sake barrels"
+      },
+      "crossing": {
+        "alt": "Crowded pedestrian crossing seen from above"
+      },
+      "nightOut": {
+        "alt": "The group at a bar in the evening"
+      },
+      "pagoda": {
+        "alt": "Red five-storied pagoda among trees"
+      },
+      "disneyGroup": {
+        "alt": "Group photo at Tokyo DisneySea"
+      },
+      "alley": {
+        "alt": "Narrow alley with lanterns at night"
+      },
+      "torii": {
+        "alt": "Selfie in front of a torii gate"
+      },
+      "sunset": {
+        "alt": "Tokyo street at sunset"
+      },
+      "disney": {
+        "alt": "Rocky cliff with a waterfall at Tokyo DisneySea"
+      },
+      "park": {
+        "alt": "The group walking through a park"
+      },
+      "street": {
+        "alt": "Street with a train passing over a bridge"
+      }
+    },
+    "next": {
+      "label": "Next flight",
+      "title": "Next trip: Madrid & València 2027"
     }
   }
 }

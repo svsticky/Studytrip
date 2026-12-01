@@ -15,9 +15,10 @@ export const config = {
     route: { from: "AMS", to: "MAD" },
   },
 
-  // Sign-up happens in an external form. While url is null the sign-up page
-  // shows "not open yet" instead of a button.
-  signup: { url: null, opens: null, deadline: null },
+  // Sign-up happens in a Google Form. While url is null the sign-up page
+  // shows "not open yet" instead of a button. placeholder: true means url is
+  // not the real form yet; the build warns until it is replaced.
+  signup: { url: "https://forms.gle/PLACEHOLDER", placeholder: true, opens: null, deadline: null },
 
   // Amounts in euros (numbers), dates as YYYY-MM-DD.
   costs: {
@@ -38,7 +39,20 @@ export const config = {
     ],
   },
 
-  contact: { email: null, instagram: null },
+  // formEndpoint: Formspree form; messages arrive in the committee's mailbox.
+  contact: { email: "studytrip@stichtingsticky.nl", formEndpoint: "https://formspree.io/f/xdegrraw" },
+
+  // Study trip committee, shown on the contact page in this order. roles refer
+  // to contact.roles.<role> in the translation files; someone can have several.
+  committee: [
+    { name: "Furkan Kaçmaz", roles: ["chairman"] },
+    { name: "Bram de Haas", roles: ["acquisition"] },
+    { name: "Jari van Polen", roles: ["partnerships"] },
+    { name: "Leontina van Kampen", roles: ["accommodation"] },
+    { name: "David Burg", roles: ["transport"] },
+    { name: "Bodhi Ridderikhof", roles: ["culture"] },
+    { name: "Robert Karzijn", roles: ["internalAffairs", "treasurerInterim"] },
+  ],
 
   // Sponsors, shown below the hero on home and in the footer of every page.
   // logo: file in site/assets/sponsors/ (official logos from each sponsor's
@@ -68,19 +82,19 @@ export const config = {
 
   // card: photo on the home city card; banner: wide photo on the programme page.
   cities: [
-    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-metropolis", banner: "madrid-plein" },
-    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-opera", banner: "valencia-strand" },
+    { id: "madrid", from: "2027-04-17", to: "2027-04-21", card: "madrid-plazamayor", banner: "madrid-granvia" },
+    { id: "valencia", from: "2027-04-21", to: "2027-04-26", card: "valencia-palau", banner: "valencia-centrum" },
   ],
 
   // Carousel in the hero. Labels live in hero.slides.* per language; the photo
   // (src/photos.js) is used for the card and, large, as the hero background.
   slides: [
-    { id: "madrid", photo: "madrid-avond", link: { page: "programme", hash: "madrid" } },
-    { id: "valencia", photo: "valencia-palmen", link: { page: "programme", hash: "valencia" } },
-    { id: "cac", photo: "valencia-opera", link: { page: "programme", hash: "valencia" } },
-    { id: "skyline", photo: "madrid-skyline", link: { page: "programme", hash: "madrid" } },
-    { id: "beach", photo: "valencia-strand", link: { page: "programme", hash: "valencia" } },
-    { id: "mercado", photo: "valencia-tegels", link: { page: "programme", hash: "valencia" } },
+    { id: "madrid", photo: "madrid-zonsondergang", link: { page: "programme", hash: "madrid" } },
+    { id: "valencia", photo: "valencia-ayuntamiento", link: { page: "programme", hash: "valencia" } },
+    { id: "cac", photo: "valencia-zonsondergang", link: { page: "programme", hash: "valencia" } },
+    { id: "cibeles", photo: "madrid-cibeles", link: { page: "programme", hash: "madrid" } },
+    { id: "beach", photo: "valencia-malvarrosa", link: { page: "programme", hash: "valencia" } },
+    { id: "retiro", photo: "madrid-retiro", link: { page: "programme", hash: "madrid" } },
   ],
 
   // Timeline on home. Texts live in timeline.events.<id> per language.

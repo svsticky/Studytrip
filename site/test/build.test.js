@@ -11,6 +11,7 @@ import { SignupStatus } from "../src/pages/signup.js";
 import { FaqList } from "../src/pages/faq.js";
 import { tokens } from "../src/tokens.js";
 import { photos, cropRect } from "../src/photos.js";
+import { formatMoney } from "../src/lib/format.js";
 
 let out;
 before(() => {
@@ -82,26 +83,36 @@ test("every photo exists in both sizes as WebP and JPG", () => {
 
 test("photos: alt text per language, webp source, lazy below the fold", () => {
   const nlHome = read("nl", "home");
-  const enHome = read("en", "home");
+  // The gallery with every photo is on the programme page.
+  const nlAll = read("nl", "programme");
+  const enAll = read("en", "programme");
   const nl = loadDictionary("nl");
   const en = loadDictionary("en");
   for (const p of photos) {
-    assert.ok(nlHome.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
-    assert.ok(enHome.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
+    assert.ok(nlAll.includes(`alt="${nl.photos[p.id].alt}"`), `nl alt ${p.id}`);
+    assert.ok(enAll.includes(`alt="${en.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `en alt ${p.id}`);
   }
-  assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-avond-lg\.webp"/);
+  assert.match(nlHome, /<source type="image\/webp" srcset="\/static\/photos\/madrid-zonsondergang-lg\.webp"/);
   // Only the first hero background and the first two cards load eagerly.
   const eager = nlHome.match(/<img(?![^>]*loading="lazy")[^>]*src="\/static\/photos\/[^"]+"/g) ?? [];
   assert.equal(eager.length, 3, eager.join("\n"));
   // The gallery and programme banners are lazy.
-  assert.match(read("nl", "programme"), /madrid-plein-lg\.jpg"[^>]*loading="lazy"/);
+  assert.match(read("nl", "programme"), /madrid-granvia-lg\.jpg"[^>]*loading="lazy"/);
 });
 
 test("footer credits link every photographer once to Unsplash", () => {
   const html = read("nl", "faq");
   const footer = html.slice(html.indexOf('<footer class="site-footer">'));
-  for (const user of new Set(photos.map((p) => p.user))) {
+  for (const user of new Set(photos.filter((p) => p.user).map((p) => p.user))) {
     assert.equal(footer.split(`href="https://unsplash.com/@${user}"`).length - 1, 1, user);
+  }
+  assert.doesNotMatch(footer, /unsplash\.com\/@undefined/);
+});
+
+test("every photo is either an Unsplash photo with a photographer or records its source", () => {
+  for (const p of photos) {
+    if (p.unsplash) assert.ok(p.by && p.user, `${p.id}: Unsplash photo needs by and user`);
+    else assert.ok(p.source && !p.user, `${p.id}: non-Unsplash photo needs a source and no Unsplash user`);
   }
 });
 
@@ -125,6 +136,11 @@ test("sign-up: empty state without a URL, external link with one", () => {
   assert.match(open, /href="https:\/\/example\.org\/form"/);
   assert.match(open, /15 januari 2027/);
   assert.match(open, /opent een externe website/);
+  // The form and the dates are separate boxes: the button sits in the form box only.
+  const [formBox, datesBox] = open.split('class="status-card signup-dates');
+  assert.match(formBox, /Het aanmeldformulier[^]*href="https:\/\/example\.org\/form"/);
+  assert.match(datesBox, /Belangrijke data[^]*15 januari 2027/);
+  assert.doesNotMatch(datesBox, /<a /);
 });
 
 test("FAQ shows an empty state without questions", () => {
@@ -192,4 +208,177 @@ test("timeline on home: all events in order, per language, with placeholders", (
   assert.match(nl, /17:15–19:30/);
   // Badges are only turned on in the browser.
   assert.doesNotMatch(nl, /timeline__badge--next"(?! hidden)/);
+});
+
+test("contact is in the main navigation on every page", () => {
+  for (const lang of config.languages) for (const page of PAGES) {
+    const html = read(lang, page);
+    const nav = html.slice(html.indexOf('<nav class="site-nav"'), html.indexOf("</nav>"));
+    assert.ok(nav.includes(`href="${pathFor(lang, "contact")}"`), `${lang}/${page}`);
+  }
+});
+
+test("home: the boarding pass shows the price and what is and isn't included", () => {
+  const nl = read("nl", "home");
+  const en = read("en", "home");
+  const pass = (html) => html.slice(html.indexOf('<article class="pass"'), html.indexOf("</article>", html.indexOf('<article class="pass"')));
+  assert.ok(pass(nl).includes(formatMoney(config.costs.price, "nl-NL")));
+  assert.ok(pass(en).includes(formatMoney(config.costs.price, "en-GB")));
+  const nlDict = loadDictionary("nl");
+  for (const item of config.costs.items.filter((i) => i.included !== null)) {
+    assert.ok(pass(nl).includes(nlDict.costs.items[item.id]), item.id);
+  }
+  // The pass comes before the city cards, the timeline and the recap teaser.
+  assert.ok(nl.indexOf('class="pass"') < nl.indexOf('id="cities"'));
+  assert.ok(nl.indexOf('id="timeline"') < nl.indexOf('id="recap"'));
+});
+
+test("the atmosphere gallery lives on the programme page, not on home", () => {
+  assert.doesNotMatch(read("nl", "home"), /id="gallery"/);
+  assert.match(read("nl", "programme"), /id="gallery"/);
+});
+
+test("recap: own page per language with every Tokyo photo, teaser on home, link in the footer", async () => {
+  const { recapPhotos, RECAP_TEASER } = await import("../src/recap.js");
+  assert.equal(pathFor("nl", "recap"), "/nl/terugblik/");
+  assert.equal(pathFor("en", "recap"), "/en/recap/");
+  for (const lang of config.languages) {
+    const dict = loadDictionary(lang);
+    const page = read(lang, "recap");
+    for (const p of recapPhotos) {
+      assert.ok(existsSync(join(out, "static/recap", p.file)), p.file);
+      assert.ok(page.includes(`src="/static/recap/${p.file}"`), `${lang}: ${p.id}`);
+      assert.ok(page.includes(`alt="${dict.recap.photos[p.id].alt.replaceAll("'", "&#39;")}"`), `${lang}: alt ${p.id}`);
+    }
+    const home = read(lang, "home");
+    const teaser = home.slice(home.indexOf('id="recap"'));
+    assert.equal((teaser.match(/src="\/static\/recap\//g) ?? []).length, RECAP_TEASER.flat().length);
+    assert.ok(teaser.includes(`href="${pathFor(lang, "recap")}"`));
+    const footer = page.slice(page.indexOf('<footer class="site-footer">'));
+    assert.ok(footer.includes(`href="${pathFor(lang, "recap")}"`));
+  }
+  assert.ok(existsSync(join(out, "static/recap/tokyo-2026-logo.png")));
+});
+
+test("recap teaser on home: six photos in three columns of equal height", async () => {
+  const { RECAP_TEASER, recapPhoto } = await import("../src/recap.js");
+  assert.equal(RECAP_TEASER.length, 3);
+  // Same width per column, so equal summed height ratios mean equal column heights.
+  const heights = RECAP_TEASER.map((col) => col.reduce((sum, id) => sum + recapPhoto(id).height / recapPhoto(id).width, 0));
+  for (const h of heights) assert.ok(Math.abs(h - heights[0]) < 0.01, heights.join(", "));
+  const home = read("nl", "home");
+  const teaser = home.slice(home.indexOf('id="recap"'));
+  assert.equal((teaser.match(/class="recap-columns__col"/g) ?? []).length, 3);
+  assert.equal(new Set(RECAP_TEASER.flat()).size, 6);
+});
+
+test("recap photos have no captions and keep their own aspect ratio", async () => {
+  const { recapPhotos } = await import("../src/recap.js");
+  for (const lang of config.languages) {
+    const page = read(lang, "recap");
+    const wall = page.slice(page.indexOf('class="gallery gallery--recap"'));
+    assert.doesNotMatch(wall.slice(0, wall.indexOf("</ul>")), /figcaption/, lang);
+    for (const p of recapPhotos) assert.ok(page.includes(`width="${p.width}" height="${p.height}"`), p.id);
+  }
+});
+
+test("recap ends with the next flight: Tokyo logo, route, 2027 emblem and a link to home", () => {
+  for (const lang of config.languages) {
+    const page = read(lang, "recap");
+    const start = page.indexOf("data-next-trip");
+    assert.ok(start > page.indexOf('class="gallery gallery--recap"'), lang);
+    const block = page.slice(start, page.indexOf("</section>", start));
+    assert.ok(block.includes('src="/static/recap/tokyo-2026-logo.png"'));
+    assert.ok(block.includes('src="/static/brand/logo-emblem.png"'));
+    assert.match(block, /class="next-trip__route" aria-hidden="true"/);
+    assert.ok(block.includes(`href="${pathFor(lang, "home")}"`));
+    assert.match(block, /<h2[^>]*id="next-trip-title"/);
+    assert.match(block, /<a class="btn btn--gold"/);
+  }
+});
+
+test("buttons follow the button system: ticket for sign-up, gold on the dark recap block", () => {
+  const button = (html, scope) => {
+    const at = html.indexOf(scope);
+    const start = html.indexOf('<a class="btn', at);
+    return html.slice(start, html.indexOf("</a>", start));
+  };
+  for (const lang of config.languages) {
+    const home = read(lang, "home");
+    const signupHref = `href="${pathFor(lang, "signup")}"`;
+    // Hero: cream ticket on the dark photo; ticket stub on home: bordeaux ticket.
+    const hero = button(home, 'class="hero__cta"');
+    assert.match(hero, /class="btn btn--ticket btn--cream"/);
+    assert.ok(hero.includes(signupHref));
+    assert.match(hero, /class="btn__stub"><svg/);
+    const pass = button(home, 'class="pass__stub"');
+    assert.match(pass, /class="btn btn--ticket btn--wine"/);
+    assert.ok(pass.includes(signupHref));
+    // Recap: gold, plain text.
+    const next = button(read(lang, "recap"), "data-next-trip");
+    assert.match(next, /class="btn btn--gold"/);
+    assert.doesNotMatch(next, /<svg/);
+  }
+  // Sign-up page: bordeaux ticket whose stub shows the external-link icon.
+  const ctx = { lang: "nl", locale: "nl-NL", t: createTranslator(loadDictionary("nl"), "nl"), page: "signup", config };
+  const open = String(SignupStatus(ctx, { url: "https://example.org/form", opens: null, deadline: null }));
+  assert.match(open, /class="btn btn--ticket btn--wine"[^>]*rel="noopener"/);
+  assert.match(open, /class="btn__stub"><svg[^]*?opent een externe website/);
+});
+
+test("FAQ page has the questions and no separate practical section", () => {
+  for (const lang of config.languages) {
+    const page = read(lang, "faq");
+    assert.match(page, /id="questions"/, lang);
+    assert.doesNotMatch(page, /id="practical"|info-card/, lang);
+  }
+});
+
+test("sign-up page links to the Google Form in both languages", () => {
+  assert.match(config.signup.url, /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//);
+  for (const lang of config.languages) {
+    const page = read(lang, "signup");
+    assert.match(page, /data-signup-state="open"/, lang);
+    assert.ok(page.includes(`href="${config.signup.url}"`), lang);
+    assert.match(page, /Google Forms/, lang);
+  }
+});
+
+test("contact: committee email and every member with their role, per language", () => {
+  assert.ok(!config.committee.some((m) => m.name === "Julian Splinter"));
+  assert.equal(config.contact.email, "studytrip@stichtingsticky.nl");
+  for (const lang of config.languages) {
+    const dict = loadDictionary(lang);
+    const page = read(lang, "contact");
+    assert.ok(page.includes('href="mailto:studytrip@stichtingsticky.nl"'), lang);
+    // There is no Instagram account, so no row (and no "not known yet") for it.
+    assert.doesNotMatch(page, /instagram/i, lang);
+    const crew = page.slice(page.indexOf('class="crew"'));
+    assert.equal((crew.match(/class="crew__member/g) ?? []).length, config.committee.length);
+    for (const m of config.committee) {
+      assert.ok(crew.includes(m.name), `${lang}: ${m.name}`);
+      for (const role of m.roles) assert.ok(crew.includes(dict.contact.roles[role]), `${lang}: ${role}`);
+    }
+  }
+});
+
+test("contact form: posts to Formspree, works without JS, labelled fields and a privacy note", () => {
+  assert.equal(config.contact.formEndpoint, "https://formspree.io/f/xdegrraw");
+  for (const lang of config.languages) {
+    const dict = loadDictionary(lang);
+    const page = read(lang, "contact");
+    const form = page.slice(page.indexOf("<form"), page.indexOf("</form>"));
+    assert.match(form, /action="https:\/\/formspree\.io\/f\/xdegrraw" method="POST"/);
+    assert.match(form, /data-contact-form/);
+    for (const [id, attrs] of [["contact-name", /autocomplete="name"/], ["contact-email", /type="email"[^>]*required|required[^>]*type="email"/], ["contact-message", /required/]]) {
+      assert.ok(form.includes(`<label class="field__label" for="${id}"`), `${lang}: label ${id}`);
+      const field = form.slice(form.indexOf(`id="${id}"`) - 200, form.indexOf(`id="${id}"`) + 300);
+      assert.match(field, attrs, `${lang}: ${id}`);
+    }
+    // Spam trap: hidden from people and screen readers, not tabbable.
+    assert.match(form, /name="_gotcha"[^>]*tabindex="-1"/);
+    assert.match(form, /<button class="btn btn--paper" type="submit">/);
+    assert.ok(page.includes(dict.contact.form.privacy.replaceAll("'", "&#39;")), `${lang}: privacy note`);
+    assert.match(page, /role="status"[^>]*data-contact-status|data-contact-status[^>]*role="status"/);
+  }
 });

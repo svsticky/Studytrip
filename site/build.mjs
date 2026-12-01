@@ -10,6 +10,7 @@ import { pages } from "./src/pages/index.js";
 import { Layout } from "./src/components/layout.js";
 import { tokensCss } from "./src/tokens.js";
 import { rootPage } from "./src/root.js";
+import { recapPhotos, recapSource, RECAP_SOURCE } from "./src/recap.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -37,6 +38,7 @@ export function build(outDir = join(here, "dist")) {
   cpSync(join(here, "public"), join(outDir, "static"), { recursive: true });
   cpSync(join(here, "src/lib/countdown.js"), join(outDir, "static/js/countdown.js"));
   cpSync(join(here, "src/lib/timeline.js"), join(outDir, "static/js/timeline.js"));
+  cpSync(join(here, "src/lib/contact-form.js"), join(outDir, "static/js/contact-form.js"));
   for (const file of ["logo-emblem.png", "sticky-head-gold.svg"]) {
     cpSync(join(here, "../assets/brand", file), join(outDir, "static/brand", file));
   }
@@ -46,6 +48,12 @@ export function build(outDir = join(here, "dist")) {
   }
   write("static/css/tokens.css", tokensCss());
 
+  // Tokyo 2026 recap photos and logo, straight from the current site's assets.
+  for (const p of recapPhotos) {
+    cpSync(join(here, RECAP_SOURCE, recapSource(p)), join(outDir, "static/recap", p.file));
+  }
+  cpSync(join(here, RECAP_SOURCE, "tokyo-2026-logo.png"), join(outDir, "static/recap/tokyo-2026-logo.png"));
+
   // Atmosphere photos (made by scripts/process-photos.mjs).
   cpSync(join(here, "assets/photos"), join(outDir, "static/photos"), { recursive: true });
   return outDir;
@@ -54,4 +62,7 @@ export function build(outDir = join(here, "dist")) {
 if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   const out = build(process.argv[2] ? resolve(process.argv[2]) : undefined);
   console.log(`Built site into ${out}`);
+  if (config.signup.placeholder) {
+    console.warn(`WARNING: the sign-up button links to a placeholder (${config.signup.url}). Put the real Google Form link in src/config.js and remove placeholder: true.`);
+  }
 }

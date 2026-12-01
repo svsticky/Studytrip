@@ -29,7 +29,7 @@ export function Hero(ctx) {
       <p class="hero__hand">${ctx.t("hero.hand")}${Swoosh()}</p>
       <p class="hero__dates">${formatDateRange(trip.start, trip.end, ctx.locale)}</p>
       <p class="hero__intro">${ctx.t("hero.intro")}</p>
-      <div class="hero__cta">${ButtonLink(ctx, { href: pathFor(ctx.lang, "signup"), label: ctx.t("hero.cta") })}</div>
+      <div class="hero__cta">${ButtonLink(ctx, { href: pathFor(ctx.lang, "signup"), label: ctx.t("hero.cta"), variant: "ticket", tone: "cream" })}</div>
       <div class="hero__board">${Tape("board-left")}${Tape("board-right")}${FlapBoard(ctx)}</div>
     </div>
     <div class="hero__carousel">${Carousel(ctx)}</div>

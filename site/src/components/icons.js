@@ -12,6 +12,7 @@ export const icons = {
   menu: () => svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: () => svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   external: () => svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 16),
-  arrow: () => svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 18),
+  // Plane taking off, for the stub of the sign-up (ticket) button.
+  takeoff: () => svg('<path d="M2 16h20M6.5 16 4 9.5l2-.5 3 4 4.5-1.2L10 4l2.5-.6 6 7.5 3-.8a1.3 1.3 0 0 1 .7 2.5L6.5 16"/>', 22),
   plane: () => svg('<path d="M2 16l20-6-20-6 4 6-4 6zM6 10h8"/>', 18),
 };

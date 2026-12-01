@@ -15,6 +15,7 @@ export function Footer(ctx) {
     <ul class="site-footer__links">
       <li><a href="${pathFor(ctx.lang, "contact")}">${ctx.t("footer.contact")}</a></li>
       <li><a href="${pathFor(ctx.lang, "faq")}">${ctx.t("footer.faq")}</a></li>
+      <li><a href="${pathFor(ctx.lang, "recap")}">${ctx.t("footer.recap")}</a></li>
     </ul>
     ${LangSwitch(ctx)}
   </div>

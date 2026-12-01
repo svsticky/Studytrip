@@ -130,26 +130,77 @@ main:focus {
 
 /* ---------- Buttons and links ---------- */
 
+/* Button system (Design canvas "Buttons — Studiereis 2027"): a pill with an
+   ink border and a hard shadow. Hover lifts it, a click stamps it in. */
 .btn {
+  --btn-ink: var(--flap-bg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
+  gap: 0.75rem;
+  min-height: 3.25rem;
   max-width: 100%;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius);
-  border: 2px solid transparent;
-  font: 600 1rem/1.25 var(--font);
+  padding: 0 1.875rem;
+  border: 2px solid var(--btn-ink);
+  border-radius: 999px;
+  font: 700 1rem/1.2 var(--mono);
+  letter-spacing: 0.01em;
   text-align: center;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s var(--ease), border-color 0.2s;
+  box-shadow: 6px 6px 0 var(--btn-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+/* The label wraps only when the button is wider than its container (narrow
+   phones); otherwise it stays on one line. */
+.btn > span:first-child {
+  min-width: 0;
+  padding-block: 0.5rem;
+  white-space: normal;
 }
 
 .btn svg {
   flex: none;
-  transition: transform 0.2s var(--ease);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--btn-ink);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--btn-ink);
+}
+
+/* Focus: a dashed perforation line around the pill (gold on dark). */
+.btn:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 5px;
+  border-radius: 999px;
+  box-shadow: 6px 6px 0 var(--btn-ink);
+}
+
+.btn--cream:focus-visible,
+.btn--gold:focus-visible,
+.btn--ghost:focus-visible {
+  outline-color: var(--gold);
+}
+
+.btn--cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.btn--wine {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+.btn--wine:hover {
+  background: var(--maroon-hover);
 }
 
 .btn--gold {
@@ -157,16 +208,42 @@ main:focus {
   color: var(--ink);
 }
 
-.btn--gold:hover {
-  background: var(--gold-bright);
+.btn--paper {
+  background: var(--cream-2);
+  color: var(--ink);
 }
 
-.btn--gold:hover svg {
-  transform: translateX(3px);
+.btn--ghost,
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--cream);
+  box-shadow: none;
 }
 
-.btn--gold:active {
-  transform: translateY(1px);
+.btn--ghost:hover {
+  background: color-mix(in srgb, var(--cream) 10%, transparent);
+  transform: none;
+}
+
+.btn--ghost:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Ticket: the label, then a perforated stub with the plane. */
+.btn--ticket {
+  padding-right: 0;
+}
+
+.btn__stub {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  margin-left: 0.375rem;
+  padding: 0 1.25rem 0 1rem;
+  border-left: 2px dashed currentColor;
 }
 
 .text-link {
@@ -370,6 +447,14 @@ main:focus {
 @media (max-width: 63.99rem) {
   .site-header__inner {
     flex-wrap: wrap;
+  }
+
+  /* The top row gets the header height itself. Otherwise min-height centres
+     it only while it is the sole flex line: opening the menu adds a second
+     line and the row (with the menu button) jumped up by about 10px. */
+  .brand,
+  .site-header__tools {
+    min-height: var(--header-h);
   }
 
   .brand__name {
@@ -751,23 +836,31 @@ main:focus {
   margin: 0 0.5rem 0.25rem 0;
 }
 
+/* Icon buttons from the button system: 52px, filling cream on hover. */
 .carousel__btn {
   display: inline-grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 3.25rem;
+  height: 3.25rem;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--cream) 70%, transparent);
-  background: color-mix(in srgb, var(--maroon-deep) 55%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--cream) 70%, transparent);
+  background: color-mix(in srgb, var(--flap-bg) 35%, transparent);
   color: var(--cream);
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
 }
 
 .carousel__btn:hover {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--cream);
+  border-color: var(--cream);
   color: var(--ink);
+}
+
+.carousel__btn:focus-visible {
+  outline: 3px dashed var(--gold);
+  outline-offset: 4px;
+  border-radius: 50%;
+  box-shadow: none;
 }
 
 .carousel__btn[hidden] {
@@ -1314,6 +1407,32 @@ main:focus {
   margin-bottom: 0.75rem;
 }
 
+/* Open sign-up: the form box and the dates box side by side on wide screens. */
+.signup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .signup-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.signup-grid .status-card {
+  max-width: none;
+}
+
+.status-card--open .btn {
+  margin-block: 0.5rem 1rem;
+}
+
+.signup-dates .facts {
+  margin-bottom: 0;
+}
+
 .facts {
   display: grid;
   gap: 0.75rem;
@@ -1433,42 +1552,6 @@ main:focus {
 }
 
 .faq__a p {
-  margin: 0;
-}
-
-.info-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 40rem) {
-  .info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  .info-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.info-card {
-  padding: 1.25rem;
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.info-card__title {
-  font-size: 1.125rem;
-  margin-bottom: 0.5rem;
-}
-
-.info-card p {
   margin: 0;
 }
 
@@ -2102,15 +2185,6 @@ body::before {
   text-align: center;
 }
 
-.pass__stub .btn--gold {
-  background: var(--maroon);
-  color: var(--cream);
-}
-
-.pass__stub .btn--gold:hover {
-  background: var(--maroon-deep);
-}
-
 .pass__stub .text-link {
   color: var(--ink);
   text-decoration-color: var(--maroon);
@@ -2227,7 +2301,8 @@ body::before {
 
 @media (min-width: 48rem) {
   .pass {
-    grid-template-columns: 1fr 15rem;
+    /* wide enough for the ticket button (about 14rem) */
+    grid-template-columns: 1fr 17rem;
   }
   .pass__main {
     border-radius: 8px 0 0 8px;
@@ -2238,6 +2313,7 @@ body::before {
       radial-gradient(circle 14px at 100% 100%, transparent 98%, black) bottom / 100% 51% no-repeat;
   }
   .pass__stub {
+    padding-inline: 1.25rem;
     justify-content: center;
     border-radius: 0 8px 8px 0;
     border-top: 0;
@@ -2246,6 +2322,84 @@ body::before {
   .pass__details {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* What's in and out of the price, under the details. */
+.pass__perks {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 40rem) {
+  .pass__perks {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.pass__perk-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--maroon-soft);
+}
+
+.pass__perk ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9375rem;
+}
+
+.pass__perk li {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.pass__mark {
+  flex: none;
+  width: 1rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.pass__perk--excluded .pass__mark {
+  color: var(--maroon-soft);
+}
+
+/* Price on the stub. */
+.pass__price {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.pass__price-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pass__price-amount {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  line-height: 1.05;
+  color: var(--maroon);
+}
+
+.pass__price-note {
+  max-width: 12rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
 }
 
 /* ---------- Receipt (costs) ---------- */
@@ -2579,3 +2733,468 @@ a.sponsor-mini:hover {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Recap Tokyo 2026 ---------- */
+
+.recap-intro {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 48rem;
+}
+
+@media (min-width: 48rem) {
+  .recap-intro {
+    grid-template-columns: 14rem 1fr;
+  }
+}
+
+.recap-intro__logo {
+  width: min(14rem, 70%);
+  height: auto;
+  transform: rotate(-3deg);
+}
+
+.recap-intro p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Recap wall: columns instead of a grid, so every photo keeps its own shape
+   and nothing gets cropped. Fewer, wider columns than the atmosphere gallery. */
+.gallery--recap {
+  display: block;
+  columns: 1;
+  column-gap: 1.75rem;
+}
+
+@media (min-width: 30rem) {
+  .gallery--recap {
+    columns: 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .gallery--recap {
+    columns: 3;
+    column-gap: 2.25rem;
+  }
+}
+
+.gallery--recap .gallery__item {
+  /* inline-block keeps Safari from splitting an item (and its shadow) over
+     two columns; the bottom padding keeps the shadow inside the item. */
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  padding: 0.75rem 0.25rem 1.75rem;
+}
+
+.gallery--recap .polaroid-photo {
+  padding: 0.6rem;
+}
+
+.gallery--recap .polaroid-photo__img img {
+  display: block;
+  aspect-ratio: auto;
+  object-fit: fill;
+}
+
+/* Teaser on home: three fixed columns of two photos each (see RECAP_TEASER).
+   Tablets show the first two columns, phones the first. */
+.recap-columns {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.recap-columns__col {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.recap-columns .polaroid-photo {
+  padding: 0.6rem;
+}
+
+.recap-columns .polaroid-photo__img img {
+  display: block;
+  aspect-ratio: auto;
+  object-fit: fill;
+}
+
+/* Middle column sits a bit lower, like photos pinned up by hand. */
+.recap-columns__col:nth-child(2) {
+  padding-top: 2.5rem;
+}
+
+.recap-columns__col:nth-child(n + 2) {
+  display: none;
+}
+
+@media (min-width: 30rem) {
+  .recap-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recap-columns__col:nth-child(2) {
+    display: grid;
+  }
+}
+
+@media (min-width: 64rem) {
+  .recap-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+  .recap-columns__col:nth-child(3) {
+    display: grid;
+  }
+}
+
+.recap-teaser__more {
+  margin: 2rem 0 0;
+}
+
+/* ---------- Next trip (end of the recap) ---------- */
+
+.next-trip__inner {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.next-trip__label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  background: var(--flap-bg);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.next-trip__route {
+  display: grid;
+  grid-template-columns: minmax(5rem, 9rem) minmax(5rem, 1fr) minmax(6.5rem, 11rem);
+  align-items: end;
+  gap: 0.5rem;
+  width: min(100%, 44rem);
+}
+
+/* Last year's logo as a little polaroid, already a memory. */
+.next-trip__from {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.5rem 1.6rem;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  transform: rotate(-5deg);
+}
+
+.next-trip__from img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.next-trip__year {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  font-family: var(--hand);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.next-trip__flight {
+  position: relative;
+  align-self: center;
+  display: block;
+  aspect-ratio: 400 / 110;
+}
+
+.next-trip__arc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.next-trip__dash {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-dasharray: 8 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.next-trip__reveal {
+  fill: none;
+  stroke: white; /* mask luminance, not a visible colour: white = show the route */
+  stroke-width: 24;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* The plane faces left in its drawing; mirrored, it flies left to right, from Tokyo to Madrid. */
+.plane--next {
+  right: -6%;
+  top: 10%;
+  width: 34%;
+  min-width: 3rem;
+  transform: scaleX(-1) rotate(-22deg);
+}
+
+.next-trip__to {
+  width: 100%;
+  height: auto;
+  transform: rotate(-3deg);
+}
+
+/* Animation, only with JS and without reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-next-trip]:not(.is-visible) .next-trip__reveal {
+    stroke-dashoffset: 1;
+  }
+
+  .js [data-next-trip]:not(.is-visible) .plane--next {
+    opacity: 0;
+    transform: translate(-180%, 60%) scaleX(-1) rotate(-30deg);
+  }
+
+  .js [data-next-trip]:not(.is-visible) .next-trip__to {
+    opacity: 0;
+    transform: scale(1.35) rotate(-12deg);
+  }
+
+  .next-trip__reveal {
+    transition: stroke-dashoffset 1.4s var(--ease);
+  }
+
+  .plane--next {
+    transition: transform 1.4s var(--ease), opacity 0.4s linear;
+  }
+
+  /* Stamped on once the plane lands. */
+  .next-trip__to {
+    transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.3s, opacity 0.2s linear 1.3s;
+  }
+}
+
+/* ---------- Committee (contact) ---------- */
+
+.crew {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.25rem;
+}
+
+.crew__member {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.crew__member:nth-child(odd) {
+  transform: rotate(-0.6deg);
+}
+
+.crew__member:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.crew__roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.crew__role {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--maroon);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.crew__name {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+/* ---------- Contact form ---------- */
+
+.contact-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 3.5rem;
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.contact-form[hidden] {
+  display: none;
+}
+
+.contact-form__title,
+.contact-mail__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.contact-mail__title {
+  margin-bottom: 1rem;
+}
+
+.contact-mail .facts {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.field__optional {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--maroon-soft);
+}
+
+.field__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+}
+
+.field__input--area {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* Same dashed "perforation" focus line as the buttons. */
+.field__input:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--maroon);
+  border-width: 3px;
+}
+
+.field__error {
+  margin: 0;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.field__error::before {
+  content: "✕ ";
+}
+
+/* Spam trap for bots: off screen, out of the tab order and hidden from screen readers. */
+.field--trap {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form__privacy {
+  margin: 0;
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
+.contact-form .btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  transform: none;
+}
+
+.contact-form__status {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--cream-2);
+  font-weight: 600;
+}
+
+.contact-form__status[data-state="success"] {
+  margin-top: 0;
+  padding: 1.5rem;
+  background: var(--gold);
+  box-shadow: 6px 6px 0 var(--flap-bg);
+  font-size: 1.125rem;
+}
+
+.contact-form__status[data-state="error"] {
+  border-color: var(--maroon);
+  border-style: dashed;
+}
+
+.contact-form__status:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+

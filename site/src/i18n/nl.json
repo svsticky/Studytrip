@@ -58,11 +58,11 @@
       "beach": {
         "label": "Strand"
       },
-      "skyline": {
-        "label": "Historisch Madrid"
+      "cibeles": {
+        "label": "Plaza de Cibeles"
       },
-      "mercado": {
-        "label": "Mercado Central"
+      "retiro": {
+        "label": "Retiropark"
       }
     },
     "hand": "Zet 'm in je agenda!",
@@ -167,7 +167,6 @@
     "closedText": "Zodra je je kunt aanmelden, staat hier de knop naar het formulier.",
     "opens": "Aanmelding opent",
     "deadline": "Deadline",
-    "openTitle": "De aanmelding is open",
     "button": "Naar het aanmeldformulier",
     "stepsTitle": "Zo werkt het",
     "steps": {
@@ -175,32 +174,16 @@
       "form": "Vul het aanmeldformulier in.",
       "next": "Daarna hoor je van ons wat de volgende stap is."
     },
-    "privacy": "Het formulier staat op een externe website. Lees daar hoe je gegevens worden gebruikt.",
-    "faqHint": "Nog vragen? Kijk bij de veelgestelde vragen."
+    "privacy": "Het aanmeldformulier staat op Google Forms. Je gegevens gaan dus via Google naar de studiereiscommissie.",
+    "faqHint": "Nog vragen? Kijk bij de veelgestelde vragen.",
+    "formTitle": "Het aanmeldformulier",
+    "formText": "Je meldt je aan via een Google Form. Vul het in en verstuur het; daarna nemen wij contact met je op.",
+    "datesTitle": "Belangrijke data"
   },
   "faq": {
     "title": "Veelgestelde vragen",
-    "eyebrow": "FAQ & praktische info",
+    "eyebrow": "FAQ",
     "intro": "Staat je vraag er niet tussen? Neem dan contact met ons op.",
-    "practicalTitle": "Praktisch",
-    "practical": {
-      "time": {
-        "title": "Tijdzone",
-        "text": "Spanje zit in dezelfde tijdzone als Nederland."
-      },
-      "money": {
-        "title": "Geld",
-        "text": "In Spanje betaal je met de euro."
-      },
-      "language": {
-        "title": "Taal",
-        "text": "Je hoort vooral Spaans. In València spreken mensen ook Valenciaans."
-      },
-      "power": {
-        "title": "Stopcontacten",
-        "text": "Dezelfde stekkers als in Nederland, dus je hebt geen verloopstekker nodig."
-      }
-    },
     "questionsTitle": "Vragen",
     "empty": "Er staan nog geen vragen. Neem contact op als je iets wilt weten.",
     "items": {
@@ -236,19 +219,55 @@
     "eyebrow": "Vragen?",
     "intro": "Heb je een vraag over de reis? Stuur de studiereiscommissie een bericht.",
     "email": "E-mail",
-    "instagram": "Instagram"
+    "crewTitle": "De commissie",
+    "crewHand": "jouw crew voor deze reis",
+    "crewIntro": "Deze mensen organiseren de reis. Mail de commissie, dan komt je vraag bij de juiste persoon.",
+    "crewLabel": "Leden van de studiereiscommissie",
+    "roles": {
+      "chairman": "Voorzitter",
+      "acquisition": "Acquisitie",
+      "partnerships": "Partnerships",
+      "accommodation": "Verblijf",
+      "transport": "Vervoer",
+      "culture": "Cultuur",
+      "internalAffairs": "Interne zaken",
+      "treasurerInterim": "Penningmeester (tijdelijk)"
+    },
+    "form": {
+      "title": "Stuur een bericht",
+      "name": "Naam",
+      "optional": "(optioneel)",
+      "email": "E-mailadres",
+      "message": "Je vraag of bericht",
+      "submit": "Verstuur bericht",
+      "subject": "Bericht via de studiereissite",
+      "trap": "Laat dit veld leeg",
+      "privacy": "We gebruiken je naam en e-mailadres alleen om je vraag te beantwoorden. Je bericht gaat via Formspree naar de mailbox van de studiereiscommissie.",
+      "sending": "Bezig met versturen…",
+      "success": "Bedankt! Je bericht is verstuurd. We mailen je zo snel mogelijk terug.",
+      "error": "Versturen lukte niet. Probeer het later opnieuw, of mail ons direct op {email}.",
+      "network": "Er is geen verbinding. Controleer je internet en probeer het opnieuw, of mail ons op {email}.",
+      "fieldsError": "Controleer de gemarkeerde velden.",
+      "errors": {
+        "email": "Vul een geldig e-mailadres in.",
+        "message": "Schrijf een bericht.",
+        "name": "Controleer je naam."
+      },
+      "mailTitle": "Liever direct mailen?"
+    }
   },
   "footer": {
     "organiser": "Georganiseerd door de studiereiscommissie van Stichting Sticky.",
     "contact": "Contact",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "recap": "Terugblik Tokyo 2026"
   },
   "root": {
     "choose": "Kies je taal"
   },
   "ticket": {
     "title": "Jouw ticket",
-    "intro": "Tien dagen, twee steden. Lees eerst wat de reis kost en wat er inbegrepen is, en meld je dan aan.",
+    "intro": "Tien dagen, twee steden, één prijs. Hieronder zie je wat erin zit en wat je zelf betaalt.",
     "label": "Boardingpass voor de studiereis",
     "class": "Studieklasse",
     "passenger": "Passagier",
@@ -258,7 +277,8 @@
     "seat": "Stoel",
     "seatValue": "Raam, natuurlijk",
     "boarding": "Instappen",
-    "costs": "Bekijk de kosten"
+    "costs": "Alle details over de kosten",
+    "priceNote": "Kan nog lager uitvallen met extra sponsoring."
   },
   "sponsors": {
     "title": "Onze sponsoren",
@@ -297,6 +317,66 @@
     },
     "valencia-tegels": {
       "alt": "Gele en blauwe sierlijke tegels bij de Mercado Central in València"
+    },
+    "madrid-granvia": {
+      "alt": "Uitzicht over de Gran Vía in Madrid bij zonsondergang, met de koepel van het Metropolis-gebouw"
+    },
+    "madrid-zonsondergang": {
+      "alt": "De verlichte koepel van het Metropolis-gebouw in Madrid onder een roze avondlucht"
+    },
+    "madrid-cibeles": {
+      "alt": "Het Palacio de Cibeles in Madrid in laag avondlicht"
+    },
+    "madrid-retiro": {
+      "alt": "Het monument voor Alfonso XII aan de vijver van het Retiropark in Madrid, met roeibootjes"
+    },
+    "valencia-centrum": {
+      "alt": "Een brede straat met statige gebouwen en plantenbakken in het centrum van València"
+    },
+    "valencia-zonsondergang": {
+      "alt": "Zonsondergang bij de Ciutat de les Arts i les Ciències in València, weerspiegeld in het water"
+    },
+    "valencia-ayuntamiento": {
+      "alt": "Het stadhuis van València met fonteinen op het Plaça de l’Ajuntament"
+    },
+    "valencia-malvarrosa": {
+      "alt": "Een pad tussen rijen palmbomen bij het strand van Malvarrosa in València"
+    },
+    "madrid-bernabeu": {
+      "alt": "Een volle tribune in het Santiago Bernabéu-stadion van Real Madrid tijdens een avondwedstrijd"
+    },
+    "madrid-tapasbar": {
+      "alt": "Een sfeervolle bar in Madrid met hoge krukken, glazen en flessen aan het plafond"
+    },
+    "valencia-mestalla": {
+      "alt": "Het Mestalla-stadion van Valencia CF met oranje stoeltjes en vlaggen op het dak"
+    },
+    "valencia-paella": {
+      "alt": "Een grote pan paella met garnalen en mosselen"
+    },
+    "madrid-uitgaan": {
+      "alt": "Confetti en lichtshow boven een dansend publiek in een club"
+    },
+    "valencia-neon": {
+      "alt": "Rode neontekst “Valencia mi amor” op een rode muur"
+    },
+    "valencia-dj": {
+      "alt": "Een dj draait muziek voor een groep jongeren op het gras in een park in València"
+    },
+    "madrid-plazamayor": {
+      "alt": "De Plaza Mayor in Madrid met het ruiterstandbeeld, weerspiegeld in een plas"
+    },
+    "valencia-palau": {
+      "alt": "Het witte Palau de les Arts in València achter bloeiende planten, onder een blauwe lucht"
+    },
+    "madrid-club": {
+      "alt": "Confetti en blauwe lichtbundels boven een vol dansend publiek in een club in Madrid"
+    },
+    "valencia-umbracle": {
+      "alt": "Palmen onder de verlichte bogen van L’Umbracle in València tijdens een avondfeest"
+    },
+    "valencia-marina": {
+      "alt": "Een druk strandfeest tussen palmbomen bij Marina Beach Club in València"
     }
   },
   "gallery": {
@@ -348,6 +428,75 @@
       "return": {
         "title": "Terug naar Nederland"
       }
+    }
+  },
+  "recap": {
+    "title": "Tokyo 2026",
+    "pageTitle": "Terugblik Tokyo 2026",
+    "eyebrow": "Terugblik",
+    "hand": "vorig jaar",
+    "teaser": "Vorig jaar reisden we ruim 9.000 kilometer naar het oosten, naar Tokyo. Een paar kiekjes:",
+    "intro": "Van 11 tot 22 april 2026 waren we in Tokyo, voor een mix van technologie, universiteiten en Japanse cultuur. Een paar kiekjes van onderweg.",
+    "more": "Bekijk alle foto's van Tokyo",
+    "label": "Foto's van de studiereis naar Tokyo in 2026",
+    "logoAlt": "Studiereis 2026 — Tokyo, Japan",
+    "nextLink": "Naar de reis van 2027",
+    "photos": {
+      "group": {
+        "alt": "De hele groep met de Sticky-vlag"
+      },
+      "tower": {
+        "alt": "Tokyo Tower verlicht in het donker"
+      },
+      "sushi": {
+        "alt": "Groepsselfie in een sushirestaurant"
+      },
+      "asakusa": {
+        "alt": "Wandelen door een straat in Asakusa"
+      },
+      "neon": {
+        "alt": "Drukke straat vol neonborden"
+      },
+      "utokyo": {
+        "alt": "Campus van de Universiteit van Tokyo"
+      },
+      "sake": {
+        "alt": "Muur van versierde sakevaten"
+      },
+      "crossing": {
+        "alt": "Drukke voetgangersoversteek van bovenaf gezien"
+      },
+      "nightOut": {
+        "alt": "De groep 's avonds in een bar"
+      },
+      "pagoda": {
+        "alt": "Rode pagode met vijf verdiepingen tussen de bomen"
+      },
+      "disneyGroup": {
+        "alt": "Groepsfoto in Tokyo DisneySea"
+      },
+      "alley": {
+        "alt": "Smal steegje met lampionnen in de avond"
+      },
+      "torii": {
+        "alt": "Selfie voor een torii-poort"
+      },
+      "sunset": {
+        "alt": "Straat in Tokyo bij zonsondergang"
+      },
+      "disney": {
+        "alt": "Rotswand met een waterval in Tokyo DisneySea"
+      },
+      "park": {
+        "alt": "De groep wandelt door een park"
+      },
+      "street": {
+        "alt": "Straat met een trein die over een brug rijdt"
+      }
+    },
+    "next": {
+      "label": "Volgende vlucht",
+      "title": "Volgende reis: Madrid & València 2027"
     }
   }
 }
