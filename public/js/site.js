@@ -94,7 +94,7 @@ function initSnow() {
 
 /* ---------- Easter egg ---------- */
 
-// Typing "sticky" anywhere on a page (not in a form field) spins a GIF in over
+// Typing "furkan" anywhere on a page (not in a form field) spins a GIF in over
 // the page. The GIF is 2 MB, so it only loads once the word is typed. It closes
 // on a click, Escape or after a few seconds.
 function initEasterEgg() {
