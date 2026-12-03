@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studiereis 2027</title>
+  <noscript><meta http-equiv="refresh" content="0; url=/nl/" /></noscript>
+  <script>(function () {
+  var langs = ["nl","en"];
+  var lang = "nl";
+  try {
+    var saved = localStorage.getItem("lang");
+    if (langs.indexOf(saved) !== -1) lang = saved;
+  } catch (err) {
+    console.warn("Could not read the saved language, using the default.", err);
+  }
+  location.replace("/" + lang + "/");
+})();</script>
+</head>
+<body>
+  <p>Kies je taal / <span lang="en">Choose your language</span></p>
+  <ul><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul>
+</body>
+</html>
