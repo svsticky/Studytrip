@@ -10,6 +10,7 @@ import { pages } from "./src/pages/index.js";
 import { Layout } from "./src/components/layout.js";
 import { tokensCss } from "./src/tokens.js";
 import { rootPage } from "./src/root.js";
+import { furkanPage } from "./src/furkan.js";
 import { albums, photoSource } from "./src/recap.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,12 +34,15 @@ export function build(outDir = join(here, "dist")) {
     }
   }
   write("index.html", rootPage(config, dicts));
+  write("furkan/index.html", furkanPage(config));
 
   // Static files: our CSS/JS, the shared countdown logic, brand assets from the existing site.
   cpSync(join(here, "public"), join(outDir, "static"), { recursive: true });
   cpSync(join(here, "src/lib/countdown.js"), join(outDir, "static/js/countdown.js"));
   cpSync(join(here, "src/lib/timeline.js"), join(outDir, "static/js/timeline.js"));
   cpSync(join(here, "src/lib/contact-form.js"), join(outDir, "static/js/contact-form.js"));
+  cpSync(join(here, "src/lib/snow.js"), join(outDir, "static/js/snow.js"));
+  cpSync(join(here, "src/lib/easter-egg.js"), join(outDir, "static/js/easter-egg.js"));
   for (const file of ["logo-emblem.png", "sticky-head-gold.svg"]) {
     cpSync(join(here, "assets/brand", file), join(outDir, "static/brand", file));
   }
