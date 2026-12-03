@@ -167,6 +167,10 @@
         "q": "Wanneer is de reis?",
         "a": "Van {range}. We beginnen in Madrid en reizen daarna door naar València."
       },
+      "train": {
+        "q": "Hoe reizen we van Madrid naar València?",
+        "a": "Met de trein. De treinreis duurt ongeveer 2 uur en zit bij de prijs inbegrepen."
+      },
       "who": {
         "q": "Wie organiseert de reis?",
         "a": "De studiereiscommissie van Stichting Sticky."
@@ -181,11 +185,11 @@
       },
       "documents": {
         "q": "Welke reisdocumenten heb ik nodig?",
-        "a": "Informatie over reisdocumenten volgt."
+        "a": "Een geldig identiteitsbewijs waarmee je binnen Europa mag reizen, dus een paspoort of identiteitskaart. Een rijbewijs telt niet. Controleer of je document nog geldig is tot na de terugreis."
       },
       "luggage": {
         "q": "Hoeveel bagage mag ik meenemen?",
-        "a": "Informatie over bagage volgt zodra de vluchten vaststaan."
+        "a": "We vliegen rechtstreeks met KLM, in economy. Je mag 1 stuk handbagage meenemen van maximaal 55 x 35 x 25 cm (inclusief handgrepen en wieltjes) en 1 accessoire, zoals een kleine handtas of laptoptas, van maximaal 40 x 30 x 15 cm. Samen mogen ze maximaal 12 kg wegen. Ruimbagage zit er niet standaard bij: volgens het beleid van KLM kun je die pas na de boeking aanvragen."
       }
     },
     "contactLink": "Naar contact"

@@ -167,6 +167,10 @@
         "q": "When is the trip?",
         "a": "From {range}. We start in Madrid and then travel on to València."
       },
+      "train": {
+        "q": "How do we get from Madrid to València?",
+        "a": "By train. The journey takes about 2 hours and is included in the price."
+      },
       "who": {
         "q": "Who organises the trip?",
         "a": "The study trip committee of Stichting Sticky."
@@ -181,11 +185,11 @@
       },
       "documents": {
         "q": "Which travel documents do I need?",
-        "a": "Information about travel documents will follow."
+        "a": "A valid ID that lets you travel within Europe, so a passport or national ID card. A driving licence does not count. Check that your document is still valid until after the return trip."
       },
       "luggage": {
         "q": "How much luggage can I bring?",
-        "a": "Luggage information will follow once the flights are booked."
+        "a": "We fly direct with KLM, in economy. You may bring 1 piece of hand luggage of up to 55 x 35 x 25 cm (including handles and wheels) and 1 accessory, such as a small handbag or laptop bag, of up to 40 x 30 x 15 cm. Together they may weigh up to 12 kg. Checked luggage is not included as standard: under KLM's policy it can only be requested after booking."
       }
     },
     "contactLink": "Go to contact"

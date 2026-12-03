@@ -4,7 +4,7 @@ import { formatDateRange, formatMoney } from "../lib/format.js";
 import { Section } from "./section.js";
 import { Tape } from "./deco.js";
 
-const QUESTIONS = ["when", "who", "cost", "signup", "documents", "luggage"];
+const QUESTIONS = ["when", "train", "who", "cost", "signup", "documents", "luggage"];
 
 export function FaqList(ctx, ids) {
   if (ids.length === 0) return html`<p class="empty">${ctx.t("faq.empty")}</p>`;
