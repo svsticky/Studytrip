@@ -6,8 +6,6 @@ pages per language: `/nl/…` and `/en/…`.
 
 ## Commands
 
-Run from this `site/` folder (Node 20+):
-
 ```bash
 npm run build   # builds into site/dist
 npm test        # unit tests + build check (node --test)
@@ -48,9 +46,6 @@ Anything that is `null` in `src/config.js` shows up on the site as a dashed
 
 Texts that still say "volgt / to follow" are in the translation files.
 
-## Switching the live site over
+## Deployment
 
-Not done yet on purpose: the current site (repo root) stays live. To switch,
-the Dockerfile needs a Node build stage that runs `node site/build.mjs` and
-copies `site/dist` into nginx, and nginx should keep serving the existing
-`/index.html` fallback or point `/` to `site/dist/index.html`.
+This repo has continuous deployments to the server using aas. Github builds the image: initially, a node container builds the website, then the dist folder is copied to a nginx container. The server pull this image, and runs it.
