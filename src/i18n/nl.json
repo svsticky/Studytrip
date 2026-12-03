@@ -167,6 +167,14 @@
         "q": "Wanneer is de reis?",
         "a": "Van {range}. We beginnen in Madrid en reizen daarna door naar València."
       },
+      "departure": {
+        "q": "Hoe laat vertrekken we?",
+        "a": "De vertrektijden volgen nog."
+      },
+      "train": {
+        "q": "Hoe reizen we van Madrid naar València?",
+        "a": "Met de trein. De treinreis duurt ongeveer 2 uur en zit bij de prijs inbegrepen."
+      },
       "who": {
         "q": "Wie organiseert de reis?",
         "a": "De studiereiscommissie van Stichting Sticky."
@@ -175,17 +183,29 @@
         "q": "Wat kost de reis?",
         "a": "{price}, en dat kan nog lager worden met extra sponsoring. Op het ticket bovenaan deze pagina zie je wat erin zit en wat je zelf betaalt."
       },
+      "payment": {
+        "q": "Wanneer moet ik betalen?",
+        "a": "De betalingsdeadlines volgen nog."
+      },
       "signup": {
         "q": "Hoe meld ik me aan?",
         "a": "Via het aanmeldformulier. Op de aanmeldpagina staat de link en zie je hoe het verder gaat."
       },
+      "lottery": {
+        "q": "Wat gebeurt er als er meer aanmeldingen zijn dan plekken?",
+        "a": "Dan loten we, op een eerlijke basis. Het is een gewogen loting: hoe minder studiejaren je nog over hebt, hoe groter je kans. Ook tellen mee in hoeveel commissies je actief bent, hoeveel externe activiteiten je hebt bijgewoond, hoeveel jaar je actief bent bij Sticky, en je cv en motivatiebrief."
+      },
+      "cancel": {
+        "q": "Wat als ik na het tekenen van het contract toch niet mee kan?",
+        "a": "Dan zoek je zelf iemand die je plek overneemt."
+      },
       "documents": {
         "q": "Welke reisdocumenten heb ik nodig?",
-        "a": "Informatie over reisdocumenten volgt."
+        "a": "Een geldig identiteitsbewijs waarmee je binnen Europa mag reizen, dus een paspoort of identiteitskaart. Een rijbewijs telt niet. Controleer of je document nog geldig is tot na de terugreis."
       },
       "luggage": {
         "q": "Hoeveel bagage mag ik meenemen?",
-        "a": "Informatie over bagage volgt zodra de vluchten vaststaan."
+        "a": "We vliegen rechtstreeks met KLM, in economy. Je mag 1 stuk handbagage meenemen van maximaal 55 x 35 x 25 cm (inclusief handgrepen en wieltjes) en 1 accessoire, zoals een kleine handtas of laptoptas, van maximaal 40 x 30 x 15 cm. Samen mogen ze maximaal 12 kg wegen. Ruimbagage zit er niet standaard bij, maar je kunt het na de boeking extra bijboeken. Je kunt een koffer ook met anderen delen. De bedragen volgen nog."
       }
     },
     "contactLink": "Naar contact"
