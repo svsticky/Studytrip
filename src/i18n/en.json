@@ -364,6 +364,12 @@
     "host": "by {company}",
     "hostTbd": "company to follow",
     "events": {
+      "inschrijfdeadline": {
+        "title": "Sign-up deadline"
+      },
+      "tekendeadline": {
+        "title": "Deadline to sign your contract (online)"
+      },
       "hypeborrel": {
         "title": "Hype drinks"
       },

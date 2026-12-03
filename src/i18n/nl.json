@@ -364,6 +364,12 @@
     "host": "van {company}",
     "hostTbd": "bedrijf volgt",
     "events": {
+      "inschrijfdeadline": {
+        "title": "Inschrijfdeadline"
+      },
+      "tekendeadline": {
+        "title": "Deadline contract tekenen (online)"
+      },
       "hypeborrel": {
         "title": "Hypeborrel"
       },
