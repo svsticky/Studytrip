@@ -53,3 +53,31 @@ jobs:
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ steps.version.outputs.tag }}
             ${{ steps.image.outputs.name }}:${{ steps.version.outputs.tag }}-${{ github.sha }}
+
+  deploy-staging:
+    if: github.ref == 'refs/heads/master'
+    name: Notify server of new artifact
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Trigger deploy on server # Triggers a webhook on our server, handled by Aas (svsticky/aas)
+        uses: distributhor/workflow-webhook@v3
+        env:
+          webhook_url: ${{ vars.AAS_URL }}
+          webhook_secret: ${{ secrets.AAS_PRE_SHARED_KEY }}
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    name: Notify server of new artifact
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Trigger deploy on server # Triggers a webhook on our server, handled by Aas (svsticky/aas)
+        uses: distributhor/workflow-webhook@v3
+        env:
+          webhook_url: ${{ vars.AAS_URL }}
+          webhook_secret: ${{ secrets.AAS_PRE_SHARED_KEY }}
