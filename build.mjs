@@ -10,6 +10,7 @@ import { pages } from "./src/pages/index.js";
 import { Layout } from "./src/components/layout.js";
 import { tokensCss } from "./src/tokens.js";
 import { rootPage } from "./src/root.js";
+import { furkanPage } from "./src/furkan.js";
 import { albums, photoSource } from "./src/recap.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,6 +34,7 @@ export function build(outDir = join(here, "dist")) {
     }
   }
   write("index.html", rootPage(config, dicts));
+  write("furkan/index.html", furkanPage(config));
 
   // Static files: our CSS/JS, the shared countdown logic, brand assets from the existing site.
   cpSync(join(here, "public"), join(outDir, "static"), { recursive: true });
