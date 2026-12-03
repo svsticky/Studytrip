@@ -18,7 +18,8 @@ export const config = {
   // Sign-up happens in a Google Form. While url is null the sign-up page
   // shows "not open yet" instead of a button. placeholder: true means url is
   // not the real form yet; the build warns until it is replaced.
-  signup: { url: "https://docs.google.com/forms/d/e/1FAIpQLScCf8UZb2bOUNQxlPT34FccCfkujtVTX8h3chTVZWAq96CQCA/viewform", placeholder: true, opens: null, deadline: null },
+  // deadlineTime: "HH:MM" shown after the deadline date, or null.
+  signup: { url: "https://docs.google.com/forms/d/e/1FAIpQLScCf8UZb2bOUNQxlPT34FccCfkujtVTX8h3chTVZWAq96CQCA/viewform", placeholder: true, opens: null, deadline: "2026-12-16", deadlineTime: "12:00" },
 
   // Shown on the boarding pass on home. Amounts in euros (numbers).
   costs: {
@@ -110,7 +111,9 @@ export const config = {
   // it comes just before. Order doesn't matter: see src/lib/timeline.js.
   timeline: [
     { id: "hypeborrel", type: "borrel", date: "2026-12-03", time: "17:15–19:30" },
-    { id: "deelnemersborrel1", type: "borrel", date: "2026-12-15", time: null },
+    { id: "inschrijfdeadline", type: "deadline", date: "2026-12-16", time: "12:00" },
+    { id: "tekendeadline", type: "deadline", date: "2026-12-18", time: null },
+    { id: "deelnemersborrel1", type: "borrel", date: "2027-01-05", time: null },
     { id: "lunch1", type: "lunch", date: "2027-02-25", time: "11:00–12:30", company: "ChipSoft" },
     { id: "lunch2", type: "lunch", date: null, time: null, company: "iTrainee", before: "deelnemersborrel2" },
     { id: "deelnemersborrel2", type: "borrel", date: "2027-03-10", time: null },
