@@ -3,6 +3,7 @@ import { remaining, digits, changedPositions, spokenDuration, UNITS } from "./co
 import { timelineState, todayIn } from "./timeline.js";
 import { readFormspreeResponse } from "./contact-form.js";
 import { isSnowSeason } from "./snow.js";
+import { SECRET, advance } from "./easter-egg.js";
 
 const data = JSON.parse(document.getElementById("site-data").textContent);
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -16,6 +17,7 @@ document.querySelectorAll("[data-timeline]").forEach(initTimeline);
 document.querySelectorAll("[data-next-trip]").forEach(initNextTrip);
 document.querySelectorAll("[data-contact-form]").forEach(initContactForm);
 initSnow();
+initEasterEgg();
 
 /* ---------- Snow ---------- */
 
@@ -88,6 +90,43 @@ function initSnow() {
   motionQuery.addEventListener("change", update);
   resize();
   update();
+}
+
+/* ---------- Easter egg ---------- */
+
+// Typing "sticky" anywhere on a page (not in a form field) spins a GIF in over
+// the page. The GIF is 2 MB, so it only loads once the word is typed. It closes
+// on a click, Escape or after a few seconds.
+function initEasterEgg() {
+  let progress = 0;
+  let overlay = null;
+  document.addEventListener("keydown", (event) => {
+    if (overlay) {
+      if (event.key === "Escape") close();
+      return;
+    }
+    if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    progress = advance(progress, event.key);
+    if (progress === SECRET.length) {
+      progress = 0;
+      open();
+    }
+  });
+
+  function open() {
+    overlay = document.createElement("div");
+    overlay.className = "easter-egg";
+    overlay.innerHTML = '<img class="easter-egg__img" src="/static/img/easter-egg.gif" alt="" width="296" height="642" />';
+    overlay.addEventListener("click", close);
+    document.body.append(overlay);
+    overlay.timer = setTimeout(close, 4000);
+  }
+
+  function close() {
+    clearTimeout(overlay.timer);
+    overlay.remove();
+    overlay = null;
+  }
 }
 
 /* ---------- Timeline ---------- */

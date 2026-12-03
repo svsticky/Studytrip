@@ -40,6 +40,7 @@ export function build(outDir = join(here, "dist")) {
   cpSync(join(here, "src/lib/timeline.js"), join(outDir, "static/js/timeline.js"));
   cpSync(join(here, "src/lib/contact-form.js"), join(outDir, "static/js/contact-form.js"));
   cpSync(join(here, "src/lib/snow.js"), join(outDir, "static/js/snow.js"));
+  cpSync(join(here, "src/lib/easter-egg.js"), join(outDir, "static/js/easter-egg.js"));
   for (const file of ["logo-emblem.png", "sticky-head-gold.svg"]) {
     cpSync(join(here, "assets/brand", file), join(outDir, "static/brand", file));
   }
