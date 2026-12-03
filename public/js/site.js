@@ -2,6 +2,7 @@
 import { remaining, digits, changedPositions, spokenDuration, UNITS } from "./countdown.js";
 import { timelineState, todayIn } from "./timeline.js";
 import { readFormspreeResponse } from "./contact-form.js";
+import { isSnowSeason } from "./snow.js";
 
 const data = JSON.parse(document.getElementById("site-data").textContent);
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -14,6 +15,80 @@ document.querySelectorAll("[data-carousel]").forEach(initCarousel);
 document.querySelectorAll("[data-timeline]").forEach(initTimeline);
 document.querySelectorAll("[data-next-trip]").forEach(initNextTrip);
 document.querySelectorAll("[data-contact-form]").forEach(initContactForm);
+initSnow();
+
+/* ---------- Snow ---------- */
+
+// Snow falls over every page from 24 December to 2 January (Amsterdam time).
+// ?sneeuw in the URL shows it on any other day, to check how it looks.
+// Purely decorative: no snow for people who asked for reduced motion, and the
+// canvas never catches clicks or reaches screen readers.
+function initSnow() {
+  const forced = new URLSearchParams(location.search).has("sneeuw");
+  if (!forced && !isSnowSeason(todayIn("Europe/Amsterdam"))) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "snow";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.append(canvas);
+  const g = canvas.getContext("2d");
+  let flakes = [];
+  let frame = null;
+
+  const flake = (y) => ({
+    x: Math.random() * innerWidth,
+    y,
+    r: 1 + Math.random() * 2.5,
+    speed: 0.4 + Math.random() * 1.1,
+    drift: Math.random() * Math.PI * 2,
+  });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // About one flake per 9000 px², at most 160, so phones stay smooth.
+    const count = Math.min(160, Math.round((innerWidth * innerHeight) / 9000));
+    flakes = Array.from({ length: count }, () => flake(Math.random() * innerHeight));
+  }
+
+  function draw() {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    g.fillStyle = "rgba(255, 255, 255, 0.85)";
+    // A faint maroon edge keeps the flakes visible on the cream sections too.
+    g.strokeStyle = "rgba(42, 11, 16, 0.3)";
+    g.lineWidth = 0.75;
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.drift += 0.01;
+      f.x += Math.sin(f.drift) * 0.4;
+      if (f.y > innerHeight + 5) Object.assign(f, flake(-5));
+      g.beginPath();
+      g.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    if (frame === null) frame = requestAnimationFrame(draw);
+    canvas.hidden = false;
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    canvas.hidden = true;
+  }
+
+  const update = () => (reducedMotion() ? stop() : start());
+  addEventListener("resize", resize);
+  motionQuery.addEventListener("change", update);
+  resize();
+  update();
+}
 
 /* ---------- Timeline ---------- */
 
