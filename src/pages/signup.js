@@ -12,7 +12,7 @@ import { Tape } from "../components/deco.js";
 export function SignupStatus(ctx, signup) {
   const date = (d) => formatDate(d, ctx.locale);
   const facts = html`<dl class="facts">
-    <div><dt>${ctx.t("signup.opens")}</dt><dd>${orTbd(ctx, signup.opens, date, "date")}</dd></div>
+    <div><dt>${ctx.t("signup.opens")}</dt><dd>${orTbd(ctx, signup.opens, date, "date")}${signup.opens && signup.opensTime ? `, ${signup.opensTime}` : ""}</dd></div>
     <div><dt>${ctx.t("signup.deadline")}</dt><dd>${orTbd(ctx, signup.deadline, date, "date")}${signup.deadline && signup.deadlineTime ? `, ${signup.deadlineTime}` : ""}</dd></div>
   </dl>`;
   if (!signup.url) {
