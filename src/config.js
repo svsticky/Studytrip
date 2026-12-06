@@ -105,8 +105,8 @@ export const config = {
     { id: "hanoi", year: 2024, code: "HAN", photo: "streetFoodSelfie" },
   ],
 
-  // Slides of the hype drinks (section on home). driveId: the id in the public
-  // Google Drive link; cover: image in public/img/. null hides the section.
+  // Slides of the hype drinks (own page). driveId: the id in the public
+  // Google Drive link; cover: image in public/img/.
   presentation: { driveId: "1QDbhK3hIH5d3G3vwitajBTy7yXnn9M4Z", cover: "presentation-cover.webp" },
 
   // Timeline on home. Texts live in timeline.events.<id> per language.

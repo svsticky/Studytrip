@@ -20,6 +20,7 @@
     "programme": "Programme",
     "timeline": "Timeline",
     "faq": "FAQ",
+    "presentation": "Presentation",
     "recap": "Previous trips",
     "signup": "Sign up",
     "contact": "Contact"
@@ -375,6 +376,7 @@
     }
   },
   "presentation": {
+    "eyebrow": "The presentation",
     "title": "Missed the hype drinks?",
     "intro": "Or just want another look? These are the slides from 3 December, with where we're staying, how we get there and what there is to do in both cities.",
     "open": "View the slides here",

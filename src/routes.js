@@ -9,6 +9,11 @@ export const SLUGS = {
   en: { home: "", signup: "sign-up", contact: "contact", recap: "previous-trips" },
 };
 
+// Slides of the hype drinks.
+PAGES.push("presentation");
+SLUGS.nl.presentation = "presentatie";
+SLUGS.en.presentation = "presentation";
+
 export function pathFor(lang, page, hash) {
   const slug = SLUGS[lang]?.[page];
   if (slug === undefined) throw new Error(`No route for page "${page}" in "${lang}"`);

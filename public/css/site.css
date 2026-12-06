@@ -517,6 +517,18 @@ main:focus {
   }
 }
 
+/* Small laptops: tighter spacing keeps the seven menu items on one line. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .site-nav__list {
+    column-gap: 0.9rem;
+  }
+
+  .site-header__tools {
+    margin-left: 0;
+    padding-left: 0.75rem;
+  }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -1630,10 +1642,6 @@ body::before {
 
 /* ---------- Presentation ---------- */
 
-.presentation {
-  max-width: 56rem;
-}
-
 .presentation__card {
   padding: 0.625rem;
 }
@@ -1667,10 +1675,11 @@ body::before {
 
 .presentation__more {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem 2rem;
+  gap: 1.25rem;
   margin-top: 2rem;
+  text-align: center;
 }
 
 .presentation__privacy {

@@ -20,6 +20,7 @@
     "programme": "Programma",
     "timeline": "Tijdlijn",
     "faq": "FAQ",
+    "presentation": "Presentatie",
     "recap": "Voorgaande jaren",
     "signup": "Aanmelden",
     "contact": "Contact"
@@ -375,6 +376,7 @@
     }
   },
   "presentation": {
+    "eyebrow": "De presentatie",
     "title": "Hypeborrel gemist?",
     "intro": "Of wil je alles nog eens zien? Dit zijn de slides van 3 december (in het Engels), met waar we slapen, hoe we reizen en wat er in beide steden te doen is.",
     "open": "Bekijk de slides hier",
