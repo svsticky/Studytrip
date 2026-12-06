@@ -101,11 +101,11 @@
     "cities": {
       "madrid": {
         "title": "Madrid",
-        "text": "Tekst over Madrid volgt."
+        "text": "Roeien in het Retiropark, het koninklijk paleis bekijken, het stadion van Real Madrid bezoeken en tapas eten tot laat in Malasaña en La Latina. We slapen in LATROUPE Prado Hostel, in privékamers met eigen badkamer. De metro en het Retiropark zijn vlakbij."
       },
       "valencia": {
         "title": "València",
-        "text": "Tekst over València volgt."
+        "text": "Het strand, echte paella en de futuristische Ciudad de las Artes y las Ciencias. Fiets of wandel door het Turiapark, een oude rivierbedding van 9 kilometer, en verdwaal in de straatjes van El Carmen. We slapen in driepersoonskamers in hotel Ilunion Aqua, op loopafstand van het Oceanogràfic."
       }
     },
     "citiesHand": "eerst Madrid, dan València"

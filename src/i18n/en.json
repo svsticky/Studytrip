@@ -101,11 +101,11 @@
     "cities": {
       "madrid": {
         "title": "Madrid",
-        "text": "Text about Madrid to follow."
+        "text": "Row a boat in Retiro Park, see the Royal Palace, visit Real Madrid's stadium and eat tapas until late in Malasaña and La Latina. We're staying at LATROUPE Prado Hostel, in private rooms with their own bathroom. The metro and Retiro Park are close by."
       },
       "valencia": {
         "title": "València",
-        "text": "Text about València to follow."
+        "text": "The beach, real paella and the futuristic City of Arts and Sciences. Walk or cycle through the Turia Gardens, a 9-kilometre park in an old riverbed, and get lost in the streets of El Carmen. We're staying in triple rooms at the Ilunion Aqua hotel, within walking distance of the Oceanogràfic."
       }
     },
     "citiesHand": "Madrid first, then València"
