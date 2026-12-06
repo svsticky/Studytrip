@@ -20,6 +20,7 @@
     "programme": "Programme",
     "timeline": "Timeline",
     "faq": "FAQ",
+    "presentation": "Presentation",
     "recap": "Previous trips",
     "signup": "Sign up",
     "contact": "Contact"
@@ -100,11 +101,11 @@
     "cities": {
       "madrid": {
         "title": "Madrid",
-        "text": "Text about Madrid to follow."
+        "text": "Row a boat in Retiro Park, see the Royal Palace, visit Real Madrid's stadium and eat tapas until late in Malasaña and La Latina. We're staying at LATROUPE Prado Hostel, in private rooms with their own bathroom. The metro and Retiro Park are close by."
       },
       "valencia": {
         "title": "València",
-        "text": "Text about València to follow."
+        "text": "The beach, real paella and the futuristic City of Arts and Sciences. Walk or cycle through the Turia Gardens, a 9-kilometre park in an old riverbed, and get lost in the streets of El Carmen. We're staying in triple rooms at the Ilunion Aqua hotel, within walking distance of the Oceanogràfic."
       }
     },
     "citiesHand": "Madrid first, then València"
@@ -115,7 +116,8 @@
     "items": {
       "flightOut": "Flight Amsterdam – Madrid",
       "dayTrip": "Day trip from Madrid",
-      "visit": "University and/or company visit",
+      "companyVisit": "Company visit",
+      "universityVisit": "Visit to the Universitat Politècnica de València",
       "trainOut": "Train to València",
       "trainIn": "Arrival by train from Madrid",
       "flightBack": "Flight València – Amsterdam"
@@ -144,18 +146,20 @@
     "closedTitle": "Sign-up isn't open yet",
     "closedText": "As soon as you can sign up, you'll find the button to the form right here.",
     "opens": "Sign-up opens",
+    "opened": "Open since",
     "deadline": "Deadline",
     "button": "Go to the sign-up form",
     "stepsTitle": "How it works",
     "steps": {
       "read": "Check what the trip costs and what's included.",
-      "form": "Fill in the sign-up form.",
+      "prepare": "Get your CV and motivation letter ready, each as a PDF or document of up to 10 MB.",
+      "form": "Fill in the sign-up form and upload your CV and motivation letter.",
       "next": "We'll then let you know what happens next."
     },
     "privacy": "The sign-up form is on Google Forms, so your details reach the study trip committee through Google.",
     "faqHint": "Still have questions? Have a look at the FAQ.",
     "formTitle": "The sign-up form",
-    "formText": "You sign up through a Google Form. Fill it in and send it; after that we will get in touch.",
+    "formText": "You sign up through a Google Form, with your CV and motivation letter. You need a Google account to open the form. Once you've sent it, we'll get in touch.",
     "datesTitle": "Key dates"
   },
   "faq": {
@@ -373,6 +377,15 @@
     "valencia-marina": {
       "alt": "A busy beach party among palm trees at Marina Beach Club in València"
     }
+  },
+  "presentation": {
+    "eyebrow": "The presentation",
+    "title": "Missed the hype drinks?",
+    "intro": "Or just want another look? These are the slides from 3 December, with where we're staying, how we get there and what there is to do in both cities.",
+    "drive": "Open in Google Drive",
+    "privacy": "The slides are loaded from Google Drive.",
+    "viewer": "Slides of the hype drinks presentation",
+    "coverAlt": "Slide from the presentation: Madrid & Valencia, Spain, 17–26 April 2027"
   },
   "timeline": {
     "title": "On the way to Madrid",

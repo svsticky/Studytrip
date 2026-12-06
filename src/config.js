@@ -19,7 +19,7 @@ export const config = {
   // shows "not open yet" instead of a button. placeholder: true means url is
   // not the real form yet; the build warns until it is replaced.
   // opensTime / deadlineTime: "HH:MM" shown after the date, or null.
-  signup: { url: "https://docs.google.com/forms/d/e/1FAIpQLScCf8UZb2bOUNQxlPT34FccCfkujtVTX8h3chTVZWAq96CQCA/viewform", placeholder: true, opens: "2026-12-03", opensTime: "20:00", deadline: "2026-12-16", deadlineTime: "12:00" },
+  signup: { url: "https://docs.google.com/forms/d/e/1FAIpQLScCf8UZb2bOUNQxlPT34FccCfkujtVTX8h3chTVZWAq96CQCA/viewform", opens: "2026-12-03", opensTime: "20:00", deadline: "2026-12-16", deadlineTime: "12:00" },
 
   // Shown on the boarding pass on home. Amounts in euros (numbers).
   costs: {
@@ -71,10 +71,10 @@ export const config = {
   programme: [
     { city: "madrid", item: "flightOut", date: "2027-04-17" },
     { city: "madrid", item: "dayTrip", date: null },
-    { city: "madrid", item: "visit", date: null },
+    { city: "madrid", item: "companyVisit", date: null },
     { city: "madrid", item: "trainOut", date: "2027-04-22" },
     { city: "valencia", item: "trainIn", date: "2027-04-22" },
-    { city: "valencia", item: "visit", date: null },
+    { city: "valencia", item: "universityVisit", date: null },
     { city: "valencia", item: "flightBack", date: "2027-04-26" },
   ],
 
@@ -104,6 +104,10 @@ export const config = {
     { id: "istanbul", year: 2025, code: "IST", photo: "insiderGroup" },
     { id: "hanoi", year: 2024, code: "HAN", photo: "streetFoodSelfie" },
   ],
+
+  // Slides of the hype drinks (own page). driveId: the id in the public
+  // Google Drive link; cover: image in public/img/.
+  presentation: { driveId: "1QDbhK3hIH5d3G3vwitajBTy7yXnn9M4Z", cover: "presentation-cover.webp" },
 
   // Timeline on home. Texts live in timeline.events.<id> per language.
   // date: YYYY-MM-DD or null (shown as "date to follow"); company: lunch

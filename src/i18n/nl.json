@@ -20,6 +20,7 @@
     "programme": "Programma",
     "timeline": "Tijdlijn",
     "faq": "FAQ",
+    "presentation": "Presentatie",
     "recap": "Voorgaande jaren",
     "signup": "Aanmelden",
     "contact": "Contact"
@@ -100,11 +101,11 @@
     "cities": {
       "madrid": {
         "title": "Madrid",
-        "text": "Tekst over Madrid volgt."
+        "text": "Roeien in het Retiropark, het koninklijk paleis bekijken, het stadion van Real Madrid bezoeken en tapas eten tot laat in Malasaña en La Latina. We slapen in LATROUPE Prado Hostel, in privékamers met eigen badkamer. De metro en het Retiropark zijn vlakbij."
       },
       "valencia": {
         "title": "València",
-        "text": "Tekst over València volgt."
+        "text": "Het strand, echte paella en de futuristische Ciudad de las Artes y las Ciencias. Fiets of wandel door het Turiapark, een oude rivierbedding van 9 kilometer, en verdwaal in de straatjes van El Carmen. We slapen in driepersoonskamers in hotel Ilunion Aqua, op loopafstand van het Oceanogràfic."
       }
     },
     "citiesHand": "eerst Madrid, dan València"
@@ -115,7 +116,8 @@
     "items": {
       "flightOut": "Vlucht Amsterdam – Madrid",
       "dayTrip": "Dagtrip vanuit Madrid",
-      "visit": "Universiteits- en/of bedrijfsbezoek",
+      "companyVisit": "Bedrijfsbezoek",
+      "universityVisit": "Bezoek aan de Universitat Politècnica de València",
       "trainOut": "Met de trein naar València",
       "trainIn": "Aankomst met de trein uit Madrid",
       "flightBack": "Vlucht València – Amsterdam"
@@ -144,18 +146,20 @@
     "closedTitle": "De aanmelding is nog niet open",
     "closedText": "Zodra je je kunt aanmelden, staat hier de knop naar het formulier.",
     "opens": "Aanmelding opent",
+    "opened": "Open sinds",
     "deadline": "Deadline",
     "button": "Naar het aanmeldformulier",
     "stepsTitle": "Zo werkt het",
     "steps": {
       "read": "Lees wat de reis kost en wat er inbegrepen is.",
-      "form": "Vul het aanmeldformulier in.",
+      "prepare": "Zet je cv en motivatiebrief klaar, elk als pdf of document van maximaal 10 MB.",
+      "form": "Vul het aanmeldformulier in en upload je cv en motivatiebrief.",
       "next": "Daarna hoor je van ons wat de volgende stap is."
     },
     "privacy": "Het aanmeldformulier staat op Google Forms. Je gegevens gaan dus via Google naar de studiereiscommissie.",
     "faqHint": "Nog vragen? Kijk bij de veelgestelde vragen.",
     "formTitle": "Het aanmeldformulier",
-    "formText": "Je meldt je aan via een Google Form. Vul het in en verstuur het; daarna nemen wij contact met je op.",
+    "formText": "Je meldt je aan via een Google Form, met je cv en motivatiebrief. Je hebt een Google-account nodig om het formulier te openen. Na het versturen nemen wij contact met je op.",
     "datesTitle": "Belangrijke data"
   },
   "faq": {
@@ -373,6 +377,15 @@
     "valencia-marina": {
       "alt": "Een druk strandfeest tussen palmbomen bij Marina Beach Club in València"
     }
+  },
+  "presentation": {
+    "eyebrow": "De presentatie",
+    "title": "Hypeborrel gemist?",
+    "intro": "Of wil je alles nog eens zien? Dit zijn de slides van 3 december (in het Engels), met waar we slapen, hoe we reizen en wat er in beide steden te doen is.",
+    "drive": "Open in Google Drive",
+    "privacy": "De slides worden geladen via Google Drive.",
+    "viewer": "Slides van de hypeborrelpresentatie",
+    "coverAlt": "Slide uit de presentatie: Madrid & Valencia, Spanje, 17–26 april 2027"
   },
   "timeline": {
     "title": "Op weg naar Madrid",

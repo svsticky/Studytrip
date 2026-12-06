@@ -12,7 +12,7 @@ import { Tape } from "../components/deco.js";
 export function SignupStatus(ctx, signup) {
   const date = (d) => formatDate(d, ctx.locale);
   const facts = html`<dl class="facts">
-    <div><dt>${ctx.t("signup.opens")}</dt><dd>${orTbd(ctx, signup.opens, date, "date")}${signup.opens && signup.opensTime ? `, ${signup.opensTime}` : ""}</dd></div>
+    <div><dt>${ctx.t(signup.url ? "signup.opened" : "signup.opens")}</dt><dd>${orTbd(ctx, signup.opens, date, "date")}${signup.opens && signup.opensTime ? `, ${signup.opensTime}` : ""}</dd></div>
     <div><dt>${ctx.t("signup.deadline")}</dt><dd>${orTbd(ctx, signup.deadline, date, "date")}${signup.deadline && signup.deadlineTime ? `, ${signup.deadlineTime}` : ""}</dd></div>
   </dl>`;
   if (!signup.url) {
@@ -42,6 +42,7 @@ export function SignupStatus(ctx, signup) {
 export function signup(ctx) {
   const steps = html`<ol class="steps">
     <li><a class="text-link" href="${pathFor(ctx.lang, "home", "ticket")}">${ctx.t("signup.steps.read")}</a></li>
+    <li>${ctx.t("signup.steps.prepare")}</li>
     <li>${ctx.t("signup.steps.form")}</li>
     <li>${ctx.t("signup.steps.next")}</li>
   </ol>

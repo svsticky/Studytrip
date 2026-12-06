@@ -8,6 +8,7 @@ const NAV = [
   { key: "programme", page: "home", hash: "programme" },
   { key: "timeline", page: "home", hash: "timeline" },
   { key: "faq", page: "home", hash: "faq" },
+  { key: "presentation", page: "presentation" },
   { key: "recap", page: "recap" },
   { key: "signup", page: "signup" },
   { key: "contact", page: "contact" },
