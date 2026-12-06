@@ -9,12 +9,11 @@ import { Header } from "../src/components/header.js";
 const context = (lang) => ({ lang, page: "presentation", locale: config.locales[lang], t: createTranslator(loadDictionary(lang), lang), config });
 
 for (const lang of config.languages) {
-  test(`${lang}: links to the slides on Drive without loading the viewer`, () => {
+  test(`${lang}: shows the Drive viewer and links to the slides`, () => {
     const out = String(pages.presentation(context(lang)).main);
     const base = `https://drive.google.com/file/d/${config.presentation.driveId}`;
     assert.ok(out.includes(`href="${base}/view"`));
-    assert.ok(out.includes(`data-presentation="${base}/preview"`));
-    assert.ok(!out.includes("<iframe"));
+    assert.ok(out.includes(`<iframe src="${base}/preview"`));
   });
 }
 

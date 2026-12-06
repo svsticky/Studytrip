@@ -1666,11 +1666,9 @@ body::before {
   border: 0;
 }
 
-/* Bottom right, clear of the title on the cover. */
-.presentation__open {
+.presentation__frame iframe {
   position: absolute;
-  right: 1.5rem;
-  bottom: 2.5rem;
+  inset: 0;
 }
 
 .presentation__more {
@@ -1687,12 +1685,8 @@ body::before {
   color: var(--maroon-soft);
 }
 
-.presentation__open[hidden] {
-  display: none;
-}
-
 @media (max-width: 47.99rem) {
-  .presentation__open,
+  .presentation__frame iframe,
   .presentation__privacy {
     display: none;
   }

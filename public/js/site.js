@@ -14,7 +14,6 @@ initLanguageMemory();
 document.querySelectorAll("[data-countdown]").forEach(initCountdown);
 document.querySelectorAll("[data-carousel]").forEach(initCarousel);
 document.querySelectorAll("[data-timeline]").forEach(initTimeline);
-document.querySelectorAll("[data-presentation]").forEach(initPresentation);
 document.querySelectorAll("[data-next-trip]").forEach(initNextTrip);
 document.querySelectorAll("[data-contact-form]").forEach(initContactForm);
 initSnow();
@@ -141,27 +140,6 @@ function initTimeline(list) {
     li.classList.toggle("is-next", i === next);
     li.querySelector(".timeline__badge--past").hidden = !past[i];
     li.querySelector(".timeline__badge--next").hidden = i !== next;
-  });
-}
-
-/* ---------- Presentation ---------- */
-
-// Swaps the cover for the Google Drive viewer on request. The CSS keeps the
-// button off small screens, where the viewer is too small to read.
-function initPresentation(frame) {
-  const button = frame.querySelector("button");
-  const note = document.querySelector(".presentation__privacy");
-  button.hidden = false;
-  note.hidden = false;
-  button.addEventListener("click", () => {
-    const viewer = document.createElement("iframe");
-    viewer.src = frame.dataset.presentation;
-    viewer.title = frame.dataset.title;
-    viewer.allowFullscreen = true;
-    frame.replaceChildren(viewer);
-    note.hidden = true;
-    // The button is gone, so keyboard focus moves on to the viewer.
-    viewer.focus();
   });
 }
 
