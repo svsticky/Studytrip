@@ -12,6 +12,7 @@ import { tokensCss } from "./src/tokens.js";
 import { rootPage } from "./src/root.js";
 import { furkanPage } from "./src/furkan.js";
 import { albums, photoSource } from "./src/recap.js";
+import { versionAssets } from "./src/lib/asset-version.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -60,6 +61,8 @@ export function build(outDir = join(here, "dist")) {
 
   // Atmosphere photos (made by scripts/process-photos.mjs).
   cpSync(join(here, "assets/photos"), join(outDir, "static/photos"), { recursive: true });
+  // Last: so browsers never pair a new page with old cached CSS or JS.
+  versionAssets(outDir);
   return outDir;
 }
 
