@@ -374,6 +374,15 @@
       "alt": "A busy beach party among palm trees at Marina Beach Club in València"
     }
   },
+  "presentation": {
+    "title": "Missed the hype drinks?",
+    "intro": "Or just want another look? These are the slides from 3 December, with where we're staying, how we get there and what there is to do in both cities.",
+    "open": "View the slides here",
+    "drive": "Open in Google Drive",
+    "privacy": "Viewing the slides here loads the Google Drive viewer.",
+    "viewer": "Slides of the hype drinks presentation",
+    "coverAlt": "Slide from the presentation: Madrid & Valencia, Spain, 17–26 April 2027"
+  },
   "timeline": {
     "title": "On the way to Madrid",
     "hand": "from hype drinks to take-off",

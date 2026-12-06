@@ -9,6 +9,7 @@ import { Timeline } from "../components/timeline.js";
 import { SponsorWall } from "../components/sponsors.js";
 import { PastTrips } from "../components/recap.js";
 import { Faq } from "../components/faq.js";
+import { Presentation } from "../components/presentation.js";
 import { Picture } from "../components/picture.js";
 
 export function home(ctx) {
@@ -53,6 +54,7 @@ export function home(ctx) {
 ${SponsorWall(ctx)}
 ${Section(ctx, { id: "ticket", tone: "light", body: ticket, headingId: "ticket-title" })}
 ${Section(ctx, { id: "programme", title: ctx.t("home.citiesTitle"), intro: ctx.t("home.citiesIntro"), body: cityCards })}
+${Presentation(ctx)}
 ${Timeline(ctx)}
 ${PastTrips(ctx)}
 ${Faq(ctx)}`,
