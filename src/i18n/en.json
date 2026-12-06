@@ -146,18 +146,20 @@
     "closedTitle": "Sign-up isn't open yet",
     "closedText": "As soon as you can sign up, you'll find the button to the form right here.",
     "opens": "Sign-up opens",
+    "opened": "Open since",
     "deadline": "Deadline",
     "button": "Go to the sign-up form",
     "stepsTitle": "How it works",
     "steps": {
       "read": "Check what the trip costs and what's included.",
-      "form": "Fill in the sign-up form.",
+      "prepare": "Get your CV and motivation letter ready, each as a PDF or document of up to 10 MB.",
+      "form": "Fill in the sign-up form and upload your CV and motivation letter.",
       "next": "We'll then let you know what happens next."
     },
     "privacy": "The sign-up form is on Google Forms, so your details reach the study trip committee through Google.",
     "faqHint": "Still have questions? Have a look at the FAQ.",
     "formTitle": "The sign-up form",
-    "formText": "You sign up through a Google Form. Fill it in and send it; after that we will get in touch.",
+    "formText": "You sign up through a Google Form, with your CV and motivation letter. You need a Google account to open the form. Once you've sent it, we'll get in touch.",
     "datesTitle": "Key dates"
   },
   "faq": {
