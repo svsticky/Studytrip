@@ -116,7 +116,8 @@
     "items": {
       "flightOut": "Vlucht Amsterdam – Madrid",
       "dayTrip": "Dagtrip vanuit Madrid",
-      "visit": "Universiteits- en/of bedrijfsbezoek",
+      "companyVisit": "Bedrijfsbezoek",
+      "universityVisit": "Bezoek aan de Universitat Politècnica de València",
       "trainOut": "Met de trein naar València",
       "trainIn": "Aankomst met de trein uit Madrid",
       "flightBack": "Vlucht València – Amsterdam"

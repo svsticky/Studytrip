@@ -71,10 +71,10 @@ export const config = {
   programme: [
     { city: "madrid", item: "flightOut", date: "2027-04-17" },
     { city: "madrid", item: "dayTrip", date: null },
-    { city: "madrid", item: "visit", date: null },
+    { city: "madrid", item: "companyVisit", date: null },
     { city: "madrid", item: "trainOut", date: "2027-04-22" },
     { city: "valencia", item: "trainIn", date: "2027-04-22" },
-    { city: "valencia", item: "visit", date: null },
+    { city: "valencia", item: "universityVisit", date: null },
     { city: "valencia", item: "flightBack", date: "2027-04-26" },
   ],
 
