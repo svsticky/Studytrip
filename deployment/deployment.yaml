@@ -15,7 +15,7 @@ spec:
         app: studytrip
     spec:
       containers:
-        - image: ghcr.io/svsticky/studytrip:latest
+        - image: ghcr.io/svsticky/studytrip
           name: studytrip
           ports:
             - containerPort: 3000
