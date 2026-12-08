@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studytrip
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: studytrip
+  template:
+    metadata:
+      labels:
+        app: studytrip
+    spec:
+      containers:
+        - image: ghcr.io/svsticky/studytrip:latest
+          name: studytrip
+          ports:
+            - containerPort: 3000
