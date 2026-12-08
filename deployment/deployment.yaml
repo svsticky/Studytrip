@@ -15,19 +15,20 @@ spec:
         app: studytrip
     spec:
       containers:
-        - image: ghcr.io/svsticky/studytrip
+        - image: nginxdemos/hello
           name: studytrip
+          imagePullPolicy: Always
           ports:
-            - containerPort: 3000
+            - containerPort: 80
           livenessProbe:
             httpGet:
               path: /
-              port: 3000
+              port: 80
             initialDelaySeconds: 30
             periodSeconds: 3
           readinessProbe:
             httpGet:
               path: /
-              port: 3000
+              port: 80
             initialDelaySeconds: 10
             periodSeconds: 3
