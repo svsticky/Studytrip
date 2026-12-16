@@ -116,7 +116,7 @@ export const config = {
   timeline: [
     { id: "hypeborrel", type: "borrel", date: "2026-12-03", time: "17:15–19:30" },
     { id: "inschrijfdeadline", type: "deadline", date: "2026-12-16", time: "12:00" },
-    { id: "tekendeadline", type: "deadline", date: "2026-12-18", time: null },
+    { id: "tekendeadline", type: "deadline", date: "2026-12-21", time: null },
     { id: "deelnemersborrel1", type: "borrel", date: "2027-01-05", time: null },
     { id: "lunch1", type: "lunch", date: "2027-02-25", time: "11:00–12:30", company: "ChipSoft" },
     { id: "lunch2", type: "lunch", date: null, time: null, company: "iTrainee", before: "deelnemersborrel2" },
