@@ -23,7 +23,7 @@ export const config = {
 
   // Shown on the boarding pass on home. Amounts in euros (numbers).
   costs: {
-    price: 649, // may still drop with extra sponsorship (ticket.priceNote)
+    price: 599, // may still drop with extra sponsorship (ticket.priceNote)
     // included: true / false, or null while not confirmed (then left off the pass)
     items: [
       { id: "flights", included: true },
